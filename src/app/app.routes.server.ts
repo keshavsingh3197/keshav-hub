@@ -46,6 +46,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'data-deletion', renderMode: RenderMode.Prerender },
   { path: 'robots', renderMode: RenderMode.Prerender },
   { path: 'sitemap', renderMode: RenderMode.Prerender },
+  { path: 'status', renderMode: RenderMode.Prerender },
   { path: 'resume', renderMode: RenderMode.Prerender },
   { path: '404', renderMode: RenderMode.Prerender },
   { path: '**', renderMode: RenderMode.Client },
