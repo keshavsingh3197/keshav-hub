@@ -44,7 +44,7 @@ export const GUIDE_CARDS: GuideCardMeta[] = [
     slug: 'federated-sso-dotnet-angular-architecture',
     title: 'One Identity Across Eight Domains: Designing .keshavsingh.in SSO with .NET 10, Passkeys & Dynamic CORS',
     category: 'Architecture',
-    publishedDate: '2026-10-12',
+    publishedDate: '2026-11-18',
     updatedDate: '2026-11-24',
     readMinutes: 14,
     summary:
@@ -61,7 +61,7 @@ export const GUIDE_CARDS: GuideCardMeta[] = [
     slug: 'ai-3d-animation-pipeline-ffmpeg-webgl',
     title: 'Building AnimStudio AI: Deterministic Storyboards, Three.js 3D Stages, FFmpeg xfade & Motion Copy',
     category: 'Creator & Media',
-    publishedDate: '2026-10-28',
+    publishedDate: '2026-11-18',
     updatedDate: '2026-11-24',
     readMinutes: 15,
     summary:
@@ -78,7 +78,7 @@ export const GUIDE_CARDS: GuideCardMeta[] = [
     slug: 'astronomical-vedic-panchang-calculations',
     title: 'Engineering Accurate Hindu Panchang Timings: Sunrise-Anchored Tithi, Nakshatra & 8-Slice Planetary Kaal',
     category: 'Vedic Astronomy',
-    publishedDate: '2026-11-01',
+    publishedDate: '2026-11-18',
     updatedDate: '2026-11-24',
     readMinutes: 13,
     summary:
@@ -95,7 +95,7 @@ export const GUIDE_CARDS: GuideCardMeta[] = [
     slug: 'youtube-shorts-retention-vs-adsense-compliance',
     title: 'YouTube Partner Program vs Website AdSense: Solving Low Value Content, Crawl Hygiene & Policy Separation',
     category: 'Policy & Monetization',
-    publishedDate: '2026-11-10',
+    publishedDate: '2026-11-18',
     updatedDate: '2026-11-24',
     readMinutes: 15,
     summary:
@@ -112,7 +112,7 @@ export const GUIDE_CARDS: GuideCardMeta[] = [
     slug: 'grassroots-competitions-pratiyogita-zero-log-quiz',
     title: 'Pratiyogita Architecture: Modular Monolith Boundaries, Verified School Hierarchies & Zero-Log Live Quizzes',
     category: 'Architecture',
-    publishedDate: '2026-11-12',
+    publishedDate: '2026-11-18',
     updatedDate: '2026-11-24',
     readMinutes: 13,
     summary:
@@ -129,7 +129,7 @@ export const GUIDE_CARDS: GuideCardMeta[] = [
     slug: 'micro-app-monetization-ethics-user-trust',
     title: 'Domain Topology & Privacy Boundaries: Separating Public Publisher Hubs, Hiring CVs & Private Family Apps',
     category: 'Policy & Monetization',
-    publishedDate: '2026-11-15',
+    publishedDate: '2026-11-18',
     updatedDate: '2026-11-24',
     readMinutes: 12,
     summary:
@@ -146,7 +146,7 @@ export const GUIDE_CARDS: GuideCardMeta[] = [
     slug: 'two-channel-comedy-strategy-local-vs-international',
     title: 'Dual-Track 3D Comedy Engineering: Global Visual Slapstick Loops vs Indian Khadi Bhasha Sitcoms',
     category: 'Creator & Media',
-    publishedDate: '2026-11-17',
+    publishedDate: '2026-11-19',
     updatedDate: '2026-11-24',
     readMinutes: 13,
     summary:
@@ -163,7 +163,7 @@ export const GUIDE_CARDS: GuideCardMeta[] = [
     slug: 'responsive-ssg-web-vitals-adsense-ux',
     title: 'Zero-CLS Static Prerendering & Core Web Vitals in Angular 22: Typography, Lazy Chunks & Theme Hydration',
     category: 'Architecture',
-    publishedDate: '2026-11-18',
+    publishedDate: '2026-11-19',
     updatedDate: '2026-11-24',
     readMinutes: 13,
     summary:
@@ -180,7 +180,7 @@ export const GUIDE_CARDS: GuideCardMeta[] = [
     slug: 'multi-key-llm-failover-circuit-breaker-dotnet',
     title: 'Resilient Multi-Key Gemini & OpenAI API Pools in .NET 10: AES-256-GCM Encryption, Quota Cooldowns & Failover',
     category: 'Architecture',
-    publishedDate: '2026-11-20',
+    publishedDate: '2026-11-24',
     updatedDate: '2026-11-24',
     readMinutes: 15,
     summary:
@@ -197,7 +197,7 @@ export const GUIDE_CARDS: GuideCardMeta[] = [
     slug: 'ffmpeg-xfade-loudnorm-subtitle-burnin-pipeline',
     title: 'Production FFmpeg Filtergraphs for Creator Studios: Exact xfade Offset Math, EBU R128 Ducking & Devanagari Subtitles',
     category: 'Creator & Media',
-    publishedDate: '2026-11-21',
+    publishedDate: '2026-11-24',
     updatedDate: '2026-11-24',
     readMinutes: 15,
     summary:
@@ -214,7 +214,7 @@ export const GUIDE_CARDS: GuideCardMeta[] = [
     slug: 'surya-siddhanta-lahiri-ayanamsa-tithi-math',
     title: 'Nirayana Longitude & Tithi Mathematics: Implementing Lahiri Chitrapaksha Ayanamsa, Nakshatra & Karana in Code',
     category: 'Vedic Astronomy',
-    publishedDate: '2026-11-21',
+    publishedDate: '2026-11-24',
     updatedDate: '2026-11-24',
     readMinutes: 14,
     summary:
@@ -231,7 +231,7 @@ export const GUIDE_CARDS: GuideCardMeta[] = [
     slug: 'mongodb-indexing-multi-tenant-dotnet-microservices',
     title: 'MongoDB Schema & Compound Index Design for .NET 10 Platforms: The ESR Rule, Idempotent Upserts & TTL Collections',
     category: 'Architecture',
-    publishedDate: '2026-11-22',
+    publishedDate: '2026-11-24',
     updatedDate: '2026-11-24',
     readMinutes: 14,
     summary:
@@ -248,7 +248,7 @@ export const GUIDE_CARDS: GuideCardMeta[] = [
     slug: 'procedural-threejs-webgl-character-rigging-shorts',
     title: 'Procedural 3D Character Animation in Three.js: Spring-Damper Expressions, Viseme Lip-Sync & Deterministic Capture',
     category: 'Creator & Media',
-    publishedDate: '2026-11-22',
+    publishedDate: '2026-11-24',
     updatedDate: '2026-11-24',
     readMinutes: 14,
     summary:
@@ -265,7 +265,7 @@ export const GUIDE_CARDS: GuideCardMeta[] = [
     slug: 'choghadiya-hora-muhurta-planetary-timekeeping',
     title: 'Classical Vedic Timekeeping Algorithms: Computing Day/Night Choghadiya, Planetary Hora & Equation of Time',
     category: 'Vedic Astronomy',
-    publishedDate: '2026-11-23',
+    publishedDate: '2026-11-24',
     updatedDate: '2026-11-24',
     readMinutes: 13,
     summary:
@@ -282,7 +282,7 @@ export const GUIDE_CARDS: GuideCardMeta[] = [
     slug: 'technical-seo-angular-ssg-cwv-publisher-checklist',
     title: 'Angular Static Prerendering (SSG) & Technical SEO Audit Playbook: Canonical Graphs, JSON-LD & Crawl Budget',
     category: 'Policy & Monetization',
-    publishedDate: '2026-11-23',
+    publishedDate: '2026-11-24',
     updatedDate: '2026-11-24',
     readMinutes: 14,
     summary:
