@@ -39,6 +39,24 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/tools/tool-detail.page').then((m) => m.ToolDetailPageComponent),
   },
   {
+    path: 'festivals',
+    loadComponent: () => import('./pages/festivals/festivals.page').then((m) => m.FestivalsPageComponent),
+    data: {
+      title: 'Hindu Festivals Through the Year — Tithi, Meaning & Traditions | keshavsingh.in',
+      description:
+        'Every major Hindu festival month by month: which tithi it falls on, what it celebrates, how families observe it, plus all 24 Ekadashis.',
+    },
+  },
+  {
+    path: 'panchang-guide',
+    loadComponent: () => import('./pages/panchang-guide/panchang-guide.page').then((m) => m.PanchangGuidePageComponent),
+    data: {
+      title: 'How to Read a Hindu Panchang — Tithi, Nakshatra, Rahu Kaal Explained | keshavsingh.in',
+      description:
+        'A plain-language guide to the five limbs of the Panchang, Shukla and Krishna Paksha, Rahu Kaal, Choghadiya and Vikram Samvat, with an interactive moon-phase explorer.',
+    },
+  },
+  {
     path: 'creators',
     loadComponent: () => import('./pages/creators/creators.page').then((m) => m.CreatorsPageComponent),
     data: {

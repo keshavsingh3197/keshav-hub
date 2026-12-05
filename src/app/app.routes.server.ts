@@ -21,6 +21,8 @@ export const serverRoutes: ServerRoute[] = [
     },
   },
   { path: 'creators', renderMode: RenderMode.Prerender },
+  { path: 'festivals', renderMode: RenderMode.Prerender },
+  { path: 'panchang-guide', renderMode: RenderMode.Prerender },
   { path: 'plans', renderMode: RenderMode.Prerender },
   { path: 'roadmap', renderMode: RenderMode.Prerender },
   { path: 'interact', renderMode: RenderMode.Prerender },

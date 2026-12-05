@@ -19,7 +19,9 @@
     "menu": "Menu",
     "security": "Security",
     "roadmap": "Changelog",
-    "searchEmpty": "No matches — try “Panchang”, “quiz” or “YouTube”."
+    "searchEmpty": "No matches — try “Panchang”, “quiz” or “YouTube”.",
+    "festivals": "Festivals",
+    "panchangGuide": "How to read a Panchang"
   },
   "sections": {
     "toolsEyebrow": "Free calculators",
