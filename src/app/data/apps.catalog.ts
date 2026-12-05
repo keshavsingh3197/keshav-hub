@@ -9,19 +9,17 @@ export interface EcosystemAppDetail {
   name: string;
   badge: string;
   category: 'Creator & Media' | 'Culture & Knowledge' | 'Community & Family' | 'Engineering & Career';
+  audience: 'Families' | 'Students & Schools' | 'Creators' | 'About Me';
   url: string;
   ctaLabel: string;
   shortTagline: string;
   summary: string;
   whoItIsFor: string;
-  architectureStack: string[];
-  systemArchitectureNotes: string[];
-  dataAndSecurityModel: string[];
+  highlights: string[];
   capabilities: string[];
   workflows: { title: string; detail: string }[];
   privacyAndTrust: string;
-  relatedGuideSlug: string;
-  relatedToolSlug: string;
+  relatedToolSlug?: string;
   faqs: AppFaqItem[];
 }
 
@@ -30,60 +28,55 @@ export const ECOSYSTEM_APPS: EcosystemAppDetail[] = [
     slug: 'animstudio',
     key: 'studio',
     name: 'AnimStudio AI',
-    badge: '3D Video & Shorts Production Studio',
+    badge: 'Make Shorts and story videos',
     category: 'Creator & Media',
+    audience: 'Creators',
     url: 'https://studio.keshavsingh.in',
     ctaLabel: 'Open AnimStudio AI',
-    shortTagline: 'Multi-track 2D/3D video production workstation, Story Agent, comedy workspace, Motion Copy & YouTube scheduler.',
+    shortTagline: 'Turn your stories, katha and jokes into finished Shorts and YouTube videos.',
     summary:
-      'AnimStudio AI is a deterministic browser-and-FFmpeg video production workstation engineered for creators who publish regular storytelling, Pauranik katha reels, and 3D comedy Shorts. Rather than black-box single-prompt video generation that forces re-rendering an entire clip to fix one line, creators author structured JSON storyboards, synthesize multi-character emotional speech, scrub 60fps Three.js WebGL previews, retarget 3D rigs via Motion Copy, and schedule verified uploads to connected YouTube channels.',
-    whoItIsFor: 'Digital storytellers, 3D animation creators, devotional educators, and solo media teams running bilingual Hindi + English video pipelines.',
-    architectureStack: ['.NET 10 Web API', 'Angular 22 Standalone + Signals', 'FFmpeg xfade & EBU R128 Ducking', 'Three.js / WebGL 3D Rigs', 'AES-256-GCM Multi-Key AI Pool'],
-    systemArchitectureNotes: [
-      'Separates authoring into four inspectable stages: Storyboard JSON -> Multi-Speaker Neural TTS + Viseme Envelopes -> Browser Three.js 60fps Timeline Scrubbing -> Server-Side Fixed-Timestep FFmpeg Composite.',
-      'Computes exact cumulative xfade timeline offsets across scenes so multi-minute episodes maintain millisecond lip-sync without progressive audio drift.',
-      'Routes AI script and voiceover requests through an encrypted multi-key failover pool (/admin/api-keys) that classifies transient HTTP 429 RPM bursts separately from daily RPD quota exhaustion.',
-    ],
-    dataAndSecurityModel: [
-      'Authenticates workspace members via stateless JWTs issued by id.keshavsingh.in while encrypting third-party LLM and YouTube channel credentials at rest with AES-256-GCM.',
-      'Runs mandatory ffprobe loudness (-14 LUFS), safe-zone Devanagari/Latin subtitle margin checks, and keyframe non-blackness verification before marking any render publishable.',
+      'I built AnimStudio AI for people who tell stories on YouTube, whether that is a daily katha, a funny short or a simple explainer. Instead of hoping one prompt gets everything right, you write the story scene by scene, give each character a voice and a mood, watch a preview, and fix just the line you want. When the video looks right, you choose a time and it goes to your channel, but only after you say yes.',
+    whoItIsFor: 'Storytellers, devotional and katha creators, animation hobbyists and small teams who make videos in Hindi and English.',
+    highlights: [
+      'Write your story scene by scene and preview it',
+      'Give each character a voice and an emotion',
+      'Schedule your finished video to YouTube after you approve it',
     ],
     capabilities: [
-      'Multi-track timeline with playhead trimming, split points, Music Video xfade transitions, and sidechain audio ducking over ambient beds.',
-      'Story Agent with source-grounded citation checking (including Wikisource Granth references) and character-level emotion tagging.',
-      'Comedy & Funny Stories workspace supporting Funny Levels, Comedy Challenge, and Misunderstanding structures in 30s and 60s presets.',
-      'Motion Copy 3D pipeline for driving custom 3D animated rigs and replacement stages while stripping source backgrounds.',
-      'Daily Auto-Post Hub synchronizing Hindu Panchang sunrise timings, Aaj Ka Itihaas, and YouTube scheduled metadata verification.',
+      'A simple timeline where you can trim scenes, add music and smooth transitions.',
+      'A story helper that checks your katha against its source and tags each character with an emotion.',
+      'A comedy corner with ready-made 30 and 60 second formats for funny stories.',
+      'Motion Copy, which lets your 3D characters copy the movement from another video.',
+      'A daily posting planner that lines up Panchang timings and "Aaj Ka Itihaas" with your upload schedule.',
     ],
     workflows: [
       {
-        title: '1. Script to Verified Storyboard',
-        detail: 'Pick an archetype (Daily Vedic Katha, Funny Story, or Explainer), generate or paste a structured JSON storyboard from our Pacing Planner, and audit every line, speaker emotion, and camera prompt before rendering.',
+        title: '1. Write and check your story',
+        detail: 'Pick a style such as daily katha, funny story or explainer, write or paste your scenes, and read every line, voice and mood before you make the video.',
       },
       {
-        title: '2. Render 9:16 Shorts or 16:9 Episodes',
-        detail: 'Switch aspect ratios cleanly between vertical reels and widescreen YouTube episodes with automatic Shorts UI safe framing, custom foley stingers, and multi-character TTS narration.',
+        title: '2. Make a Short or a full video',
+        detail: 'Choose an upright video for Shorts and Reels or a wide video for YouTube. Narration, sound effects and subtitles are added for you.',
       },
       {
-        title: '3. Verify Loudness, Thumbnail & Schedule',
-        detail: 'Inspect integrated loudness, burned-in subtitle margins, custom JPEG thumbnails, and publish timestamps directly against YouTube Data API state before scheduled release.',
+        title: '3. Check and schedule',
+        detail: 'Look over the sound, subtitles, thumbnail and title, then pick when it should go live on your channel.',
       },
     ],
-    privacyAndTrust: 'Zero auto-publishing occurs without explicit creator confirmation. External reference links undergo normalization and human review prior to YouTube upload.',
-    relatedGuideSlug: 'ai-3d-animation-pipeline-ffmpeg-webgl',
+    privacyAndTrust: 'Nothing is ever posted to your channel unless you confirm it yourself. Any outside links in your video details are checked by a person before upload.',
     relatedToolSlug: 'short-hook-pacing-planner',
     faqs: [
       {
-        question: 'Does AnimStudio AI publish videos without my approval?',
-        answer: 'No. Every storyboard, rendered MP4 preview, thumbnail, title, tag list, and scheduled publish window requires explicit review inside the studio before submission.',
+        question: 'Will AnimStudio AI post videos without asking me?',
+        answer: 'No. You review the story, the preview, the thumbnail, the title and the posting time inside the studio before anything is sent to YouTube.',
       },
       {
-        question: 'Can I use AnimStudio AI without configuring a paid LLM key?',
-        answer: 'Yes. Built-in templates and paste-JSON import mode (compatible with our free Short Hook Pacing Planner on keshavsingh.in/tools) let you assemble audio, subtitles, transitions, and renders without external LLM calls.',
+        question: 'Can I use it without paying for an AI service?',
+        answer: 'Yes. You can start from built-in templates, or plan your Short with the free Short Hook Pacing Planner on this site and paste it in, then add voices, subtitles and music.',
       },
       {
-        question: 'What aspect ratios and loudness standards are supported for export?',
-        answer: 'Native presets cover 9:16 (1080x1920 Shorts/Reels), 16:9 (1920x1080 YouTube), and 1:1 (1080x1080 Square), mastered to -14 LUFS / -1.0 dBTP in yuv420p MP4.',
+        question: 'What video shapes can I make?',
+        answer: 'Upright videos for Shorts and Reels, wide videos for regular YouTube, and square videos.',
       },
     ],
   },
@@ -91,55 +84,50 @@ export const ECOSYSTEM_APPS: EcosystemAppDetail[] = [
     slug: 'panchang',
     key: 'panchang',
     name: 'Hindu Panchang & Sanskriti Hub',
-    badge: 'Astronomical Panchang & Vedic Calendar',
+    badge: 'Daily Panchang for your city',
     category: 'Culture & Knowledge',
+    audience: 'Families',
     url: 'https://panchang.keshavsingh.in',
     ctaLabel: 'Open Hindu Panchang',
-    shortTagline: 'Location-aware Tithi, Nakshatra, Yoga, Karana, sunrise/sunset muhurats, Choghadiya & Aaj Ka Itihaas.',
+    shortTagline: "Today's tithi, nakshatra, muhurat and Rahu Kaal for your own city, in Hindi or English.",
     summary:
-      'Hindu Panchang & Sanskriti Hub computes daily five-limb Vedic calendar intervals anchored mathematically to local geographic sunrise and Lahiri Chitrapaksha sidereal longitudes rather than static midnight lookup tables. Visitors switch cities and dates to inspect Udaya Tithi, Nakshatra Padas, Rahu Kaal, Abhijit Muhurat, Day/Night Choghadiya octets, Vrat calendars, and daily historical milestones (Aaj Ka Itihaas).',
-    whoItIsFor: 'Families checking daily Shubh Muhurat and fasting dates, Jyotisha/astronomy learners, and viewers following @OmkarShivBhakti cultural explainers.',
-    architectureStack: ['.NET 10 Ephemeris Engine', 'Lahiri Chitrapaksha Ayanamsa', 'Angular 22 Bilingual (HI/EN)', 'MongoDB Festival Rule Catalog'],
-    systemArchitectureNotes: [
-      'Evaluates solar declination, Equation of Time, and atmospheric-refraction zenith angles (90.8333°) per city coordinate so sunrise and Dinamana reflect true local horizons across India and global timezones.',
-      'Solves exact Tithi and Nakshatra ending instants via iterative root-finding over solar-lunar ecliptic longitudes rather than linear 24-hour averages, handling Kshaya and Adhika Tithis accurately.',
-      'Shares deterministic festival-date APIs with AnimStudio AI so Evening-Before devotional Katha videos always match next morning’s Udaya or Nishita observance.',
-    ],
-    dataAndSecurityModel: [
-      'All public calendar, festival, and muhurat endpoints run anonymously with zero login requirement and zero location tracking beyond user-selected city presets.',
-      'Editorial Katha and mantra curation routes under /manage require role-verified Central SSO JWTs.',
+      'I made this Panchang for families like mine who check the day before a puja, a fast or a new beginning. Choose your city and a date, and it shows the tithi, nakshatra, yoga, karana and vaar, along with sunrise, sunset, Rahu Kaal, Abhijit Muhurat and the Choghadiya for day and night. Timings follow the real sunrise in your city. You will also find vrat dates, festival notes and "Aaj Ka Itihaas", all in Hindi or English.',
+    whoItIsFor: 'Families checking shubh muhurat and fasting dates, people learning about Jyotish and the Hindu calendar, and viewers of my @OmkarShivBhakti videos.',
+    highlights: [
+      "See today's tithi, Rahu Kaal and sunrise for your city",
+      'Find good times for a puja with the Choghadiya',
+      'Read festival notes and "Aaj Ka Itihaas" in Hindi or English',
     ],
     capabilities: [
-      'Complete 5-limb Panchang: Tithi, Nakshatra (with Pada 1–4), Nitya Yoga, Karana, and Vaara alongside Vikram Samvat and Shaka Samvat eras.',
-      'Location-sensitive Sunrise, Sunset, Moonrise, Abhijit Muhurat, Brahma Muhurat, Rahu Kaal, Yamaganda, and Gulika Kaal intervals.',
-      'Algorithmic Day (Dinamana) & Night (Ratrimana) Choghadiya planner highlighting Amrit, Shubh, Labh, and Char windows.',
-      'Daily Aaj Ka Itihaas historical milestones, classical Sanskrit mantras with translations, and Pauranik Katha reflections.',
+      'The full Panchang for the day: tithi, nakshatra with its pada, yoga, karana and vaar, plus Vikram Samvat and Shaka Samvat.',
+      'Sunrise, sunset, moonrise, Brahma Muhurat, Abhijit Muhurat, Rahu Kaal, Yamaganda and Gulika Kaal for your city.',
+      'Day and night Choghadiya, with Amrit, Shubh, Labh and Char times marked clearly.',
+      '"Aaj Ka Itihaas", Sanskrit mantras with their meaning, and short Pauranik katha reflections.',
     ],
     workflows: [
       {
-        title: '1. Select Date & Geographic City',
-        detail: 'Pick your city and calendar date to recompute sunrise-anchored lunar Tithi transitions and seasonal 8-part daytime/nighttime planetary slices.',
+        title: '1. Pick your city and date',
+        detail: 'Choose where you are and the day you care about, and every timing updates to match the sunrise there.',
       },
       {
-        title: '2. Cross-Check Auspicious Windows',
-        detail: 'Verify Abhijit Muhurat and Shubh/Amrit Choghadiya slots while avoiding Rahu Kaal and Vishti (Bhadra) intervals when planning ceremonies.',
+        title: '2. Find a good time',
+        detail: 'Look for Abhijit Muhurat and Shubh or Amrit Choghadiya, and avoid Rahu Kaal and Bhadra when planning a ceremony.',
       },
       {
-        title: '3. Read Cultural & Historical Context',
-        detail: 'Explore verified festival significance notes and Aaj Ka Itihaas entries seamlessly in English or Devanagari Hindi.',
+        title: '3. Read the story behind the day',
+        detail: 'Read why a festival matters and what happened on this day in history, in English or Hindi.',
       },
     ],
-    privacyAndTrust: 'Public calendar calculations run freely without requiring sign-in; editor publishing routes under /manage are strictly role-gated via Central SSO.',
-    relatedGuideSlug: 'astronomical-vedic-panchang-calculations',
+    privacyAndTrust: 'Anyone can use the Panchang freely without signing in. Only approved editors can change what is published.',
     relatedToolSlug: 'panchang-samvat-converter',
     faqs: [
       {
-        question: 'Why does changing the city within India change Panchang timings even though IST is one timezone?',
-        answer: 'Physical sunrise in eastern India occurs over an hour earlier than western Gujarat; because Rahu Kaal, Choghadiya, and Udaya Tithi depend on local sunrise and sunset, city coordinates shift every window significantly.',
+        question: 'India has one time zone, so why do timings change when I change the city?',
+        answer: 'The sun rises over an hour earlier in the east of India than in Gujarat. Rahu Kaal, Choghadiya and the day\'s tithi all depend on your local sunrise and sunset, so each city gets its own timings.',
       },
       {
-        question: 'Is Devanagari Hindi supported natively?',
-        answer: 'Yes. Every limb name, Rasi, Nakshatra, festival note, and UI label switches cleanly between English and Devanagari Hindi.',
+        question: 'Can I read it in Hindi?',
+        answer: 'Yes. Every name, festival note and button can be switched between English and Hindi.',
       },
     ],
   },
@@ -147,54 +135,49 @@ export const ECOSYSTEM_APPS: EcosystemAppDetail[] = [
     slug: 'pratiyogita',
     key: 'pratiyogita',
     name: 'Pratiyogita',
-    badge: 'Exams, Sports & Zero-Log Live Quiz Arena',
+    badge: 'School contests, sports and live quizzes',
     category: 'Community & Family',
+    audience: 'Students & Schools',
     url: 'https://pratiyogita.keshavsingh.in',
     ctaLabel: 'Open Pratiyogita',
-    shortTagline: 'Grassroots school olympiads, local sports fixtures, verified toppers leaderboard & zero-log YouTube live quiz arena.',
+    shortTagline: 'School olympiads, local sports, toppers lists and live YouTube quizzes in one fair place.',
     summary:
-      'Pratiyogita brings structured digital fairness to grassroots school olympiads, district sports tournaments, and interactive YouTube livestream quizzes. Built as a .NET 10 Modular Monolith, it standardizes State-District-School codes so campus leaderboards never fragment, verifies YouTube livestream quiz winners ephemerally in RAM without storing Google OAuth tokens, and audits community UPI sponsorships via bank UTR references.',
-    whoItIsFor: 'Schools, students, local sports organizers, community patrons, and viewers participating in verified YouTube livestream quizzes.',
-    architectureStack: ['.NET 10 Modular Monolith', 'Angular 22 Standalone + Signals', 'Ephemeral OAuth RAM Verifier', 'MongoDB ESR Score Indexes', 'UPI Deep-Link Intents'],
-    systemArchitectureNotes: [
-      'Partitions domain logic into four isolated C# modules (LocationsAndSchools, CompetitionsAndFixtures, LiveStreamQuizClaims, PatronContributions) backed by ESR-indexed MongoDB collections.',
-      'Uses 3-to-5 second micro-cached leaderboard snapshots to absorb simultaneous refresh bursts when hundreds of livestream viewers check final standings.',
-    ],
-    dataAndSecurityModel: [
-      'Zero-Log YouTube claim verification exchanges single-use PKCE codes strictly in volatile request memory, hashes the public channel ID, and revokes the token immediately—zero OAuth tokens ever touch disk.',
-      'Community sponsorship uses native upi://pay OS intents plus 12-digit UTR reconciliation—zero credit cards, CVVs, or bank credentials are collected.',
+      'I built Pratiyogita so that small school olympiads, local sports tournaments and live YouTube quizzes can be run fairly and celebrated properly. Each school is given one official code by state and district, so toppers lists stay clean and nobody gets counted twice. Viewers of a live quiz can claim their score safely, and people who want to sponsor prizes for students can do it openly through UPI.',
+    whoItIsFor: 'Schools, students, local sports organisers, people who sponsor prizes, and viewers who take part in live YouTube quizzes.',
+    highlights: [
+      'Find school contests and sports events near you',
+      "See toppers by school, district and state",
+      'Claim your live quiz score safely',
     ],
     capabilities: [
-      'Academic exams/olympiads and community sports tournament registrations scoped by verified school and city/district codes.',
-      'Fixture schedules, round results, and multi-filter leaderboards highlighting location and school toppers.',
-      'Zero-log YouTube Channel verification for Live Stream Quiz claims: inspects your public channel handle in memory without saving OAuth tokens.',
-      'Transparent UPI contribution workflow with UTR audit references and Admin verification queue.',
+      'Registrations for school exams, olympiads and local sports, organised by school, city and district.',
+      'Match schedules, round results and toppers lists you can filter by place and school.',
+      'A safe way for live quiz viewers to prove their YouTube channel name when claiming a prize.',
+      'Open UPI sponsorship, where each payment reference is checked before thanks are shown.',
     ],
     workflows: [
       {
-        title: '1. Browse Competitions & Verified Toppers',
-        detail: 'Filter Academic and Sports categories by state, district, school code, and season to inspect live fixtures and official merit lists.',
+        title: '1. Browse contests and toppers',
+        detail: 'Filter studies and sports events by state, district, school and season to see schedules and official merit lists.',
       },
       {
-        title: '2. Claim Livestream Quiz Standings Safely',
-        detail: 'Open /winners during an active livestream, verify your public @handle in memory with zero persistent token storage, and record your round score.',
+        title: '2. Claim your live quiz score',
+        detail: 'During a live quiz, confirm your public YouTube channel name and record your score for that round.',
       },
       {
-        title: '3. Sponsor Student Prizes Transparently',
-        detail: 'Launch a standard UPI intent in your preferred banking app and submit the UTR reference for verified supporter acknowledgment.',
+        title: '3. Sponsor a student prize',
+        detail: 'Pay through your usual UPI app and share the payment reference so your support can be checked and acknowledged.',
       },
     ],
-    privacyAndTrust: 'Pratiyogita never collects bank passwords or credit card numbers and never writes YouTube OAuth tokens to disk or database during quiz verification.',
-    relatedGuideSlug: 'grassroots-competitions-pratiyogita-zero-log-quiz',
-    relatedToolSlug: 'api-latency-capacity-planner',
+    privacyAndTrust: 'Pratiyogita never asks for bank passwords or card numbers, and it does not keep your YouTube sign-in after checking your channel name.',
     faqs: [
       {
-        question: 'How does Zero-Log YouTube verification protect viewers?',
-        answer: 'Sign-in checks only your public channel display handle in request memory to stop impersonation on prize claims and immediately revokes/discards session tokens.',
+        question: 'How does the live quiz check protect viewers?',
+        answer: 'It only looks at your public channel name so nobody can pretend to be you when claiming a prize. Your sign-in is not kept afterwards.',
       },
       {
-        question: 'Are schools verified before appearing on public leaderboards?',
-        answer: 'Yes. Newly submitted campuses stay in Pending review until assigned a canonical State-District-School code by an administrator.',
+        question: 'Are schools checked before they appear on toppers lists?',
+        answer: 'Yes. A newly added school waits for review until an administrator gives it its official state, district and school code.',
       },
     ],
   },
@@ -202,108 +185,50 @@ export const ECOSYSTEM_APPS: EcosystemAppDetail[] = [
     slug: 'social-analytics',
     key: 'social',
     name: 'SocialPulse Analytics',
-    badge: 'Creator Telemetry & RPM Diagnostics',
+    badge: 'Understand how your videos are doing',
     category: 'Creator & Media',
+    audience: 'Creators',
     url: 'https://social.keshavsingh.in',
     ctaLabel: 'Open SocialPulse Analytics',
-    shortTagline: 'Multi-platform growth benchmarking, Views-per-Subscriber outlier tracking, RPM calculator & hook retention diagnostics.',
+    shortTagline: 'Find out which of your videos really took off, and what your channel could earn.',
     summary:
-      'SocialPulse Analytics helps independent creators isolate why specific videos break out organically instead of relying on guesswork. By benchmarking Views-per-Subscriber outlier multiples, modeling blended Long-Form vs Shorts RPM across geographies, and auditing opening-hook swipe retention, creators turn raw upload history into repeatable editorial playbooks.',
-    whoItIsFor: 'YouTube, Shorts, and multi-format creators analyzing outlier formats, retention drop-offs, and sustainable channel unit economics.',
-    architectureStack: ['.NET 10 Analytics API', 'Angular 22 Signals Dashboards', 'Time-Bucketed MongoDB Telemetry', 'Central SSO (id.keshavsingh.in)'],
-    systemArchitectureNotes: [
-      'Computes rolling median baseline views per channel so breakout uploads (3x–10x baseline Views-per-Subscriber) surface immediately regardless of channel size.',
-      'Models watch-page 55% net creator share separately from Shorts 45% pooled share across India, Mixed Bilingual, and Tier-1 international geographies.',
-    ],
-    dataAndSecurityModel: [
-      'Public Visitor Mode runs cohort and RPM simulations anonymously in the browser without requiring channel OAuth connection.',
-      'Authenticated workspace telemetry is strictly partitioned by Central SSO sub claim.',
+      'I made SocialPulse for creators who want to know why some videos take off and others do not, without guessing. It compares each video\'s views with the size of your channel, so the ones that truly did well stand out. It also helps you estimate earnings from regular videos, Shorts and sponsorships, and look at how well your opening seconds and posting times are working. Over time, your own upload history becomes a plan you can repeat.',
+    whoItIsFor: 'YouTube and Shorts creators who want to understand which ideas work, where viewers leave, and what their channel can realistically earn.',
+    highlights: [
+      'Spot the videos that did far better than usual',
+      'Estimate earnings from videos, Shorts and sponsors',
+      'Check your opening seconds and best posting times',
     ],
     capabilities: [
-      'Views-per-Subscriber outlier benchmarking to isolate video formats that outperform subscriber baselines.',
-      'Blended revenue simulator comparing 16:9 long-form, 9:16 Shorts, and direct sponsorship mixes.',
-      'Title CTR, 3-second hook pacing, and IST/UTC publish-window diagnostics for Indian and global audiences.',
-      'Privacy-safe funnel attribution measuring reader journeys from video descriptions to web calculators.',
+      'Compare each video\'s views with your channel size to find the real winners.',
+      'An earnings estimator that mixes regular videos, Shorts and sponsorships.',
+      'Checks for your titles, your first three seconds, and good posting times for Indian and worldwide viewers.',
+      'See how many people come from your video descriptions to the free tools on this site.',
     ],
     workflows: [
       {
-        title: '1. Isolate High-Multiplier Video Archetypes',
-        detail: 'Rank recent uploads by views-to-subscribers multiple to spot comedic structures, katha themes, or architecture topics with organic breakout velocity.',
+        title: '1. Find your best video ideas',
+        detail: 'Rank your recent uploads by how far they beat your usual views, and see which kinds of stories or topics keep working.',
       },
       {
-        title: '2. Stress-Test Regional RPM & YPP Goals',
-        detail: 'Simulate revenue sensitivity across audience geographies and track 4,000-hour / 10M-Shorts YPP milestones.',
+        title: '2. Plan your earnings and goals',
+        detail: 'Try different audience countries to see how earnings change, and follow your progress towards the YouTube Partner Programme.',
       },
     ],
-    privacyAndTrust: 'Public calculators run anonymously on first load while personal channel workspaces authenticate strictly via Central SSO.',
-    relatedGuideSlug: 'youtube-shorts-retention-vs-adsense-compliance',
+    privacyAndTrust: 'The public calculators work without an account. Your own channel workspace is private and needs you to sign in.',
     relatedToolSlug: 'youtube-earnings-estimator',
     faqs: [
       {
-        question: 'Do I need to connect a YouTube channel before testing benchmarks?',
-        answer: 'No. Public Visitor Mode lets any creator run growth and RPM projections immediately without creating an account.',
+        question: 'Do I have to connect my YouTube channel first?',
+        answer: 'No. Visitor mode lets anyone try the growth and earnings estimates straight away without making an account.',
       },
       {
-        question: 'How does Views-per-Subscriber outlier scoring identify repeatable topics?',
-        answer: 'By dividing each upload’s 7-day and 30-day views by the channel’s rolling median baseline rather than raw subscriber count alone, small channels with breakout formats surface clearly alongside established creators.',
+        question: 'How does it decide which videos did really well?',
+        answer: 'It compares each video\'s views after 7 and 30 days with your channel\'s usual views, not just your subscriber count. That way even a small channel\'s breakout videos stand out.',
       },
       {
-        question: 'Why model 16:9 watch-page ads separately from 9:16 Shorts feed revenue?',
-        answer: 'Long-form videos pass 55% of individual watch-page ad auctions directly to the creator, whereas Shorts enter a pooled revenue allocation (~45% creator share after music licensing), creating a 15x–45x difference in per-view yield.',
-      },
-    ],
-  },
-  {
-    slug: 'content-blog',
-    key: 'blog',
-    name: 'Engineering Content Blog',
-    badge: 'Enterprise .NET & Cloud Knowledge Base',
-    category: 'Engineering & Career',
-    url: 'https://blog.keshavsingh.in',
-    ctaLabel: 'Open Tech Blog',
-    shortTagline: 'Hands-on software engineering notes on C#/.NET, Azure, AWS, Docker, Kubernetes, SQL & GoF design patterns.',
-    summary:
-      'The Engineering Content Blog is a structured technical reference library authored from real enterprise backend delivery experience. Rather than shallow news recaps, its markdown chapters dissect CLR garbage-collection internals, AWS KMS envelope encryption, Azure DevOps YAML pipelines, SQL execution-plan tuning, Kubernetes probes, and GoF design patterns—complete with a dedicated print-optimized study stylesheet.',
-    whoItIsFor: 'Backend engineers, cloud architects, and computer science students preparing for senior .NET and distributed-systems design reviews.',
-    architectureStack: ['Angular 22 Markdown Engine', '.NET 10 Moderated Comment API', 'GitHub-Synced Markdown Corpus', 'Print-Optimized CSS Stylesheet'],
-    systemArchitectureNotes: [
-      'Indexes structured topic trees (C#, Azure, AWS, Containers, SQL, Design Patterns, Networking) with instant client-side tag filtering and automatic heading TOC extraction.',
-      'Ships dedicated @media print rules that strip navigation chrome, switch to crisp black-on-white typography, and wrap wide code blocks cleanly for PDF export.',
-    ],
-    dataAndSecurityModel: [
-      'Sanitizes rendered markdown HTML strictly and gates community code-discussion comments behind verified Central SSO accounts with human moderation.',
-    ],
-    capabilities: [
-      'Topic-organized engineering chapters covering C#/.NET, Azure, AWS, Docker, Kubernetes, SQL Server, and GoF Design Patterns.',
-      'Instant full-text topic search, case-insensitive tag index, section outline rail, and reading-time badges.',
-      'One-click Print / Save-as-PDF mode tailored for offline interview preparation and architecture study.',
-      'Spam-free moderated developer comment threads authenticated via Central SSO.',
-    ],
-    workflows: [
-      {
-        title: '1. Deep-Dive by Stack or Pattern',
-        detail: 'Navigate straight into C# internals, cloud security, or SQL indexing chapters and toggle between dark screen mode and printable study sheets.',
-      },
-      {
-        title: '2. Discuss Production Edge Cases',
-        detail: 'Sign in once via Central SSO to share benchmarks, trade-off notes, and follow-up questions below any chapter.',
-      },
-    ],
-    privacyAndTrust: 'Zero third-party ad trackers inside code snippets; reader comments are human-approved to keep threads spam-free and constructive.',
-    relatedGuideSlug: 'responsive-ssg-web-vitals-adsense-ux',
-    relatedToolSlug: 'json-ld-seo-schema-generator',
-    faqs: [
-      {
-        question: 'Can I print chapters cleanly for offline interview prep?',
-        answer: 'Yes. Every chapter includes a Print button that switches automatically to a high-contrast white stylesheet and wraps code blocks without clipping.',
-      },
-      {
-        question: 'How do chapters on blog.keshavsingh.in differ from guides on keshavsingh.in/guides?',
-        answer: 'keshavsingh.in/guides publishes cross-disciplinary architecture, FFmpeg, and Vedic astronomy playbooks paired with interactive browser calculators, while blog.keshavsingh.in organizes curriculum-style reference folders for C#, SQL, Azure, AWS, and GoF design patterns.',
-      },
-      {
-        question: 'Why are community comments moderated via Central SSO?',
-        answer: 'Requiring a verified ecosystem token and initial human moderation eliminates automated backlink spam while keeping technical Q&A constructive.',
+        question: 'Why are Shorts earnings shown separately from regular videos?',
+        answer: 'Regular videos and Shorts are paid in different ways by YouTube, so a view on a regular video usually earns much more than a view on a Short.',
       },
     ],
   },
@@ -311,53 +236,48 @@ export const ECOSYSTEM_APPS: EcosystemAppDetail[] = [
     slug: 'ghar-ledger',
     key: 'ghar-ledger',
     name: 'Ghar Ledger',
-    badge: 'Private Household Vendor & Expense Book',
+    badge: 'Your household hisaab book',
     category: 'Community & Family',
+    audience: 'Families',
     url: 'https://ghar.keshavsingh.in',
     ctaLabel: 'Open Ghar Ledger',
-    shortTagline: 'Track daily household vendors—milk, newspaper, house help, tuition & groceries—and reconcile monthly totals effortlessly.',
+    shortTagline: 'Keep the monthly hisaab for milk, newspaper, house help, tuition and groceries without a paper diary.',
     summary:
-      'Most personal finance apps target stock portfolios while ignoring the recurring daily vendor settlements every Indian household reconciles at month-end. Ghar Ledger provides a calm, zero-ad shared household book built around monthly bucketed calendars—recording daily milk liters, skipped newspaper days, extra water cans, maid attendance, and historical unit-rate changes without rewriting past months.',
-    whoItIsFor: 'Families and shared households replacing paper kitchen diaries and scattered WhatsApp messages for monthly vendor settlements.',
-    architectureStack: ['.NET 10 Web API', 'Angular 22 Signals Calendar', 'MongoDB Monthly Bucket Schema', 'Central SSO Household ACLs'],
-    systemArchitectureNotes: [
-      'Models vendor attendance using bounded monthly bucket documents ({ householdId, vendorId, yearMonth }) so a full 31-day grid loads in a single O(1) point read and never hits BSON growth limits.',
-      'Versions unit-price changes with effective-from dates so raising milk rate per liter on the 15th preserves accurate historical totals for days 1–14.',
-    ],
-    dataAndSecurityModel: [
-      'Enforces strict household-scoped ACL checks on every query keyed to verified Central SSO sub IDs.',
-      'Operates 100% ad-free with zero third-party analytics or ad-network scripts near private family records.',
+      'Every Indian home settles the same small bills at the end of the month: the milkman, the newspaper, the house help, tuition, water cans and the local kirana. I built Ghar Ledger to replace the kitchen diary and the scattered WhatsApp messages. Mark each day on a simple calendar, note skipped days or extra deliveries, and see what you owe at month-end. If a rate changes, your earlier months stay exactly as they were. There are no ads.',
+    whoItIsFor: 'Families and shared homes who want one clear monthly hisaab instead of a paper diary and WhatsApp notes.',
+    highlights: [
+      'Mark milk, newspaper and house help on a daily calendar',
+      'See exactly what you owe each vendor this month',
+      'Share the same hisaab with your family',
     ],
     capabilities: [
-      'Dedicated vendor profiles for milk delivery, newspaper, domestic help, tuition, water cans, tiffin, and local grocers.',
-      'Single-tap calendar day grid recording exact quantities, holiday skips, extra deliveries, and advance adjustments.',
-      'Shared household sync so spouses and family members see the exact same live month-end payable summary.',
+      'A separate page for each vendor: milk, newspaper, house help, tuition, water cans, tiffin and the grocery shop.',
+      'Tap a day on the calendar to note the quantity, a holiday, an extra delivery or an advance.',
+      'Your family sees the same month and the same total, so nobody argues at month-end.',
     ],
     workflows: [
       {
-        title: '1. Configure Household Vendors Once',
-        detail: 'Set unit pricing (per liter, per day, or monthly retainer) and invite family members under your Central SSO household.',
+        title: '1. Add your vendors once',
+        detail: 'Set the price per litre, per day or per month, and invite your family members to your home\'s book.',
       },
       {
-        title: '2. Log Exceptions in Five Seconds',
-        detail: 'Tap any calendar date to mark a skipped delivery or extra quantity and settle verified totals cleanly at month-end.',
+        title: '2. Note changes in a few seconds',
+        detail: 'Tap any date to mark a skipped or extra delivery, then settle the correct total at month-end.',
       },
     ],
-    privacyAndTrust: 'Access is strictly scoped to approved SSO members belonging to your specific household record—never monetized via third-party ads.',
-    relatedGuideSlug: 'mongodb-indexing-multi-tenant-dotnet-microservices',
-    relatedToolSlug: 'cron-jwt-epoch-developer-toolkit',
+    privacyAndTrust: 'Only the family members you approve can see your household book, and it is never used to show you ads.',
     faqs: [
       {
-        question: 'Does Ghar Ledger link to bank accounts or read SMS messages?',
-        answer: 'No. Ghar Ledger is a private manual household tally book with zero bank scraping, zero SMS reading, and zero credential collection.',
+        question: 'Does Ghar Ledger connect to my bank or read my SMS?',
+        answer: 'No. It is a simple household book that you fill in yourself. It never reads your bank, your SMS or any passwords.',
       },
       {
-        question: 'What happens if our milk or tiffin vendor changes their per-unit rate mid-month?',
-        answer: 'Rate updates carry an effective-from calendar date, so historical entries from the 1st through the 14th retain their original price while days from the 15th onward calculate at the updated rate.',
+        question: 'What if the milkman changes his rate in the middle of the month?',
+        answer: 'You enter the date the new rate starts. Days before it keep the old price and days after it use the new one.',
       },
       {
-        question: 'Can two family members update daily attendance from separate phones?',
-        answer: 'Yes. Household ACLs tied to Central SSO let approved family members view and log daily quantities against the same synchronized monthly bucket.',
+        question: 'Can two people in the family update it from different phones?',
+        answer: 'Yes. Approved family members can all see and update the same month.',
       },
     ],
   },
@@ -365,107 +285,94 @@ export const ECOSYSTEM_APPS: EcosystemAppDetail[] = [
     slug: 'famsphere',
     key: 'famsphere',
     name: 'FamSphere Mobile App',
-    badge: 'Android & iOS Private Family Companion',
+    badge: 'A private family app for your phone',
     category: 'Community & Family',
+    audience: 'Families',
     url: '/apps/famsphere',
-    ctaLabel: 'Read Architecture & Privacy',
-    shortTagline: 'Expo React Native mobile app uniting family QR onboarding, step tracking, Image-to-PDF tools & private circle safety.',
+    ctaLabel: 'Read about FamSphere',
+    shortTagline: 'A private, ad-free family app for Android and iPhone: steps, document scanning and family check-ins.',
     summary:
-      'FamSphere (package ID in.keshavsingh.famsphere) extends the keshavsingh.in ecosystem to Android and iOS devices using React Native and Expo. Engineered around strict Google Play Data Safety transparency, FamSphere combines on-device pedometer step insights, offline camera Image-to-PDF conversion, signed QR family device pairing, and biometric local unlock inside a completely ad-free mobile companion.',
-    whoItIsFor: 'Families using the private keshavsingh.in ecosystem across Android and iOS smartphones.',
-    architectureStack: ['React Native / Expo', 'Android & iOS Hardware Sensors', 'OS Keystore / Biometric Auth', 'Encrypted Family Circle Sync'],
-    systemArchitectureNotes: [
-      'Executes Image-to-PDF document rendering and daily step-counter aggregation directly on-device so personal media files never require cloud round-trips.',
-      'Pairs family smartphones via short-lived cryptographically signed QR challenges tied to your Central SSO household.',
-    ],
-    dataAndSecurityModel: [
-      'Requests OS hardware permissions (Activity Recognition, Camera, optional Contacts/Location) strictly just-in-time with plain-language disclosures.',
-      'Zero advertising SDKs, zero cross-app tracking identifiers, and full self-service data deletion documented at keshavsingh.in/data-deletion.',
+      'FamSphere is the phone app I am building for my family\'s private circle, for Android and iPhone. You join your family by scanning a QR code, unlock the app with your fingerprint or face, count your daily steps, and turn photos of receipts or homework into a PDF right on your phone. Family members can check in with each other in an emergency. The app has no ads, and it explains why it needs each permission before asking.',
+    whoItIsFor: 'Families who use my apps together and want a simple, private companion on Android or iPhone.',
+    highlights: [
+      'Join your family circle by scanning a QR code',
+      'Turn photos of receipts or homework into a PDF',
+      'Count your steps and check in with family',
     ],
     capabilities: [
-      'Signed QR-based family device onboarding with OS Keystore token storage and biometric unlock.',
-      'On-device physical-activity step counter, distance, and calorie estimates with optional private family circle sync.',
-      'Offline camera scanner and multi-page Image-to-PDF receipt/homework converter.',
-      'Permission-transparent emergency circle check-ins.',
+      'Join your family by scanning a QR code, and unlock the app with your fingerprint or face.',
+      'A step counter with distance and calories, which you can choose to share with your family circle.',
+      'A camera scanner that turns photos of receipts or homework into a multi-page PDF, even without internet.',
+      'Emergency check-ins with your family circle.',
     ],
     workflows: [
       {
-        title: '1. Just-in-Time Permission Transparency',
-        detail: 'Every hardware sensor explains its exact local purpose before invoking Android or iOS permission dialogs.',
+        title: '1. Clear about permissions',
+        detail: 'Before the app asks for your camera, steps or location, it tells you in plain words why it needs it.',
       },
       {
-        title: '2. Scan, Convert & Sync Privately',
-        detail: 'Generate clean PDFs offline or pair family devices via signed QR codes under your own household boundary.',
+        title: '2. Scan and share only when you want',
+        detail: 'Make PDFs on your phone without internet, or add a family member by scanning a QR code.',
       },
     ],
-    privacyAndTrust: 'Detailed disclosures for Health & Fitness data, Files & Media, Contacts, and Location are published verbatim at https://keshavsingh.in/privacy-policy.',
-    relatedGuideSlug: 'micro-app-monetization-ethics-user-trust',
-    relatedToolSlug: 'cron-jwt-epoch-developer-toolkit',
+    privacyAndTrust: 'Exactly what the app collects about fitness, files, contacts and location is written out on the privacy policy page of this site.',
     faqs: [
       {
-        question: 'Where is FamSphere’s official Google Play privacy policy hosted?',
-        answer: 'Directly at https://keshavsingh.in/privacy-policy alongside dedicated deletion instructions at https://keshavsingh.in/data-deletion.',
+        question: 'Where is the FamSphere privacy policy?',
+        answer: 'It is on the privacy policy page of keshavsingh.in, and the data deletion page explains how to remove your data.',
       },
       {
-        question: 'Does Image-to-PDF upload my personal documents to an external server?',
-        answer: 'No. Camera capture cropping and multi-page PDF assembly run locally on your Android or iOS handset so personal receipts and school forms remain on-device unless you explicitly share them.',
+        question: 'Are my scanned documents uploaded anywhere?',
+        answer: 'No. Scanning and making the PDF happen on your own phone, so your receipts and school forms stay with you unless you choose to share them.',
       },
       {
-        question: 'Does FamSphere include third-party mobile advertising SDKs?',
-        answer: 'Zero. FamSphere ships without mobile ad networks or cross-app tracking SDKs to keep family circles completely private.',
+        question: 'Does FamSphere show ads or track me across other apps?',
+        answer: 'No. There are no ads and no tracking across other apps.',
       },
     ],
   },
   {
     slug: 'portfolio',
     key: 'portfolio',
-    name: 'Developer Portfolio & CV',
-    badge: 'Dedicated Engineering Resume Subdomain',
+    name: 'My Portfolio & CV',
+    badge: 'My work and career',
     category: 'Engineering & Career',
+    audience: 'About Me',
     url: 'https://portfolio.keshavsingh.in',
-    ctaLabel: 'Open portfolio.keshavsingh.in',
-    shortTagline: 'Focused software architecture resume, enterprise experience timeline, open-source GitHub repositories & instant PDF CV export.',
+    ctaLabel: 'Visit my portfolio',
+    shortTagline: 'My work history, projects I have shared on GitHub, and a CV you can download.',
     summary:
-      'To keep keshavsingh.in dedicated 100% to public browser calculators, creator studios, and long-form engineering documentation, Keshav Singh’s personal hiring portfolio is isolated cleanly on portfolio.keshavsingh.in. Engineering managers and technical recruiters can review enterprise system deliveries across Publicis Sapient, R Systems, Marlabs, and Unthinkable Solutions, inspect GitHub repositories, and generate a formatted PDF resume client-side.',
-    whoItIsFor: 'Technical recruiters, engineering directors, and enterprise teams reviewing senior .NET, Azure, AWS, and Angular architecture experience.',
-    architectureStack: ['Angular 22 Standalone UI', 'pdfmake Client PDF Engine', 'GitHub REST Repository Feed', 'Zero-Ad Distraction-Free Shell'],
-    systemArchitectureNotes: [
-      'Compiles structured JSON career history into downloadable vector PDF resumes directly inside the browser using pdfmake—eliminating stale static PDF attachments.',
-      'Integrates live public repository metadata from GitHub while remaining completely free of third-party display ad scripts.',
-    ],
-    dataAndSecurityModel: [
-      'Static HTTPS delivery with strict Referrer-Policy and zero advertising cookies so hiring teams browse with instant load speed.',
+      'This is where I keep my professional side, on its own site so this one can stay about my family apps and tools. You can read about the companies I have worked with, including Publicis Sapient, R Systems, Marlabs and Unthinkable Solutions, look through projects I have shared on GitHub, and download an up-to-date copy of my CV as a PDF. If you would like to work with me, there is a way to get in touch there too.',
+    whoItIsFor: 'Recruiters, hiring managers and anyone who wants to know about my work and career.',
+    highlights: [
+      'Read about the companies I have worked with',
+      'Browse projects I have shared on GitHub',
+      'Download my latest CV as a PDF',
     ],
     capabilities: [
-      'Interactive role timeline covering enterprise deliveries across .NET Core/.NET 10, Angular, Azure AD B2C, gRPC, Kubernetes, and AWS.',
-      'One-click client-side vector PDF CV builder alongside print-formatted web resume view.',
-      'Curated open-source GitHub project index and direct architecture inquiry channel.',
+      'A timeline of my roles and the work I did in each.',
+      'A CV you can download as a PDF or print straight from the page.',
+      'A list of my shared projects on GitHub and a way to contact me.',
     ],
     workflows: [
       {
-        title: '1. Inspect Enterprise Architecture Outcomes',
-        detail: 'Filter experience across Publicis Sapient, R Systems, Marlabs, and Unthinkable Solutions by cloud, identity, and performance outcomes.',
+        title: '1. Look through my experience',
+        detail: 'Read about my time at Publicis Sapient, R Systems, Marlabs and Unthinkable Solutions.',
       },
       {
-        title: '2. Export Vector PDF CV Instantly',
-        detail: 'Download an always-current PDF resume directly in the browser or reach out via the encrypted Contact Hub.',
+        title: '2. Get my CV',
+        detail: 'Download an always up-to-date PDF of my CV, or send me a message.',
       },
     ],
-    privacyAndTrust: 'Hosted on a dedicated zero-ad subdomain (portfolio.keshavsingh.in) specifically for technical hiring and peer review.',
-    relatedGuideSlug: 'federated-sso-dotnet-angular-architecture',
-    relatedToolSlug: 'cron-jwt-epoch-developer-toolkit',
+    privacyAndTrust: 'My portfolio lives on its own ad-free site, portfolio.keshavsingh.in.',
     faqs: [
       {
-        question: 'Why was the developer portfolio separated onto portfolio.keshavsingh.in?',
-        answer: 'Isolating hiring CVs onto portfolio.keshavsingh.in gives recruiters a fast, zero-ad experience while dedicating keshavsingh.in to free public calculators and 16+ deep engineering guides.',
+        question: 'Why is your portfolio on a separate site?',
+        answer: 'So recruiters get a quick, ad-free page about my career, while keshavsingh.in stays focused on the free tools and apps I made for families, students and creators.',
       },
       {
-        question: 'How is the downloadable PDF resume generated?',
-        answer: 'Instead of serving a static PDF file that drifts out of date, portfolio.keshavsingh.in compiles structured career JSON into a crisp vector PDF directly inside the visitor’s browser via pdfmake.',
-      },
-      {
-        question: 'Where can I read technical deep-dives behind the projects listed on the CV?',
-        answer: 'Right here under keshavsingh.in/guides, where full C#/.NET 10, Angular 22, MongoDB, WebAuthn, and FFmpeg architectural decisions are documented.',
+        question: 'Is the CV always up to date?',
+        answer: 'Yes. The PDF is made fresh from my latest details each time you download it, instead of being an old saved file.',
       },
     ],
   },

@@ -3,11 +3,10 @@ import enJson from '../../assets/i18n/en.json';
 import hiJson from '../../assets/i18n/hi.json';
 import { ECOSYSTEM_APPS } from '../data/apps.catalog';
 import { CREATOR_CHANNELS, HUB_TOOLS } from '../data/creators-plans.catalog';
-import { ENGINEERING_GUIDES } from '../data/guides.catalog';
-import { APP_VISUALS, CHANNEL_VISUALS, GUIDE_CATEGORY_VISUALS, TOOL_VISUALS } from '../data/visuals';
+import { APP_VISUALS, CHANNEL_VISUALS, TOOL_VISUALS } from '../data/visuals';
 import { isValidContact } from '../pages/contact-about/about-contact.page';
 import { buildBreadcrumbs, serializeJsonLd, toAbsoluteUrl } from './seo-hub.service';
-import { appSchema, guideSchema, toolSchema } from './structured-data';
+import { appSchema, toolSchema } from './structured-data';
 
 function leafKeys(obj: Record<string, unknown>, prefix = ''): string[] {
   return Object.entries(obj).flatMap(([k, v]) =>
@@ -53,22 +52,13 @@ describe('structured data builders', () => {
     }
   });
 
-  it('emits a TechArticle with ISO dates for every guide', () => {
-    for (const guide of ENGINEERING_GUIDES) {
-      const [node] = guideSchema(guide);
-      expect(node['@type']).toBe('TechArticle');
-      expect(String(node['datePublished'])).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(String(node['dateModified'])).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    }
-  });
 });
 
 describe('visual identity coverage', () => {
-  it('gives every app, tool, channel and guide category its own icon', () => {
+  it('gives every app, tool and channel its own icon', () => {
     for (const a of ECOSYSTEM_APPS) expect(APP_VISUALS[a.slug], a.slug).toBeDefined();
     for (const t of HUB_TOOLS) expect(TOOL_VISUALS[t.slug], t.slug).toBeDefined();
     for (const c of CREATOR_CHANNELS) expect(CHANNEL_VISUALS[c.key], c.key).toBeDefined();
-    for (const g of ENGINEERING_GUIDES) expect(GUIDE_CATEGORY_VISUALS[g.category], g.category).toBeDefined();
   });
 });
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,51 +14,45 @@ function extractSlugs(relPath) {
   return Array.from(src.matchAll(/slug:\s*'([^']+)'/g)).map((m) => m[1]);
 }
 
-function extractGuideDates(relPath) {
-  const src = readFileSync(resolve(root, relPath), 'utf-8');
-  const map = new Map();
-  const blocks = src.split(/\{\s*\n\s*slug:/g).slice(1);
-  for (const b of blocks) {
-    const slugMatch = /^\s*'([^']+)'/.exec(b);
-    const updMatch = /updatedDate:\s*'(\d{4}-\d{2}-\d{2})'/.exec(b);
-    if (slugMatch) {
-      map.set(`guides/${slugMatch[1]}`, updMatch ? updMatch[1] : null);
-    }
-  }
-  return map;
-}
 
 // Dynamically read static indexable routes from src/app/app.routes.ts
 const staticContentRoutes = parseAppRoutes(root)
   .filter((r) => r.inSitemap)
   .map((r) => r.path);
 
-const guideSlugs = extractSlugs('src/app/data/guides-cards.catalog.ts');
-const guideDateMap = extractGuideDates('src/app/data/guides-cards.catalog.ts');
 const toolSlugs = extractSlugs('src/app/data/creators-plans.catalog.ts');
 const appSlugs = extractSlugs('src/app/data/apps.catalog.ts');
 
 const dynamicRoutes = [
-  ...guideSlugs.map((s) => `guides/${s}`),
   ...toolSlugs.map((s) => `tools/${s}`),
   ...appSlugs.map((s) => `apps/${s}`),
 ];
 
 const allPaths = Array.from(new Set([...staticContentRoutes, ...dynamicRoutes]));
-const today = new Date().toISOString().split('T')[0];
+// <lastmod> is the date of the last commit that changed the site's source, never the build date,
+// so unchanged pages don't claim fresh edits on every deploy.
+function lastSourceChange() {
+  try {
+    const d = execFileSync('git', ['log', '-1', '--format=%cs', '--', 'src'], { cwd: root, encoding: 'utf-8' }).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+  } catch {
+    // Not a git checkout: fall through.
+  }
+  return new Date().toISOString().split('T')[0];
+}
+const lastmod = lastSourceChange();
 
 function priorityFor(path) {
   if (path === '') return '1.0';
-  if (path === 'guides' || path === 'tools' || path.startsWith('guides/') || path.startsWith('tools/')) return '0.9';
-  if (path === 'apps' || path.startsWith('apps/') || path === 'creators' || path === 'about') return '0.8';
+  if (path === 'apps' || path.startsWith('apps/')) return '0.9';
+  if (path === 'tools' || path.startsWith('tools/') || path === 'creators' || path === 'about') return '0.8';
   return '0.7';
 }
 
 const xmlEntries = allPaths
   .map((p) => {
     const loc = p ? `${BASE_URL}/${p}` : `${BASE_URL}/`;
-    const lastmod = guideDateMap.get(p) || today;
-    const freq = p === '' || p === 'guides' || p === 'tools' || p === 'creators' ? 'weekly' : 'monthly';
+    const freq = p === '' || p === 'apps' || p === 'creators' ? 'weekly' : 'monthly';
     return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${freq}</changefreq>\n    <priority>${priorityFor(p)}</priority>\n  </url>`;
   })
   .join('\n');

@@ -38,17 +38,16 @@ import { IconComponent } from '../../ui/icon.component';
         </div>
 
         <div class="prose tools-editorial">
-          <h2>How Our Browser Utilities Are Engineered &amp; Verified</h2>
+          <h2>How these calculators work</h2>
           <p>
-            Every interactive utility hosted on <code>keshavsingh.in/tools</code> executes 100% locally inside your browser using deterministic TypeScript math functions—with zero mandatory account registration, zero server-side input logging, and instant reactivity on mobile and desktop viewports.
+            Every calculator here runs right inside your browser. You don't need an account, and nothing you type is sent anywhere or saved.
           </p>
           <ul>
-            <li><strong>Creator &amp; Video Production Suite:</strong> Model blended YouTube Long-Form + Shorts RPM unit economics, pre-time 3-second vertical comedy/katha hooks with Story Agent JSON export, and generate constrained-CRF <code>ffmpeg</code> encoding commands with accurate MP4 and CDN egress budgets.</li>
-            <li><strong>Vedic Astronomy &amp; Timekeeping Suite:</strong> Recompute sunrise-anchored Rahu Kaal, Yamaganda, Gulika, and Abhijit Muhurat windows for real geographic daylight lengths, and inspect exact 12&deg; lunar Tithi, 13&deg;20&prime; Nakshatra Pada, Nitya Yoga, and Karana geometry from Nirayana ecliptic longitudes.</li>
-            <li><strong>Backend, DevOps &amp; Technical SEO Suite:</strong> Simulate Redis cache offload and gRPC vs JSON REST tail latency before sizing Kubernetes replicas, generate unicode-escaped Schema.org JSON-LD blocks, and translate UTC cron expressions into Asia/Kolkata IST (+05:30) wall-clock schedules alongside JWT rotation audits.</li>
+            <li><strong>For the Hindu calendar:</strong> work out Rahu Kaal, Yamaganda, Gulika and Abhijit Muhurat from your own sunrise and sunset, and see how tithi, nakshatra, yoga and karana come from the positions of the Sun and Moon.</li>
+            <li><strong>For YouTube creators:</strong> estimate what long videos and Shorts could earn for Indian or international viewers, and plan the pacing of a Short so the opening hook lands in the first few seconds.</li>
           </ul>
           <p>
-            Each calculator page documents its underlying equations, step-by-step instructions, a worked real-world production scenario, and links to its companion long-form engineering guide in our <a routerLink="/guides">Original Editorial Library</a>.
+            Each calculator page explains its steps, shows a worked example and answers common questions. For the full daily Panchang, open my <a href="https://panchang.keshavsingh.in" target="_blank" rel="noopener noreferrer">Panchang app</a>.
           </p>
         </div>
       </div>

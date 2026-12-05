@@ -1,7 +1,6 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 import { ECOSYSTEM_APPS } from './data/apps.catalog';
 import { HUB_TOOLS } from './data/creators-plans.catalog';
-import { GUIDE_CARDS } from './data/guides-cards.catalog';
 
 export const serverRoutes: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Prerender },
@@ -22,14 +21,6 @@ export const serverRoutes: ServerRoute[] = [
     },
   },
   { path: 'creators', renderMode: RenderMode.Prerender },
-  { path: 'guides', renderMode: RenderMode.Prerender },
-  {
-    path: 'guides/:slug',
-    renderMode: RenderMode.Prerender,
-    async getPrerenderParams() {
-      return GUIDE_CARDS.map((g) => ({ slug: g.slug }));
-    },
-  },
   { path: 'plans', renderMode: RenderMode.Prerender },
   { path: 'roadmap', renderMode: RenderMode.Prerender },
   { path: 'interact', renderMode: RenderMode.Prerender },

@@ -5,8 +5,7 @@ import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterLinkActive, Ro
 import { filter, map, mergeMap } from 'rxjs/operators';
 import { ECOSYSTEM_APPS } from './data/apps.catalog';
 import { CREATOR_CHANNELS, HUB_TOOLS } from './data/creators-plans.catalog';
-import { GUIDE_CARDS } from './data/guides-cards.catalog';
-import { APP_VISUALS, CHANNEL_VISUALS, GUIDE_CATEGORY_VISUALS, TOOL_VISUALS, VisualIdentity, gradientOf, visualOf } from './data/visuals';
+import { APP_VISUALS, CHANNEL_VISUALS, TOOL_VISUALS, VisualIdentity, gradientOf, visualOf } from './data/visuals';
 import { ConsentChoice, ConsentService } from './services/consent.service';
 import { EcosystemApiService } from './services/ecosystem-api.service';
 import { I18nHubService } from './services/i18n-hub.service';
@@ -107,7 +106,6 @@ const THEME_KEY = 'ks_hub_theme';
               <li><a routerLink="/apps">{{ i18n.t('nav.apps') }}</a></li>
               <li><a routerLink="/tools">{{ i18n.t('nav.tools') }}</a></li>
               <li><a routerLink="/creators">{{ i18n.t('nav.creators') }}</a></li>
-              <li><a routerLink="/guides">{{ i18n.t('nav.guides') }}</a></li>
               <li><a routerLink="/plans">{{ i18n.t('nav.plans') }}</a></li>
               <li><a routerLink="/roadmap">{{ i18n.t('nav.roadmap') }}</a></li>
               <li><a routerLink="/status">System Status</a></li>
@@ -289,9 +287,8 @@ export class AppComponent implements OnInit {
   readonly gradient = gradientOf;
 
   readonly navLinks: { route: string; key: string; icon: IconName }[] = [
-    { route: '/guides', key: 'nav.guides', icon: 'book' },
-    { route: '/tools', key: 'nav.tools', icon: 'calculator' },
     { route: '/apps', key: 'nav.apps', icon: 'sparkles' },
+    { route: '/tools', key: 'nav.tools', icon: 'calculator' },
     { route: '/creators', key: 'nav.creators', icon: 'play' },
     { route: '/about', key: 'nav.about', icon: 'user' },
   ];
@@ -319,13 +316,6 @@ export class AppComponent implements OnInit {
       desc: this.i18n.t(`items.apps.${a.slug}.shortTagline`, a.shortTagline),
       route: `/apps/${a.slug}`,
       visual: visualOf(APP_VISUALS, a.slug),
-    })),
-    ...GUIDE_CARDS.map((g) => ({
-      kind: this.i18n.t('nav.guides'),
-      title: g.title,
-      desc: g.summary,
-      route: `/guides/${g.slug}`,
-      visual: visualOf(GUIDE_CATEGORY_VISUALS, g.category),
     })),
     ...CREATOR_CHANNELS.map((c) => ({
       kind: this.i18n.t('nav.creators'),

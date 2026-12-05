@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Post-build SSG quality & SEO gate: runs automatically on every `npm run build` (and GitHub Actions deploy)
- * so new guides, tools, apps, or routes can never silently ship with thin content, missing canonicals,
+ * so new tools, apps, or routes can never silently ship with thin content, missing canonicals,
  * stale sitemap entries, or AdSense script leaks on noindex/error pages.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -71,8 +71,11 @@ for (const file of htmlFiles) {
     .trim();
   const wordCount = bodyText ? bodyText.split(/\s+/).length : 0;
 
-  if (route.startsWith('/guides/') && wordCount < 900) {
-    errors.push(`[Content] Guide ${route} has only ${wordCount} words (minimum 900)`);
+  if (route.startsWith('/apps/') && wordCount < 300) {
+    errors.push(`[Content] App page ${route} has only ${wordCount} words (minimum 300)`);
+  }
+  if (route.startsWith('/guides')) {
+    errors.push(`[Content] ${route} should not exist: the guides section was removed`);
   }
   if (route.startsWith('/tools/') && wordCount < 450) {
     errors.push(`[Content] Tool ${route} has only ${wordCount} words (minimum 450)`);
@@ -87,7 +90,7 @@ if (!existsSync(sitemapPath)) {
 } else {
   const sitemapXml = readFileSync(sitemapPath, 'utf-8');
   const locs = Array.from(sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)).map((m) => m[1]);
-  if (locs.length < 30) {
+  if (locs.length < 15) {
     errors.push(`[SEO] sitemap.xml only contains ${locs.length} URLs`);
   }
   for (const loc of locs) {
