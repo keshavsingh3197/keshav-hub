@@ -7,18 +7,18 @@ export const routes: Routes = [
     component: HomePageComponent,
     pathMatch: 'full',
     data: {
-      title: 'Keshav Singh — Engineering Guides, Vedic Calculators & Creator Tools | keshavsingh.in',
+      title: 'Keshav Singh — Free Apps for Families, Students & Creators | keshavsingh.in',
       description:
-        'Sixteen original .NET 10, FFmpeg, WebGL & Vedic astronomy guides plus 8 free client-side calculators and platform case studies by Keshav Singh.',
+        'Live Hindu Panchang for your city, a birth-tithi finder, festival quiz and free apps by Keshav Singh for families, students and YouTube creators, in English and Hindi.',
     },
   },
   {
     path: 'apps',
     loadComponent: () => import('./pages/apps/apps.page').then((m) => m.AppsPageComponent),
     data: {
-      title: 'Ecosystem System Architecture & Platform Case Studies | keshavsingh.in',
+      title: 'My Apps for Families, Students & Creators | keshavsingh.in',
       description:
-        'System architecture case studies across all 8 platforms on *.keshavsingh.in including AnimStudio AI, Hindu Panchang, Pratiyogita, SocialPulse, Content Blog, Ghar Ledger, FamSphere, and Portfolio.',
+        'Seven free apps by Keshav Singh: Hindu Panchang, Ghar Ledger, FamSphere, Pratiyogita, AnimStudio AI, SocialPulse and his portfolio.',
     },
   },
   {
@@ -29,9 +29,9 @@ export const routes: Routes = [
     path: 'tools',
     loadComponent: () => import('./pages/tools/tools.page').then((m) => m.ToolsPageComponent),
     data: {
-      title: '8 Free Creator, FFmpeg, Vedic Astronomy & Architecture Calculators | keshavsingh.in',
+      title: 'Free Panchang & YouTube Calculators | keshavsingh.in',
       description:
-        'Free client-side utilities: YouTube RPM Estimator, 3D Short Pacing Planner, Vikram Samvat & Rahu Kaal, Microservices Capacity, FFmpeg Bitrate, Lunar Tithi Explorer, JSON-LD Generator, and Cron/JWT Planner.',
+        'Free calculators that run in your browser: YouTube earnings estimator, Shorts pacing planner, Vikram Samvat & Rahu Kaal calculator, and Tithi & Nakshatra explorer.',
     },
   },
   {
@@ -46,19 +46,6 @@ export const routes: Routes = [
       description:
         'Discover official YouTube creator channels (@keshavsinghworld, @OmkarShivBhakti, @KESHAV-ANIM-FF), original 3D animations, and searchable video episodes.',
     },
-  },
-  {
-    path: 'guides',
-    loadComponent: () => import('./pages/guides/guides.page').then((m) => m.GuidesPageComponent),
-    data: {
-      title: '16 Original Engineering, FFmpeg, Vedic Astronomy & Policy Guides | keshavsingh.in',
-      description:
-        'In-depth technical guides covering .NET 10 Passkey SSO, AES-256-GCM LLM failover, FFmpeg xfade/loudnorm, Lahiri Ayanamsa Tithi math, MongoDB ESR indexes, and Angular SSG SEO.',
-    },
-  },
-  {
-    path: 'guides/:slug',
-    loadComponent: () => import('./pages/guides/guide-detail.page').then((m) => m.GuideDetailPageComponent),
   },
   {
     path: 'plans',
@@ -76,7 +63,7 @@ export const routes: Routes = [
     path: 'roadmap',
     loadComponent: () => import('./pages/plans/plans-roadmap.page').then((m) => m.RoadmapPageComponent),
     data: {
-      title: 'Engineering Release Changelog & Architecture Milestones | keshavsingh.in',
+      title: 'What’s New Across My Apps | keshavsingh.in',
       description:
         'Shipped engineering releases and active development tracks across keshavsingh.in, AnimStudio AI, Hindu Panchang, and Pratiyogita.',
       noindex: true,
@@ -100,9 +87,9 @@ export const routes: Routes = [
     path: 'about',
     loadComponent: () => import('./pages/contact-about/about-contact.page').then((m) => m.AboutPageComponent),
     data: {
-      title: 'About Keshav Singh — Software Architect & Publishing Standards | keshavsingh.in',
+      title: 'About Keshav Singh — Why I Build Free Apps | keshavsingh.in',
       description:
-        'Author biography, enterprise .NET/cloud engineering background, editorial verification standards, and domain governance for keshavsingh.in.',
+        'Who Keshav Singh is, why he builds free apps for families, students and creators, and how to reach him.',
     },
   },
   {
@@ -145,7 +132,7 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/legal/legal.page').then((m) => m.TermsPageComponent),
     data: {
       title: 'Terms & Conditions | keshavsingh.in',
-      description: 'Terms governing use of calculators, technical guides, and connected apps across keshavsingh.in.',
+      description: 'Terms governing use of the calculators and connected apps across keshavsingh.in.',
       inSitemap: false,
       adsEligible: false,
     },
@@ -155,7 +142,7 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/legal/legal.page').then((m) => m.TermsPageComponent),
     data: {
       title: 'Terms & Conditions | keshavsingh.in',
-      description: 'Terms governing use of calculators, technical guides, and connected apps across keshavsingh.in.',
+      description: 'Terms governing use of the calculators and connected apps across keshavsingh.in.',
       canonicalPath: '/terms',
       noindex: true,
       inSitemap: false,
@@ -232,7 +219,7 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/legal/legal.page').then((m) => m.SitemapPageComponent),
     data: {
       title: 'Complete Site Directory | keshavsingh.in',
-      description: 'Directory of all tools, application case studies, technical articles, and policy pages on keshavsingh.in.',
+      description: 'Directory of every app, calculator and policy page on keshavsingh.in.',
       noindex: true,
       inSitemap: false,
       adsEligible: false,
@@ -242,8 +229,8 @@ export const routes: Routes = [
     path: 'resume',
     loadComponent: () => import('./pages/legal/legal.page').then((m) => m.ResumeBridgePageComponent),
     data: {
-      title: 'Engineering Resume & Portfolio Bridge | keshavsingh.in',
-      description: 'Keshav Singh’s engineering CV and PDF resume live at portfolio.keshavsingh.in.',
+      title: 'Resume & Portfolio | keshavsingh.in',
+      description: 'Keshav Singh’s CV and PDF resume live at portfolio.keshavsingh.in.',
       noindex: true,
       inSitemap: false,
       adsEligible: false,

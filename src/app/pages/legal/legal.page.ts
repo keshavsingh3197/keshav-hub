@@ -1,7 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ECOSYSTEM_APPS } from '../../data/apps.catalog';
-import { GUIDE_CARDS } from '../../data/guides-cards.catalog';
 import { HUB_TOOLS } from '../../data/creators-plans.catalog';
 import { ConsentChoice, ConsentService } from '../../services/consent.service';
 import { I18nHubService } from '../../services/i18n-hub.service';
@@ -179,20 +178,20 @@ export class SecurityPageComponent {
         <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home') }}</a> / <span>Terms &amp; Conditions</span></div>
         <span class="eyebrow">Legal &amp; Compliance</span>
         <h1>{{ i18n.t('pages.termsTitle') }}</h1>
-        <p class="lead">Guidelines governing fair use of keshavsingh.in tools, guides, and connected web applications.</p>
+        <p class="lead">Guidelines governing fair use of keshavsingh.in calculators, app pages, and connected web applications.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container prose">
         <h2>1. Acceptable Use</h2>
-        <p>Interactive calculators, documentation articles, and creator showcases on keshavsingh.in are provided for informational, educational, and productivity use. Automated scraping, abusive traffic bursts, or probing authenticated SSO endpoints is prohibited.</p>
+        <p>Interactive calculators, app pages, and creator showcases on keshavsingh.in are provided for informational, educational, and productivity use. Automated scraping, abusive traffic bursts, or probing authenticated SSO endpoints is prohibited.</p>
         <h2>2. Intellectual Property</h2>
-        <p>Original guides, editorial layouts, custom 3D animation series, and platform source branding belong to Keshav Singh unless explicitly licensed under an open-source repository license such as MIT on GitHub.</p>
+        <p>Original written content, page layouts, custom 3D animation series, and platform source branding belong to Keshav Singh unless explicitly licensed under an open-source repository license such as MIT on GitHub.</p>
         <h2>3. External Subdomains &amp; Third-Party Links</h2>
         <p>Links pointing to sibling platforms (e.g. studio, panchang, pratiyogita, portfolio) remain governed by shared ecosystem security rules; external third-party platforms (such as YouTube or GitHub) follow their respective terms of service.</p>
         <h2>4. No Warranty</h2>
-        <p>All calculators and reference guides are supplied "as is" without express or implied guarantees of specific revenue, exam outcomes, or uptime.</p>
+        <p>All calculators and app information are supplied "as is" without express or implied guarantees of specific revenue, exam outcomes, or uptime.</p>
         <p><a routerLink="/contact">Contact us</a> with questions regarding permissions or licensing.</p>
       </div>
     </section>
@@ -260,14 +259,14 @@ export class CookiePolicyPageComponent {
         <div class="breadcrumb"><a routerLink="/">Home</a> / <span>Disclaimer</span></div>
         <span class="eyebrow">Legal &amp; Compliance</span>
         <h1>General &amp; Calculator Disclaimer</h1>
-        <p class="lead">Important scope disclosures for financial estimators, calendar calculations, and technical tutorials.</p>
+        <p class="lead">Important scope disclosures for creator earnings estimates and calendar calculations.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container prose">
-        <h2>Creator Revenue &amp; Capacity Estimates</h2>
-        <p>Outputs from the YouTube RPM Estimator and Microservices Capacity Planner are mathematical simulations for planning only. Real-world ad payouts and cloud infrastructure bills fluctuate based on geography, seasonal budgets, network hops, and vendor pricing.</p>
+        <h2>Creator Revenue Estimates</h2>
+        <p>Outputs from the YouTube Earnings Estimator and Shorts Pacing Planner are mathematical simulations for planning only. Real-world ad payouts fluctuate based on audience geography, seasonal advertiser budgets, and platform policies.</p>
         <h2>Vedic Calendar &amp; Astronomical Notice</h2>
         <p>Vedic Muhurat and Kaal windows depend closely on exact geographic coordinates and observational traditions. Consult local planetary longitude views on <a href="https://panchang.keshavsingh.in" target="_blank" rel="noopener noreferrer">panchang.keshavsingh.in</a> and regional priests for religious ceremonies.</p>
         <h2>External Links Policy Compliance</h2>
@@ -290,7 +289,7 @@ export class DisclaimerPageComponent {
         <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home') }}</a> / <span>Sitemap</span></div>
         <span class="eyebrow">Directory</span>
         <h1>{{ i18n.t('pages.sitemapTitle') }}</h1>
-        <p class="lead">Every public tool, ecosystem application guide, article, and policy route hosted on keshavsingh.in.</p>
+        <p class="lead">Every public calculator, app page, and policy route hosted on keshavsingh.in.</p>
       </div>
     </section>
 
@@ -300,14 +299,13 @@ export class DisclaimerPageComponent {
           <h2>Primary Hub Sections</h2>
           <ul>
             <li><a routerLink="/">Home Overview</a></li>
-            <li><a routerLink="/apps">All 8 Ecosystem Platforms &amp; Apps</a></li>
+            <li><a routerLink="/apps">All 7 Apps</a></li>
             <li><a routerLink="/tools">Interactive Tools Hub</a></li>
             <li><a routerLink="/creators">Creator Channels &amp; Video Series</a></li>
-            <li><a routerLink="/guides">Original Engineering &amp; Creator Guides</a></li>
             <li><a routerLink="/plans">Plans &amp; Membership Tiers</a></li>
             <li><a routerLink="/roadmap">2026–2027 Public Roadmap</a></li>
             <li><a routerLink="/interact">How to Interact</a></li>
-            <li><a routerLink="/about">About &amp; Editorial Standards</a></li>
+            <li><a routerLink="/about">About Keshav</a></li>
             <li><a routerLink="/contact">Contact Support</a></li>
           </ul>
 
@@ -330,24 +328,18 @@ export class DisclaimerPageComponent {
             }
           </ul>
 
-          <h2>Platform Guides</h2>
+          <h2>Apps</h2>
           <ul>
             @for (a of apps; track a.slug) {
               <li><a [routerLink]="['/apps', a.slug]">{{ a.name }}</a></li>
             }
           </ul>
 
-          <h2>Technical &amp; Creator Articles</h2>
-          <ul>
-            @for (g of guides; track g.slug) {
-              <li><a [routerLink]="['/guides', g.slug]">{{ g.title }}</a></li>
-            }
-          </ul>
           <h2>Legacy &amp; Convenience Shortcuts</h2>
           <ul>
             <li><a routerLink="/privacy">/privacy</a> (FamSphere Google Play URL &rarr; Privacy Policy)</li>
             <li><a routerLink="/resume">/resume</a> (Portfolio CV bridge &rarr; portfolio.keshavsingh.in)</li>
-            <li><a routerLink="/data-deletion">/data-deletion</a> (Account &amp; Data Deletion Guide)</li>
+            <li><a routerLink="/data-deletion">/data-deletion</a> (Account &amp; Data Deletion Instructions)</li>
             <li><a routerLink="/robots">/robots</a> (Crawler Directives Overview)</li>
           </ul>
         </div>
@@ -359,7 +351,6 @@ export class SitemapPageComponent {
   readonly i18n = inject(I18nHubService);
   readonly tools = HUB_TOOLS;
   readonly apps = ECOSYSTEM_APPS;
-  readonly guides = GUIDE_CARDS;
 }
 
 @Component({
@@ -381,7 +372,7 @@ export class SitemapPageComponent {
 Allow: /
 
 Sitemap: https://keshavsingh.in/sitemap.xml</pre>
-        <p>All public calculators, guides, ecosystem walkthroughs, and policy documents are open to search indexing. See the full <a routerLink="/sitemap">HTML Sitemap</a> or raw <a href="/sitemap.xml">sitemap.xml</a>.</p>
+        <p>All public calculators, app pages, and policy documents are open to search indexing. See the full <a routerLink="/sitemap">HTML Sitemap</a> or raw <a href="/sitemap.xml">sitemap.xml</a>.</p>
       </div>
     </section>
   `,
@@ -424,16 +415,16 @@ export class DataDeletionPageComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home') }}</a> / <span>Engineering Resume</span></div>
+        <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home') }}</a> / <span>Resume</span></div>
         <span class="eyebrow">Dedicated Portfolio Subdomain</span>
         <h1>{{ i18n.t('pages.resumeTitle') }}</h1>
-        <p class="lead">Keshav’s personal software career timeline, .NET / Azure / AWS skills, GitHub repositories, and printable PDF CV now live cleanly on portfolio.keshavsingh.in.</p>
+        <p class="lead">Keshav’s career timeline, skills, projects, and printable PDF CV now live on portfolio.keshavsingh.in.</p>
       </div>
     </section>
     <section class="section">
       <div class="container prose card">
         <h2>Why This Moved to portfolio.keshavsingh.in</h2>
-        <p>We separated Keshav Singh’s personal hiring CV from the main keshavsingh.in domain so recruiters enjoy a focused distraction-free experience while keshavsingh.in hosts interactive browser calculators, creator studios, and original engineering guides.</p>
+        <p>We separated Keshav Singh’s personal hiring CV from the main keshavsingh.in domain so recruiters enjoy a focused distraction-free experience while keshavsingh.in stays focused on Keshav and the apps he builds for families, students, schools, and creators.</p>
         <div class="pill-bar" style="margin-top: 1rem;">
           <a href="https://portfolio.keshavsingh.in/resume" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Full Resume &amp; PDF CV &#8599;</a>
           <a href="https://portfolio.keshavsingh.in" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open portfolio.keshavsingh.in &#8599;</a>

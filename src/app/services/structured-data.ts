@@ -1,6 +1,5 @@
 import type { EcosystemAppDetail } from '../data/apps.catalog';
 import type { HubToolMeta } from '../data/creators-plans.catalog';
-import type { EngineeringGuide } from '../data/guides.catalog';
 import { SITE_ORIGIN, SOCIAL_IMAGE } from './seo-hub.service';
 
 /** schema.org builders for rich results. Pure functions so they are unit-testable without a DOM. */
@@ -62,43 +61,3 @@ export function toolSchema(tool: HubToolMeta): Record<string, unknown>[] {
   return nodes;
 }
 
-export function guideSchema(guide: EngineeringGuide): Record<string, unknown>[] {
-  const url = `${SITE_ORIGIN}/guides/${guide.slug}`;
-  const words = [
-    guide.title,
-    guide.summary,
-    ...guide.takeaways,
-    ...guide.sections.flatMap((s) => [
-      s.heading,
-      ...s.paragraphs,
-      ...(s.bullets ?? []),
-      s.codeBlock?.caption ?? '',
-      s.codeBlock?.code ?? '',
-    ]),
-    ...(guide.faqs ?? []).flatMap((f) => [f.question, f.answer]),
-  ]
-    .join(' ')
-    .trim()
-    .split(/\s+/).length;
-
-  const nodes: Record<string, unknown>[] = [
-    {
-      '@type': 'TechArticle',
-      '@id': `${url}#article`,
-      headline: guide.title,
-      description: guide.summary,
-      articleSection: guide.category,
-      datePublished: guide.publishedDate,
-      dateModified: guide.updatedDate,
-      timeRequired: `PT${guide.readMinutes}M`,
-      wordCount: words,
-      mainEntityOfPage: url,
-      image: SOCIAL_IMAGE,
-      inLanguage: 'en',
-      author: { '@type': 'Person', name: 'Keshav Singh', url: `${SITE_ORIGIN}/about` },
-      publisher: ORG_REF,
-    },
-  ];
-  if (guide.faqs?.length) nodes.push(faqPage(url, guide.faqs));
-  return nodes;
-}

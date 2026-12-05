@@ -16,17 +16,17 @@
   - `https://panchang.keshavsingh.in/` (Hindu Panchang & Vedic Calendar)
   - `https://pratiyogita.keshavsingh.in/` (School Olympiads, Sports & Zero-Log Live Quiz)
   - `https://social.keshavsingh.in/` (SocialPulse Creator Analytics)
-  - `https://blog.keshavsingh.in/` (Engineering Content Blog)
   - `https://ghar.keshavsingh.in/` (Ghar Ledger Private Household Book)
 
 ## 2. Dynamic Route, Sitemap & AdSense Compliance Rules (Never Skip)
 1. **Single Source of Truth (`src/app/app.routes.ts`):**
    - Every new route MUST explicitly declare `data.title`, `data.description`, and when non-content/utility/legal/error, `noindex: true`, `inSitemap: false`, and `adsEligible: false`.
-   - `tools/generate-sitemap.mjs` dynamically reads `app.routes.ts` + `guides-cards.catalog.ts` + `creators-plans.catalog.ts` + `apps.catalog.ts`. Never maintain separate hardcoded URL lists.
+   - `tools/generate-sitemap.mjs` dynamically reads `app.routes.ts` + `creators-plans.catalog.ts` + `apps.catalog.ts`, and stamps `<lastmod>` with the last commit date of `src/` (never the build date). Never maintain separate hardcoded URL lists.
    - `tools/postbuild-adsense-hygiene.mjs` dynamically strips `adsbygoogle.js` from every route marked `noindex: true` or `adsEligible: false` (including `/404` and `404.html`), while keeping `<meta name="google-adsense-account">` intact.
 2. **Editorial & Tool Quality Floors (`tools/verify-ssg-quality.mjs`):**
    - Runs automatically at the end of `npm run build` (and in CI on every push).
-   - Every guide under `/guides/:slug` must render >= 900 words of original technical prose (with `GuideCodeBlock` / tables / FAQs) and register in `GUIDE_CARDS` + `guides-part*.data.ts`.
+   - The site is personal and people-first (apps for families, students and creators). The technical `/guides` section and developer calculators were removed on purpose; don't add engineering articles or stack jargon to visitor-facing copy.
+   - Every app page under `/apps/:slug` must render >= 300 words.
    - Every interactive tool under `/tools/:slug` must render >= 450 words (widget + methodology + worked example + FAQs) and add its icon in `src/app/data/visuals.ts` and translations in `src/assets/i18n/en.json` + `hi.json`.
    - Never hardcode stale dates in calculators—use `todayIsoDate()`.
 3. **Verification Before Deployment:**

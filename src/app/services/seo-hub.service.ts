@@ -25,7 +25,6 @@ const ROUTE_LD_ID = 'route-structured-data';
 const SEGMENT_LABELS: Record<string, string> = {
   apps: 'Apps',
   tools: 'Tools',
-  guides: 'Guides',
   creators: 'Creators',
   plans: 'Plans',
   roadmap: 'Roadmap',

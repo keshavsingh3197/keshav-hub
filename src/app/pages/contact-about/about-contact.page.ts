@@ -6,10 +6,26 @@ import { I18nHubService } from '../../services/i18n-hub.service';
 import { IconComponent, IconName } from '../../ui/icon.component';
 
 const ABOUT_FACTS: { icon: IconName; value: string; label: string }[] = [
-  { icon: 'code', value: '.NET 10 · Angular 22', label: 'Core engineering stack' },
-  { icon: 'server', value: 'Azure · AWS · Mongo', label: 'Cloud & data layer' },
-  { icon: 'lock', value: 'OAuth 2.1 · Passkeys', label: 'Central SSO security' },
-  { icon: 'film', value: 'Three.js · FFmpeg', label: '3D & media pipeline' },
+  { icon: 'heart', value: '7 apps', label: 'Built for families, students & creators' },
+  { icon: 'calculator', value: '4 free calculators', label: 'Creator earnings & Panchang helpers' },
+  { icon: 'youtube', value: '3 YouTube channels', label: 'Kathas, 3D comedy & behind-the-scenes' },
+  { icon: 'globe', value: 'English & Hindi', label: 'The site speaks both languages' },
+];
+
+const ABOUT_APPS: { name: string; link: string; external: boolean; text: string }[] = [
+  { name: 'Hindu Panchang & Sanskriti Hub', link: 'https://panchang.keshavsingh.in', external: true, text: 'Daily Tithi, Nakshatra, Rahu Kaal, Shubh Muhurat and fasting dates for your own city.' },
+  { name: 'Ghar Ledger', link: 'https://ghar.keshavsingh.in', external: true, text: 'A calm, ad-free household book for milk, newspaper, water cans and maid attendance, so month-end settling is easy.' },
+  { name: 'FamSphere', link: '/apps/famsphere', external: false, text: 'An ad-free family companion for your phone: step counts, Image-to-PDF and private family sharing.' },
+  { name: 'Pratiyogita', link: 'https://pratiyogita.keshavsingh.in', external: true, text: 'Fair scoreboards for school olympiads, local sports tournaments and YouTube livestream quizzes.' },
+  { name: 'AnimStudio AI', link: 'https://studio.keshavsingh.in', external: true, text: 'A video studio for storytellers making katha reels and 3D comedy Shorts in Hindi and English.' },
+  { name: 'SocialPulse Analytics', link: 'https://social.keshavsingh.in', external: true, text: 'Helps independent creators understand why some videos take off, so they can make more of what works.' },
+  { name: 'Portfolio & CV', link: 'https://portfolio.keshavsingh.in', external: true, text: 'Keshav’s professional profile, projects and resume.' },
+];
+
+const ABOUT_CHANNELS: { name: string; handle: string; url: string; text: string }[] = [
+  { name: 'Omkar Shiv Bhakti', handle: '@OmkarShivBhakti', url: 'https://www.youtube.com/@OmkarShivBhakti', text: 'Pauranik kathas, daily Panchang explainers, Aaj Ka Itihaas and 3D devotional stories for families.' },
+  { name: 'KESHAV-ANIM-FF', handle: '@KESHAV-ANIM-FF', url: 'https://www.youtube.com/@KESHAV-ANIM-FF', text: 'Original 3D animated comedy Shorts and character skits.' },
+  { name: 'Keshav Singh World', handle: '@keshavsinghworld', url: 'https://www.youtube.com/@keshavsinghworld', text: 'Product launches and behind-the-scenes looks at how the apps get built.' },
 ];
 
 @Component({
@@ -23,12 +39,12 @@ const ABOUT_FACTS: { icon: IconName; value: string; label: string }[] = [
         <div>
           <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home') }}</a> / <span>{{ i18n.t('nav.about') }}</span></div>
           <h1>{{ i18n.t('pages.aboutTitle') }}</h1>
-          <p class="lead">Software architect, technical author, and digital creator engineering open browser calculators, distributed .NET platforms, and 3D animated storytelling systems.</p>
+          <p class="lead">Hi, I’m Keshav Singh — a software architect and digital creator who builds free, simple apps for families, students, schools and Indian creators.</p>
         </div>
       </div>
     </section>
 
-    <section class="container facts" aria-label="Quick engineering facts">
+    <section class="container facts" aria-label="Quick facts">
       @for (f of facts; track f.label) {
         <div class="fact">
           <span class="icon-chip sm fact-chip"><app-icon [name]="f.icon" [size]="17" /></span>
@@ -39,64 +55,57 @@ const ABOUT_FACTS: { icon: IconName; value: string; label: string }[] = [
 
     <section class="section">
       <div class="container prose">
-        <h2>1. Author Background &amp; Enterprise Engineering Experience</h2>
+        <h2>Who I am</h2>
         <p>
-          <strong>Keshav Singh</strong> is a Software Architect and Senior Full-Stack Engineer based in India (B.Tech in Computer Science &amp; Engineering, Jaipur Engineering College &amp; Research Centre). Across enterprise engineering deliveries with <strong>Publicis Sapient</strong>, <strong>R Systems</strong>, <strong>Marlabs</strong>, and <strong>Unthinkable Solutions</strong>, he has designed, hardened, and scaled distributed C#/.NET backend microservices, Angular web frontends, multi-tenant identity authorities (OAuth 2.0/2.1, Azure AD B2C, FIDO2 WebAuthn), high-throughput gRPC pipelines, and cloud-native deployments on Microsoft Azure and AWS.
+          I studied Computer Science (B.Tech, Jaipur Engineering College &amp; Research Centre) and work as a software architect.
+          Outside my day job, keshavsingh.in is my personal home on the web: the place where I share the apps I build, my YouTube channels, and a way to reach me.
         </p>
+        <!-- TODO(Keshav): add a short personal note in your own words (where you grew up / live now, family, what you enjoy outside work) and, if you like, a real photo instead of the logo. -->
+
+        <h2>Why I build these apps</h2>
         <p>
-          Alongside enterprise architecture work, Keshav independently authors and operates the <code>*.keshavsingh.in</code> digital ecosystem—uniting public developer and creator calculators, Siddhantic/Drik Vedic astronomy software, automated 3D animation pipelines, and grassroots school olympiad platforms.
+          I build for my family, my community and fellow Indian creators. Each app is built around a small, everyday need — checking the day’s Tithi and Rahu Kaal before a puja,
+          settling the milk and newspaper bills at month-end without a paper diary, running a fair quiz or school competition, or helping a creator
+          understand their channel. I build each app to solve that one need simply, keep it free to use, and keep private family data away from ads.
+        </p>
+        <!-- TODO(Keshav): add the real story behind one or two apps (for example, who at home first asked for Ghar Ledger or the Panchang). -->
+
+        <h2>What each app helps you do</h2>
+        <ul>
+          @for (a of apps; track a.name) {
+            <li>
+              @if (a.external) {
+                <a [href]="a.link" target="_blank" rel="noopener noreferrer"><strong>{{ a.name }}</strong></a>
+              } @else {
+                <a [routerLink]="a.link"><strong>{{ a.name }}</strong></a>
+              }
+              — {{ a.text }}
+            </li>
+          }
+        </ul>
+        <p>
+          There are also four <a routerLink="/tools">free calculators</a> that run right in your browser: a YouTube earnings estimator, a Shorts pacing planner,
+          a Vikram Samvat &amp; Rahu Kaal calculator, and a Tithi &amp; Nakshatra explorer.
         </p>
 
-        <h2>2. Editorial Originality, Code Verification &amp; Mathematical Rigor</h2>
-        <p>
-          Every long-form guide under <a routerLink="/guides">/guides</a> and every browser utility under <a routerLink="/tools">/tools</a> follows four strict editorial and engineering rules:
-        </p>
+        <h2>My YouTube channels</h2>
         <ul>
-          <li><strong>First-Hand Production Authorship:</strong> Articles are written directly from code running in our live repositories—covering real problems we solved such as Web Locks multi-tab refresh serialization, AES-256-GCM multi-key LLM failover, cumulative FFmpeg <code>xfade</code> A/V sync math, and Newton-Raphson lunar Tithi solvers.</li>
-          <li><strong>Transparent Client-Side Equations:</strong> None of our eight calculators hide behind opaque server calls. Every formula, codec efficiency factor, cache-hit equation, and planetary slice index is documented openly on the page and backed by automated Vitest unit suites.</li>
-          <li><strong>Astronomical &amp; Cultural Care:</strong> Devotional kathas and Panchang tools cross-check Lahiri Chitrapaksha sidereal coordinates, geographic sunrise refraction angles, and classical Muhurta treatises rather than repeating static midnight tables.</li>
-          <li><strong>Ongoing Maintenance &amp; Corrections:</strong> Guides carry explicit publication and modification dates and are updated whenever framework versions (such as Angular 22 static pre-rendering or .NET 10 runtime APIs) evolve. Readers can submit technical errata anytime via our <a routerLink="/contact">Contact Inbox</a>.</li>
+          @for (c of channels; track c.handle) {
+            <li><a [href]="c.url" target="_blank" rel="noopener noreferrer"><strong>{{ c.name }}</strong> ({{ c.handle }})</a> — {{ c.text }}</li>
+          }
         </ul>
 
-        <h2>3. Ecosystem Domain Separation &amp; Privacy Governance</h2>
-        <div class="table-scroll">
-          <table>
-            <caption>Domain Architecture &amp; Purpose Separation Across *.keshavsingh.in</caption>
-            <thead>
-              <tr>
-                <th>Domain / Property</th>
-                <th>Core Role</th>
-                <th>Access &amp; Privacy Posture</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>keshavsingh.in</code></td>
-                <td>16 technical guides, 8 client-side calculators &amp; platform case studies</td>
-                <td>Free public SSG HTML; zero login; fail-closed cookie consent</td>
-              </tr>
-              <tr>
-                <td><code>portfolio.keshavsingh.in</code></td>
-                <td>Software engineering CV, enterprise career timeline &amp; client PDF resume</td>
-                <td>Dedicated zero-ad hiring subdomain for recruiters</td>
-              </tr>
-              <tr>
-                <td><code>id.keshavsingh.in</code></td>
-                <td>Central .NET 10 OAuth2 + FIDO2 Passkey Single Sign-On authority</td>
-                <td>Strict origin allowlist; HttpOnly rotating refresh sessions</td>
-              </tr>
-              <tr>
-                <td><code>studio / panchang / pratiyogita / ghar</code></td>
-                <td>Specialized 3D video studio, Vedic calendar, olympiads &amp; family ledger</td>
-                <td>Scoped stateless JWTs; zero ad tracking on private household data</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <h2>Say hello</h2>
+        <p>
+          Whether you have a question about an app, an idea for a new feature, found something that isn’t working, or want to collaborate on a
+          competition or video, write to me through the <a routerLink="/contact">contact page</a> or at
+          <a href="mailto:keshavsingh4522@gmail.com">keshavsingh4522&#64;gmail.com</a>. You can also find me on
+          <a href="https://www.linkedin.com/in/keshavsingh3197/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+        </p>
 
         <div class="cta-row about-cta">
-          <a routerLink="/guides" class="btn btn-primary btn-sm">Read All 16 Technical Guides</a>
-          <a routerLink="/tools" class="btn btn-outline btn-sm">Try All 8 Free Calculators</a>
+          <a routerLink="/apps" class="btn btn-primary btn-sm">Explore the Apps</a>
+          <a routerLink="/tools" class="btn btn-outline btn-sm">Try the Free Calculators</a>
           <a routerLink="/contact" class="btn btn-outline btn-sm">Contact Keshav</a>
           <a href="https://portfolio.keshavsingh.in" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Portfolio &amp; CV <app-icon name="external" [size]="14" /></a>
         </div>
@@ -112,13 +121,14 @@ const ABOUT_FACTS: { icon: IconName; value: string; label: string }[] = [
     .fact strong { display: block; font-size: 0.94rem; }
     .fact span:last-child { font-size: 0.8rem; color: var(--text-muted); }
     .fact-chip { background: linear-gradient(135deg, var(--primary), var(--accent)); }
-    .table-scroll { overflow-x: auto; }
     .about-cta { margin-top: 1.5rem; }
   `,
 })
 export class AboutPageComponent {
   readonly i18n = inject(I18nHubService);
   readonly facts = ABOUT_FACTS;
+  readonly apps = ABOUT_APPS;
+  readonly channels = ABOUT_CHANNELS;
 }
 
 /** Subject values are the exact strings the Admin Contact Inbox already receives; labels are localized. */

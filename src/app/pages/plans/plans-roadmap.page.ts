@@ -14,7 +14,7 @@ import { I18nHubService } from '../../services/i18n-hub.service';
         <span class="eyebrow">{{ i18n.t('sections.plansEyebrow') }}</span>
         <h1>{{ i18n.t('pages.plansTitle') }}</h1>
         <p class="lead">
-          All public tools, guides, Vedic calendars, and open-source notes remain free forever. Verified SSO memberships unlock saved multi-app workspaces, creator collaboration, and transparent tournament patronage.
+          All public calculators, Vedic calendars, and app pages remain free forever. A single verified account unlocks saved multi-app workspaces, creator collaboration, and transparent tournament patronage.
         </p>
       </div>
     </section>
@@ -45,7 +45,7 @@ import { I18nHubService } from '../../services/i18n-hub.service';
             Unlike closed platforms that force separate paid subscriptions inside every sub-tool, membership across
             <code>*.keshavsingh.in</code> centers on a single verified account managed via
             <a href="https://admin.keshavsingh.in" target="_blank" rel="noopener noreferrer">admin.keshavsingh.in</a>.
-            Because every resource server verifies the same central identity token, once an account request is reviewed, you keep access across AnimStudio AI workspaces, Social Analytics benchmarks, Content Blog discussions, and Pratiyogita coordination.
+            Because every resource server verifies the same central identity token, once an account request is reviewed, you keep access across AnimStudio AI workspaces, SocialPulse Analytics benchmarks, and Pratiyogita coordination.
           </p>
           <p>
             Ready to request an approved creator workspace, discuss a sponsored competition, or collaborate on video tools? Submit a direct request through our
@@ -83,7 +83,7 @@ export class PlansPageComponent {
         <span class="eyebrow">Public Product Roadmap</span>
         <h1>{{ i18n.t('pages.roadmapTitle') }}</h1>
         <p class="lead">
-          Transparent engineering and creator schedule covering keshavsingh.in utilities, AnimStudio AI 3D pipelines, bilingual channel launches, and community tournaments.
+          What’s coming next for the apps on keshavsingh.in, AnimStudio AI videos, bilingual channel launches, and community tournaments.
         </p>
       </div>
     </section>
@@ -140,7 +140,7 @@ export class RoadmapPageComponent {
         <span class="eyebrow">Community &amp; Collaboration</span>
         <h1>{{ i18n.t('pages.interactTitle') }}</h1>
         <p class="lead">
-          Every way to engage with Keshav Singh and sibling platforms safely—from live quiz participation and commented technical notes to direct messages and open-source PRs.
+          Every way to connect with Keshav Singh and his apps safely—from live quiz participation and YouTube channels to direct messages.
         </p>
       </div>
     </section>
@@ -156,10 +156,10 @@ export class RoadmapPageComponent {
           </article>
 
           <article class="card">
-            <span class="badge badge-accent">Technical Discussion</span>
-            <h2>Blog Comments &amp; Code Reviews</h2>
-            <p class="muted">Read C#/.NET, AWS, Azure, SQL, and Docker chapters on Content Blog and join moderated SSO comment threads with fellow backend developers.</p>
-            <a href="https://blog.keshavsingh.in" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open Tech Blog &#8599;</a>
+            <span class="badge badge-accent">Watch &amp; Comment</span>
+            <h2>YouTube Channels</h2>
+            <p class="muted">Watch Pauranik kathas and Panchang explainers, 3D comedy Shorts, and behind-the-scenes app updates, and share your thoughts in the comments.</p>
+            <a routerLink="/creators" class="btn btn-outline btn-sm">See the Channels &rarr;</a>
           </article>
 
           <article class="card">

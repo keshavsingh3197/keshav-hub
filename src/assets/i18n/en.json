@@ -4,81 +4,57 @@
     "nativeName": "English"
   },
   "nav": {
-    "brandSub": "Guides · Tools · Architecture",
+    "brandSub": "Apps for families, students & creators",
     "home": "Home",
     "apps": "Apps",
     "tools": "Tools",
     "creators": "Creators",
-    "guides": "Guides",
     "plans": "Plans",
     "about": "About",
     "contact": "Contact",
     "portfolio": "Portfolio ↗",
     "searchBtn": "Search",
-    "searchPlaceholder": "Search 16 guides, 8 tools, apps…",
+    "searchPlaceholder": "Search apps, tools, channels…",
     "skip": "Skip to content",
     "menu": "Menu",
     "security": "Security",
     "roadmap": "Changelog",
-    "searchEmpty": "No matches — try “FFmpeg”, “Passkey”, “Tithi” or “SSO”."
-  },
-  "hero": {
-    "eyebrow": "keshavsingh.in · Engineering, Astronomy & Creator Publication",
-    "title": "Original Engineering Guides, Vedic Calculators & Creator Tools",
-    "lead": "Sixteen production-tested technical guides, eight free browser calculators, and eight interconnected .NET 10 & Angular 22 platforms authored by Keshav Singh.",
-    "ctaTools": "Try All 8 Free Tools",
-    "ctaApps": "Explore Case Studies",
-    "ctaCreators": "Watch Creator Series",
-    "portfolioNote": "Looking specifically for my software engineering resume and enterprise experience timeline?",
-    "portfolioLink": "Visit portfolio.keshavsingh.in",
-    "snapshotTitle": "Published & Maintained on keshavsingh.in"
-  },
-  "finder": {
-    "eyebrow": "Quick Goal Finder",
-    "title": "What Would You Like to Solve Today?",
-    "subtitle": "Jump straight to an interactive browser calculator or long-form technical playbook."
+    "searchEmpty": "No matches — try “Panchang”, “quiz” or “YouTube”."
   },
   "sections": {
-    "toolsEyebrow": "8 Standalone Browser Utilities",
-    "toolsTitle": "Free Calculators & Generators for Engineers & Creators",
-    "toolsSub": "100% client-side TypeScript calculations backed by open formulas, worked production scenarios, and FAQs.",
-    "openAllTools": "Open All 8 Tools",
-    "appsEyebrow": "System Architecture Case Studies",
-    "appsTitle": "Inside the Eight Connected Platforms Under *.keshavsingh.in",
-    "appsSub": "Detailed system design, security boundaries, and user workflows across every web and mobile platform.",
-    "compareApps": "Browse All Case Studies",
+    "toolsEyebrow": "Free calculators",
+    "toolsTitle": "Free calculators for the Hindu calendar and YouTube",
+    "toolsSub": "They run in your browser, with clear steps and examples.",
+    "openAllTools": "See all calculators",
+    "appsEyebrow": "My apps",
+    "appsTitle": "Apps for families, students & creators",
+    "appsSub": "Each app opens on its own website under keshavsingh.in.",
+    "compareApps": "See all apps",
     "creatorsEyebrow": "Creator & Storytelling Studios",
     "creatorsTitle": "Official Video Channels & 3D Animated Series",
-    "creatorsSub": "Weekly software architecture walkthroughs, daily Panchang & Pauranik Kathas, and original 3D comedy Shorts.",
+    "creatorsSub": "Daily Panchang, Pauranik katha and original 3D comedy Shorts.",
     "openCreatorHub": "Explore Creator Hub",
-    "guidesEyebrow": "Original Technical Publication",
-    "guidesTitle": "In-Depth Architecture, FFmpeg, Vedic Math & Policy Guides",
-    "guidesSub": "1,300+ word engineering articles featuring real C#/.NET 10, TypeScript, FFmpeg, and ephemeris code.",
-    "browseAllGuides": "Browse All 16 Guides",
     "plansEyebrow": "Access, Membership & Collaboration",
     "plansTitle": "How to Participate, Subscribe & Collaborate",
-    "plansSub": "All public calculators and guides remain free forever alongside verified Central SSO workspaces.",
+    "plansSub": "Everything public on this site stays free.",
     "viewPlans": "View Access Tiers",
     "viewRoadmap": "Release Changelog",
     "howToInteract": "How to Interact"
   },
   "common": {
     "launchCalculator": "Open calculator & methodology →",
-    "readGuide": "Read guide",
     "openApp": "Open app ↗",
     "visitChannel": "Visit Channel on YouTube ↗",
-    "readArticle": "Read full technical guide →",
-    "editorialDisclosure": "Editorial & Advertiser Disclosure: All calculators, code examples, and engineering guides on keshavsingh.in are authored first-hand by Keshav Singh from live software systems. Eligible content pages may display Google AdSense contextual or personalized ads governed transparently by our Privacy & Cookie Policies.",
+    "editorialDisclosure": "Everything on keshavsingh.in is written and built by Keshav Singh. Some pages show Google ads, as explained in the Privacy and Cookie policies.",
     "viewAll": "View all",
     "open": "Open",
     "subscribe": "Subscribe",
-    "minRead": "min read",
-    "learnMore": "Read case study"
+    "learnMore": "Learn more"
   },
   "footer": {
-    "desc": "Original .NET 10, Angular, FFmpeg & Vedic astronomy guides plus 8 free browser calculators by Keshav Singh — in English and Hindi.",
-    "explore": "Publication",
-    "websites": "Ecosystem",
+    "desc": "Free apps and calculators by Keshav Singh for families, students and creators — in English and Hindi.",
+    "explore": "Explore",
+    "websites": "My apps",
     "trust": "Trust & Legal",
     "portfolioNote": "Personal CV & Engineering Resume hosted separately at",
     "privacy": "Privacy Policy",
@@ -88,22 +64,20 @@
     "dataDeletion": "Delete my data",
     "sitemap": "Sitemap",
     "cookieSettings": "Cookie settings",
-    "madeIn": "Engineered in India",
+    "madeIn": "Made in India",
     "portfolio": "Portfolio & CV"
   },
   "pages": {
-    "appsTitle": "Ecosystem System Architecture & Platform Case Studies",
-    "appsLead": "Deep architectural walkthroughs, security models, and user workflows across all eight platforms built on *.keshavsingh.in.",
-    "toolsTitle": "8 Free Creator, FFmpeg, Vedic Astronomy & Backend Calculators",
-    "toolsLead": "100% client-side calculators and code generators with transparent equations, worked production examples, and FAQs.",
+    "appsTitle": "My apps for families, students & creators",
+    "appsLead": "Seven free apps, each with a simple job: plan your day, keep accounts, run a quiz, or make and grow videos.",
+    "toolsTitle": "Free calculators",
+    "toolsLead": "Four calculators for the Hindu calendar and for YouTube creators. They run in your browser and need no sign-up.",
     "creatorsTitle": "Creator Channels, 3D Animation Pipelines & Video Archive",
-    "creatorsLead": "Official YouTube channels, dual International + Indian 3D workflows inside AnimStudio AI, and searchable episode catalog.",
-    "guidesTitle": "Engineering, FFmpeg, Vedic Astronomy & Publisher Playbooks",
-    "guidesLead": "Sixteen original long-form technical guides authored directly from production .NET 10, Angular 22, WebGL, and ephemeris codebases.",
+    "creatorsLead": "My YouTube channels: daily Panchang and Pauranik katha, plus original 3D comedy Shorts.",
     "plansTitle": "Community Access, SSO Workspaces & Patronage",
-    "roadmapTitle": "Engineering Release Changelog & Active Tracks",
-    "interactTitle": "How Visitors, Creators & Developers Can Interact",
-    "aboutTitle": "About Keshav Singh & Editorial Engineering Standards",
+    "roadmapTitle": "What's new across my apps",
+    "interactTitle": "Ways to get involved",
+    "aboutTitle": "About Keshav Singh",
     "contactTitle": "Contact Keshav Singh & Ecosystem Support",
     "privacyTitle": "Privacy Policy (AdSense, Central SSO & FamSphere)",
     "termsTitle": "Terms & Conditions",
@@ -130,72 +104,47 @@
         "badge": "Vedic Calendar Utility",
         "shortDesc": "Convert Gregorian dates to Vikram & Shaka Samvat and calculate exact 8-slice daytime Rahu Kaal, Yamaganda, Gulika, and Abhijit windows."
       },
-      "api-latency-capacity-planner": {
-        "title": "Microservices Latency & Scaling Capacity Planner",
-        "badge": "Backend Architecture Calculator",
-        "shortDesc": "Simulate Redis cache database offload, gRPC vs JSON REST framing, p95 tail latency budgets, and Kubernetes pod counts."
-      },
-      "ffmpeg-video-bitrate-storage-calculator": {
-        "title": "FFmpeg Video Bitrate, CRF & Cloud Storage Estimator",
-        "badge": "Video Encoding Calculator",
-        "shortDesc": "Compute optimal H.264, H.265, and AV1 bitrates, CRF targets, MP4 sizes, CDN egress, and ready-to-run FFmpeg CLI commands."
-      },
       "tithi-nakshatra-lunar-phase-calculator": {
         "title": "Lunar Tithi, Paksha & Nakshatra Angle Explorer",
         "badge": "Vedic Astronomy Tool",
         "shortDesc": "Calculate exact Shukla/Krishna Tithi (1–30), % elapsed, Nakshatra (1–27) Pada, Nitya Yoga, and Karana from Sun–Moon longitudes."
-      },
-      "json-ld-seo-schema-generator": {
-        "title": "JSON-LD Structured Data & OpenGraph Validator",
-        "badge": "Technical SEO Utility",
-        "shortDesc": "Build unicode-escaped Schema.org JSON-LD (TechArticle, WebApplication, FAQPage) and OpenGraph tags with SERP length checks."
-      },
-      "cron-jwt-epoch-developer-toolkit": {
-        "title": "Cron Schedule, IST Epoch & JWT Rotation Planner",
-        "badge": "DevOps & Auth Utility",
-        "shortDesc": "Translate UTC 5-field Cron schedules into Asia/Kolkata IST (+05:30), decode Unix Epochs, and audit JWT rotation lifetimes."
       }
     },
     "apps": {
       "animstudio": {
         "name": "AnimStudio AI",
         "badge": "3D Video & Shorts Studio",
-        "shortTagline": "Multi-track 2D/3D video production studio, Comedy 3D engine, Story Agent, Motion Copy & YouTube scheduler."
+        "shortTagline": "Turn your stories, katha and jokes into finished Shorts and YouTube videos."
       },
       "panchang": {
         "name": "Hindu Panchang & Sanskriti Hub",
         "badge": "Astronomical Vedic Calendar",
-        "shortTagline": "Sunrise-accurate Tithi, Nakshatra, Yoga, Karana, city muhurats, Choghadiya & Aaj Ka Itihaas."
+        "shortTagline": "Today's tithi, nakshatra, muhurat and Rahu Kaal for your own city, in Hindi or English."
       },
       "pratiyogita": {
         "name": "Pratiyogita",
         "badge": "Exams, Sports & Live Quiz Arena",
-        "shortTagline": "Grassroots school olympiads, local sports fixtures, toppers leaderboard & zero-log YouTube live quiz arena."
+        "shortTagline": "School olympiads, local sports, toppers lists and live YouTube quizzes in one fair place."
       },
       "social-analytics": {
         "name": "SocialPulse Analytics",
         "badge": "Creator Telemetry & RPM",
-        "shortTagline": "Growth benchmarking, Views-per-Subscriber outliers, RPM estimator & hook retention diagnostics."
-      },
-      "content-blog": {
-        "name": "Engineering Content Blog",
-        "badge": "Technical Knowledge Base",
-        "shortTagline": "Hands-on engineering notes on C#/.NET, Azure, AWS, Docker, Kubernetes, SQL & GoF design patterns."
+        "shortTagline": "Find out which of your videos really took off, and what your channel could earn."
       },
       "ghar-ledger": {
         "name": "Ghar Ledger",
         "badge": "Household Vendor Tracker",
-        "shortTagline": "Track daily household vendors—milk, newspaper, maid & tuition—and settle accurate monthly bills."
+        "shortTagline": "Keep the monthly hisaab for milk, newspaper, house help, tuition and groceries without a paper diary."
       },
       "famsphere": {
         "name": "FamSphere Mobile App",
         "badge": "Android & iOS Family App",
-        "shortTagline": "Expo React Native family companion featuring QR device pairing, step tracking, Image-to-PDF & safety tools."
+        "shortTagline": "A private, ad-free family app for Android and iPhone: steps, document scanning and family check-ins."
       },
       "portfolio": {
-        "name": "Developer Portfolio & CV",
+        "name": "My Portfolio & CV",
         "badge": "Engineering Resume Subdomain",
-        "shortTagline": "Software architecture career history, GitHub repositories & client-side PDF CV on portfolio.keshavsingh.in."
+        "shortTagline": "My work history, projects I have shared on GitHub, and a CV you can download."
       }
     }
   },
@@ -208,80 +157,84 @@
   },
   "home": {
     "hero": {
-      "badge": "16 Original Guides · 8 Browser Calculators · EN / हिन्दी",
-      "title": "Engineering Playbooks, Vedic Math",
-      "titleAccent": "& Free Creator Tools",
-      "lead": "Production-tested guides on .NET 10 SSO, FFmpeg filtergraphs, Three.js 3D animation, and Siddhantic astronomy — paired with eight instant browser calculators requiring zero sign-up.",
-      "ctaApps": "Read Engineering Guides",
-      "ctaTools": "Open 8 Free Calculators",
-      "tick1": "100% Client-Side Tools",
-      "tick2": "Real Production Code",
-      "tick3": "Privacy-First Architecture"
+      "badge": "Free apps · English & हिन्दी",
+      "hello": "Namaste, I'm Keshav",
+      "title": "I build free apps for",
+      "titleAccent": "families, students & creators",
+      "lead": "A Panchang for your city, a hisaab book for the house, quizzes for schools and a studio for YouTube stories. Everything here is something I made because someone around me needed it.",
+      "ctaApps": "Explore my apps",
+      "ctaToday": "See today's Panchang",
+      "tick1": "Free to use",
+      "tick2": "Hindi & English",
+      "tick3": "One sign-in for every app"
     },
     "stats": {
-      "apps": "Platform Case Studies",
-      "tools": "Browser Calculators",
-      "channels": "Creator Channels",
-      "guides": "Deep-Dive Guides"
+      "apps": "Apps you can use",
+      "tools": "Free calculators",
+      "channels": "YouTube channels",
+      "langs": "Languages"
     },
-    "goals": {
-      "title": "Pick a Track to Start Building or Calculating",
-      "video": {
-        "label": "Video & FFmpeg",
-        "desc": "Bitrates, xfade & 3D pacing"
-      },
-      "panchang": {
-        "label": "Vedic Astronomy",
-        "desc": "Tithi, Nakshatra & Rahu Kaal"
-      },
-      "engineering": {
-        "label": "Distributed .NET",
-        "desc": "Passkey SSO, MongoDB & gRPC"
-      },
-      "hiring": {
-        "label": "Author & CV",
-        "desc": "About Keshav & Portfolio"
-      }
+    "today": {
+      "eyebrow": "Today",
+      "title": "Today's Panchang, live",
+      "sub": "Straight from my Panchang app. Pick your city to see your own sunrise, Rahu Kaal and good times of the day."
     },
     "apps": {
-      "title": "System Architecture Case Studies",
-      "sub": "How eight specialized platforms share one zero-wildcard .NET 10 identity boundary."
+      "eyebrow": "Built for you",
+      "title": "Apps I made for real people",
+      "sub": "Pick who you are and jump straight in. Each one opens on its own website under keshavsingh.in."
     },
-    "tools": {
-      "title": "Eight Free Browser Calculators & Generators",
-      "sub": "Deterministic formulas, worked examples, and zero server-side input logging."
+    "play": {
+      "eyebrow": "Try it right here",
+      "title": "Play, check and calculate",
+      "sub": "Small things you can do on this page without signing up."
     },
-    "creators": {
-      "title": "Official Storytelling & Engineering Channels",
-      "sub": "Weekly architecture deep-dives, daily Vedic kathas, and original 3D comedy Shorts."
+    "videos": {
+      "eyebrow": "On YouTube",
+      "title": "Latest from my channels",
+      "sub": "Pauranik katha, daily Panchang and 3D comedy Shorts, made with my own AnimStudio app."
     },
-    "guides": {
-      "title": "Featured Technical & Creator Playbooks",
-      "sub": "Long-form tutorials with C#, TypeScript, FFmpeg, and astronomical derivations."
+    "story": {
+      "eyebrow": "My story",
+      "title": "Why these apps exist",
+      "p1": "I'm a software architect by profession and a creator by hobby. Instead of keeping my work at the office, I started building small, useful apps for the people around me.",
+      "home": {
+        "t": "It started at home",
+        "d": "Checking the tithi before a puja and keeping the monthly hisaab became the Panchang app and Ghar Ledger."
+      },
+      "community": {
+        "t": "Then the community",
+        "d": "Local schools needed a fair way to run olympiads and quizzes, so I built Pratiyogita."
+      },
+      "youtube": {
+        "t": "And on YouTube",
+        "d": "Telling katha and comedy stories as animated videos led to AnimStudio and SocialPulse."
+      },
+      "more": "Read more about me"
     },
     "trust": {
-      "title": "Engineered for Privacy, Speed & Transparency",
+      "title": "What you can count on",
       "noSell": {
-        "t": "Zero Data Broker Sales",
-        "d": "Calculators run locally in your browser."
+        "t": "Your data is not for sale",
+        "d": "I never sell or share what you enter."
       },
       "passkey": {
-        "t": "FIDO2 Passkeys & TLS",
-        "d": "Phishing-resistant central SSO."
+        "t": "Safe sign-in",
+        "d": "One secure account for all my apps."
       },
       "cookies": {
-        "t": "Fail-Closed Consent",
-        "d": "Non-personalised default until opt-in."
+        "t": "You choose cookies",
+        "d": "Nothing personalised until you say yes."
       },
       "human": {
-        "t": "First-Hand Authorship",
-        "d": "Written & maintained by Keshav Singh."
+        "t": "A real person",
+        "d": "Write to me and I reply myself."
       }
     },
     "cta": {
-      "title": "Questions, Technical Feedback, or Collaboration?",
-      "sub": "Reach out regarding architecture reviews, creator workspaces, or grassroots olympiad sponsorships.",
-      "button": "Contact Keshav"
+      "title": "Have an idea, a question or a request?",
+      "sub": "Tell me what would help your family, school or channel, and I may build it next.",
+      "button": "Write to me"
     }
   },
   "contact": {
