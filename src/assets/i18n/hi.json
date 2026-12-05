@@ -19,7 +19,9 @@
     "menu": "मेनू",
     "security": "सुरक्षा",
     "roadmap": "चेंजलॉग",
-    "searchEmpty": "कुछ नहीं मिला — “पंचांग”, “क्विज़” या “YouTube” आज़माएँ।"
+    "searchEmpty": "कुछ नहीं मिला — “पंचांग”, “क्विज़” या “YouTube” आज़माएँ।",
+    "festivals": "त्योहार",
+    "panchangGuide": "पंचांग कैसे पढ़ें"
   },
   "sections": {
     "toolsEyebrow": "मुफ़्त कैलकुलेटर",

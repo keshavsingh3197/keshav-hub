@@ -169,6 +169,26 @@ const TRUST_ITEMS: { key: string; icon: IconName; route: string }[] = [
       </div>
     </section>
 
+    <!-- Learn -->
+    <section class="section-tight">
+      <div class="container learn-grid">
+        <a routerLink="/panchang-guide" class="card card-interactive learn" style="--g1:#ea580c;--g2:#db2777">
+          <span class="learn-ico"><app-icon name="moon" [size]="28" /></span>
+          <span class="eyebrow">Learn</span>
+          <h3>How to read a Panchang</h3>
+          <p>Tithi, nakshatra, Rahu Kaal and Choghadiya explained in plain words, with a moon you can move yourself.</p>
+          <span class="tile-go">Read the guide <app-icon name="arrow" [size]="15" /></span>
+        </a>
+        <a routerLink="/festivals" class="card card-interactive learn" style="--g1:#7c3aed;--g2:#2563eb">
+          <span class="learn-ico"><app-icon name="calendar" [size]="28" /></span>
+          <span class="eyebrow">Explore</span>
+          <h3>Festivals through the year</h3>
+          <p>Every major festival month by month: its tithi, what it celebrates and how families observe it, plus all 24 Ekadashis.</p>
+          <span class="tile-go">See the festival calendar <app-icon name="arrow" [size]="15" /></span>
+        </a>
+      </div>
+    </section>
+
     <!-- Latest videos -->
     <section class="section alt-band">
       <div class="container">
@@ -295,6 +315,13 @@ const TRUST_ITEMS: { key: string; icon: IconName; route: string }[] = [
     .tool-strip { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
     .tool-chip { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.8rem 0.4rem 0.4rem; border-radius: 999px; border: 1px solid var(--border-soft); background: var(--surface); color: var(--text); font-size: 0.86rem; font-weight: 600; text-decoration: none !important; }
     .tool-chip:hover { border-color: var(--primary); }
+    .learn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1rem; }
+    .learn { position: relative; overflow: hidden; display: grid; gap: 0.4rem; color: var(--text); text-decoration: none !important; padding-top: 1.4rem; }
+    .learn::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--g1), var(--g2)); }
+    .learn .eyebrow { justify-self: start; }
+    .learn h3 { margin: 0; font-size: 1.25rem; }
+    .learn p { margin: 0; color: var(--text-muted); }
+    .learn-ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--g1), var(--g2)); }
     .channel-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
     .yt-btn { background: #dc2626; color: #fff; }
     .yt-btn:hover { background: #b91c1c; }

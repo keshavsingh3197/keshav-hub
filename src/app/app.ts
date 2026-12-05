@@ -106,6 +106,8 @@ const THEME_KEY = 'ks_hub_theme';
               <li><a routerLink="/apps">{{ i18n.t('nav.apps') }}</a></li>
               <li><a routerLink="/tools">{{ i18n.t('nav.tools') }}</a></li>
               <li><a routerLink="/creators">{{ i18n.t('nav.creators') }}</a></li>
+              <li><a routerLink="/festivals">{{ i18n.t('nav.festivals') }}</a></li>
+              <li><a routerLink="/panchang-guide">{{ i18n.t('nav.panchangGuide') }}</a></li>
               <li><a routerLink="/plans">{{ i18n.t('nav.plans') }}</a></li>
               <li><a routerLink="/roadmap">{{ i18n.t('nav.roadmap') }}</a></li>
               <li><a routerLink="/status">System Status</a></li>
@@ -289,6 +291,7 @@ export class AppComponent implements OnInit {
   readonly navLinks: { route: string; key: string; icon: IconName }[] = [
     { route: '/apps', key: 'nav.apps', icon: 'sparkles' },
     { route: '/tools', key: 'nav.tools', icon: 'calculator' },
+    { route: '/festivals', key: 'nav.festivals', icon: 'calendar' },
     { route: '/creators', key: 'nav.creators', icon: 'play' },
     { route: '/about', key: 'nav.about', icon: 'user' },
   ];
@@ -317,6 +320,20 @@ export class AppComponent implements OnInit {
       route: `/apps/${a.slug}`,
       visual: visualOf(APP_VISUALS, a.slug),
     })),
+    {
+      kind: this.i18n.t('nav.festivals'),
+      title: this.i18n.t('nav.festivals'),
+      desc: 'Hindu festivals month by month: tithi, meaning, traditions and all 24 Ekadashis.',
+      route: '/festivals',
+      visual: { icon: 'calendar', from: '#7c3aed', to: '#2563eb' },
+    },
+    {
+      kind: this.i18n.t('nav.panchangGuide'),
+      title: this.i18n.t('nav.panchangGuide'),
+      desc: 'Tithi, nakshatra, yoga, karana, Rahu Kaal and Choghadiya explained simply.',
+      route: '/panchang-guide',
+      visual: { icon: 'moon', from: '#ea580c', to: '#db2777' },
+    },
     ...CREATOR_CHANNELS.map((c) => ({
       kind: this.i18n.t('nav.creators'),
       title: `${c.name} (${c.handle})`,

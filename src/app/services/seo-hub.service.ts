@@ -26,6 +26,8 @@ const SEGMENT_LABELS: Record<string, string> = {
   apps: 'Apps',
   tools: 'Tools',
   creators: 'Creators',
+  festivals: 'Festivals',
+  'panchang-guide': 'How to read a Panchang',
   plans: 'Plans',
   roadmap: 'Roadmap',
   interact: 'Interact',

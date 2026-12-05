@@ -1,5 +1,6 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { ChoghadiyaSlot, DEFAULT_CITIES, LivePanchang, PanchangCity, PanchangLiveService } from '../../services/panchang-live.service';
 import { IconComponent } from '../icon.component';
 
@@ -17,7 +18,7 @@ function toMinutes(t: string): number | null {
 @Component({
   selector: 'app-panchang-today',
   standalone: true,
-  imports: [FormsModule, IconComponent],
+  imports: [FormsModule, RouterLink, IconComponent],
   template: `
     <div class="pt card">
       <div class="pt-head">
@@ -86,9 +87,12 @@ function toMinutes(t: string): number | null {
         <p class="muted">Couldn't reach the Panchang server just now. You can open it directly below.</p>
       }
 
-      <a href="https://panchang.keshavsingh.in" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm open">
-        Full Panchang, festivals &amp; Rashifal <app-icon name="external" [size]="14" />
-      </a>
+      <div class="links">
+        <a href="https://panchang.keshavsingh.in" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          Full Panchang, festivals &amp; Rashifal <app-icon name="external" [size]="14" />
+        </a>
+        <a routerLink="/panchang-guide" class="btn btn-outline btn-sm">What do these mean?</a>
+      </div>
     </div>
   `,
   styles: `
@@ -126,7 +130,7 @@ function toMinutes(t: string): number | null {
     .skeleton-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 0.6rem; }
     .sk { height: 72px; border-radius: 12px; background: linear-gradient(90deg, var(--surface-alt), var(--surface-muted), var(--surface-alt)); background-size: 200% 100%; animation: sh 1.2s infinite; }
     @keyframes sh { to { background-position: -200% 0; } }
-    .open { justify-self: start; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   `,
 })
 export class PanchangTodayComponent implements OnInit {
