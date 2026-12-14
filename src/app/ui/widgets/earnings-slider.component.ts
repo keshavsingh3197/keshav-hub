@@ -23,7 +23,7 @@ import { IconComponent } from '../icon.component';
       </label>
       <div class="pills" role="group" aria-label="Where most viewers are">
         @for (g of geos; track g.id) {
-          <button type="button" class="pill-btn" [class.active]="geo() === g.id" (click)="geo.set(g.id)">{{ g.label }}</button>
+          <button type="button" class="pill-btn" [class.active]="geo() === g.id" [attr.aria-pressed]="geo() === g.id" (click)="geo.set(g.id)">{{ g.label }}</button>
         }
       </div>
 

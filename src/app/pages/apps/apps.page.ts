@@ -27,7 +27,7 @@ type AudienceFilter = 'All' | EcosystemAppDetail['audience'];
         <div class="controls-bar card">
           <div class="pill-bar" role="group" aria-label="Filter apps by who they are for">
             @for (a of audiences; track a) {
-              <button type="button" class="pill-btn" [class.active]="selected() === a" (click)="selected.set(a)">
+              <button type="button" class="pill-btn" [class.active]="selected() === a" [attr.aria-pressed]="selected() === a" (click)="selected.set(a)">
                 {{ a === 'All' ? 'Everyone' : a }}
               </button>
             }
@@ -39,6 +39,9 @@ type AudienceFilter = 'All' | EcosystemAppDetail['audience'];
               [ngModel]="query()" (ngModelChange)="query.set($event)" />
           </div>
         </div>
+        <p class="result-count" role="status" aria-live="polite">
+          {{ filteredApps().length }} {{ filteredApps().length === 1 ? 'app' : 'apps' }}
+        </p>
 
         <div class="grid-2 apps-list">
           @for (app of filteredApps(); track app.slug) {
@@ -64,7 +67,8 @@ type AudienceFilter = 'All' | EcosystemAppDetail['audience'];
               </div>
             </article>
           } @empty {
-            <div class="card">
+            <div class="empty-state">
+              <span class="empty-ico" aria-hidden="true"><app-icon name="search" [size]="22" /></span>
               <h3>Nothing matches that search</h3>
               <p>Try a different word, or show every app.</p>
               <button type="button" class="btn btn-outline btn-sm" (click)="selected.set('All'); query.set('')">Show all apps</button>
@@ -84,10 +88,12 @@ type AudienceFilter = 'All' | EcosystemAppDetail['audience'];
     </section>
   `,
   styles: `
-    .controls-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .controls-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
+    .result-count { margin: 0 0 1rem; font-size: 0.84rem; font-weight: 600; color: var(--text-subtle); }
     .search-box { min-width: 0; flex: 1 1 260px; max-width: 360px; }
     .apps-list { margin-bottom: 2rem; }
     .app-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+    .app-card:focus-within { border-color: var(--primary); }
     .app-banner { height: 104px; display: flex; align-items: center; justify-content: space-between; padding: 0 1.25rem; color: #fff; }
     .aud { font-size: 0.75rem; font-weight: 700; background: rgba(255, 255, 255, 0.22); padding: 0.25rem 0.6rem; border-radius: 999px; }
     .app-body { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.1rem 1.25rem 1.25rem; flex: 1; }

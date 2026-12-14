@@ -61,10 +61,10 @@ import { I18nHubService } from '../../services/i18n-hub.service';
               <h2>Search Ecosystem Video Archive</h2>
               <p class="muted">Filter featured series and live synced uploads from id.keshavsingh.in across English and Hindi.</p>
             </div>
-            <div class="pill-bar">
-              <button type="button" class="pill-btn" [class.active]="selectedFormat() === 'all'" (click)="setFormat('all')">All Formats</button>
-              <button type="button" class="pill-btn" [class.active]="selectedFormat() === 'Short'" (click)="setFormat('Short')">Shorts</button>
-              <button type="button" class="pill-btn" [class.active]="selectedFormat() === 'Video'" (click)="setFormat('Video')">Full Videos</button>
+            <div class="pill-bar" role="group" aria-label="Filter videos by format">
+              <button type="button" class="pill-btn" [class.active]="selectedFormat() === 'all'" [attr.aria-pressed]="selectedFormat() === 'all'" (click)="setFormat('all')">All Formats</button>
+              <button type="button" class="pill-btn" [class.active]="selectedFormat() === 'Short'" [attr.aria-pressed]="selectedFormat() === 'Short'" (click)="setFormat('Short')">Shorts</button>
+              <button type="button" class="pill-btn" [class.active]="selectedFormat() === 'Video'" [attr.aria-pressed]="selectedFormat() === 'Video'" (click)="setFormat('Video')">Full Videos</button>
             </div>
           </div>
 

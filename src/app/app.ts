@@ -29,11 +29,12 @@ const THEME_KEY = 'ks_hub_theme';
   host: {
     '(document:keydown.escape)': 'closeModals()',
     '(document:keydown)': 'onGlobalKey($event)',
+    '(window:scroll)': 'onScroll()',
   },
   template: `
     <a class="skip-link" href="#main-content">{{ i18n.t('nav.skip') }}</a>
     <div class="app-shell">
-      <header class="site-header">
+      <header class="site-header" [class.scrolled]="scrolled()">
         <div class="container header-inner">
           <a routerLink="/" class="brand" aria-label="keshavsingh.in home" (click)="closeNav()">
             <img src="assets/k.png" width="36" height="36" alt="" class="brand-mark" />
@@ -45,12 +46,12 @@ const THEME_KEY = 'ks_hub_theme';
 
           <nav id="primary-nav" class="main-nav" [class.open]="mobileMenuOpen()" aria-label="Primary">
             @for (link of navLinks; track link.route) {
-              <a [routerLink]="link.route" routerLinkActive="active" (click)="closeNav()">
+              <a [routerLink]="link.route" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeNav()">
                 <app-icon [name]="link.icon" [size]="17" class="nav-ico" />
                 {{ i18n.t(link.key) }}
               </a>
             }
-            <a routerLink="/contact" routerLinkActive="active" class="mobile-only" (click)="closeNav()">
+            <a routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page" class="mobile-only" (click)="closeNav()">
               <app-icon name="mail" [size]="17" class="nav-ico" />
               {{ i18n.t('nav.contact') }}
             </a>
@@ -149,18 +150,23 @@ const THEME_KEY = 'ks_hub_theme';
       </footer>
 
       @if (searchOpen()) {
-        <div class="modal-backdrop" (click)="searchOpen.set(false)">
+        <div class="modal-backdrop" (click)="closeSearch()">
           <div class="search-modal" role="dialog" aria-modal="true" [attr.aria-label]="i18n.t('nav.searchBtn')" (click)="$event.stopPropagation()">
             <div class="search-head">
               <app-icon name="search" [size]="20" />
               <input #searchInput type="search" class="search-input" [placeholder]="i18n.t('nav.searchPlaceholder')"
                 [attr.aria-label]="i18n.t('nav.searchPlaceholder')" maxlength="80"
-                [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)" (keydown.enter)="goFirstResult()" />
+                role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="search-results"
+                [attr.aria-activedescendant]="searchResults().length ? 'search-opt-' + activeResult() : null"
+                [ngModel]="searchQuery()" (ngModelChange)="onSearchInput($event)"
+                (keydown.enter)="goActiveResult()" (keydown.arrowdown)="moveActive(1, $event)" (keydown.arrowup)="moveActive(-1, $event)" />
               <kbd>Esc</kbd>
             </div>
-            <div class="search-results">
-              @for (item of searchResults(); track item.route + item.title) {
-                <a [routerLink]="item.route" (click)="searchOpen.set(false)" class="search-row">
+            <div class="search-results" id="search-results" role="listbox" [attr.aria-label]="i18n.t('nav.searchBtn')">
+              @for (item of searchResults(); track item.route + item.title; let i = $index) {
+                <a [routerLink]="item.route" (click)="closeSearch(false)" class="search-row" role="option"
+                  [id]="'search-opt-' + i" [class.active]="i === activeResult()" [attr.aria-selected]="i === activeResult()"
+                  (mouseenter)="activeResult.set(i)">
                   <span class="icon-chip sm" [style.background]="gradient(item.visual)"><app-icon [name]="item.visual.icon" [size]="17" /></span>
                   <span class="search-text">
                     <strong>{{ item.title }}</strong>
@@ -193,7 +199,8 @@ const THEME_KEY = 'ks_hub_theme';
   `,
   styles: `
     .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
-    .site-header { position: sticky; top: 0; z-index: 50; background: var(--header-bg); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid var(--border-soft); }
+    .site-header { position: sticky; top: 0; z-index: 50; background: var(--header-bg); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid var(--border-soft); transition: box-shadow 180ms ease; }
+    .site-header.scrolled { box-shadow: var(--shadow-md); }
     .header-inner { display: flex; align-items: center; gap: 1rem; height: 68px; }
     .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--text); text-decoration: none !important; flex-shrink: 0; }
     .brand-mark { width: 36px; height: 36px; border-radius: 10px; }
@@ -203,6 +210,7 @@ const THEME_KEY = 'ks_hub_theme';
     .brand-text small { font-size: 0.7rem; color: var(--text-subtle); font-weight: 500; }
     .main-nav { display: flex; align-items: center; gap: 0.1rem; margin-inline: auto; }
     .main-nav a { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.7rem; border-radius: 9px; color: var(--text-muted); font-size: 0.9rem; font-weight: 600; text-decoration: none !important; white-space: nowrap; }
+    .main-nav a { transition: background-color 140ms ease, color 140ms ease; }
     .main-nav a:hover, .main-nav a.active { background: var(--primary-soft); color: var(--primary); }
     .nav-ico { display: none; }
     .mobile-only { display: none !important; }
@@ -234,7 +242,8 @@ const THEME_KEY = 'ks_hub_theme';
     .search-input { flex: 1; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 1.05rem; outline: none; min-width: 0; }
     .search-results { overflow-y: auto; max-height: min(60vh, 520px); padding: 0.5rem; display: grid; gap: 0.2rem; }
     .search-row { display: flex; gap: 0.8rem; align-items: center; padding: 0.6rem 0.7rem; border-radius: 12px; color: var(--text); text-decoration: none !important; }
-    .search-row:hover, .search-row:focus-visible { background: var(--primary-soft); }
+    .search-row:hover, .search-row:focus-visible, .search-row.active { background: var(--primary-soft); }
+    .search-row.active strong { color: var(--primary); }
     .search-text { flex: 1; min-width: 0; display: grid; }
     .search-text strong { font-size: 0.93rem; }
     .search-text small { color: var(--text-muted); font-size: 0.8rem; }
@@ -286,6 +295,10 @@ export class AppComponent implements OnInit {
   readonly mobileMenuOpen = signal(false);
   readonly searchOpen = signal(false);
   readonly searchQuery = signal('');
+  readonly activeResult = signal(0);
+  readonly scrolled = signal(false);
+  /** Element that had focus before the search dialog opened, so focus can return to it on close. */
+  private searchReturnFocus: HTMLElement | null = null;
   readonly gradient = gradientOf;
 
   readonly navLinks: { route: string; key: string; icon: IconName }[] = [
@@ -392,9 +405,15 @@ export class AppComponent implements OnInit {
   onGlobalKey(event: KeyboardEvent): void {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
-      if (this.searchOpen()) this.searchOpen.set(false);
+      if (this.searchOpen()) this.closeSearch();
       else this.openSearch();
     }
+  }
+
+  onScroll(): void {
+    if (!this.isBrowser) return;
+    const past = window.scrollY > 8;
+    if (past !== this.scrolled()) this.scrolled.set(past);
   }
 
   toggleTheme(): void {
@@ -412,21 +431,53 @@ export class AppComponent implements OnInit {
 
   openSearch(): void {
     this.searchQuery.set('');
+    this.activeResult.set(0);
+    if (this.isBrowser) {
+      const active = this.doc.activeElement;
+      this.searchReturnFocus = active instanceof HTMLElement ? active : null;
+    }
     this.searchOpen.set(true);
     if (this.isBrowser) {
       setTimeout(() => this.searchInput()?.nativeElement.focus());
     }
   }
 
-  goFirstResult(): void {
-    const first = this.searchResults()[0];
-    if (!first) return;
+  /** Closes the search dialog; restores focus to the opener unless we are navigating away. */
+  closeSearch(restoreFocus = true): void {
+    if (!this.searchOpen()) return;
     this.searchOpen.set(false);
-    void this.router.navigateByUrl(first.route);
+    const target = this.searchReturnFocus;
+    this.searchReturnFocus = null;
+    if (restoreFocus && this.isBrowser && target?.isConnected) {
+      setTimeout(() => target.focus());
+    }
+  }
+
+  onSearchInput(value: string): void {
+    this.searchQuery.set(value);
+    this.activeResult.set(0);
+  }
+
+  moveActive(step: number, event: Event): void {
+    const count = this.searchResults().length;
+    if (!count) return;
+    event.preventDefault();
+    this.activeResult.set((this.activeResult() + step + count) % count);
+    if (this.isBrowser) {
+      setTimeout(() => this.doc.getElementById(`search-opt-${this.activeResult()}`)?.scrollIntoView({ block: 'nearest' }));
+    }
+  }
+
+  goActiveResult(): void {
+    const results = this.searchResults();
+    const pick = results[this.activeResult()] ?? results[0];
+    if (!pick) return;
+    this.closeSearch(false);
+    void this.router.navigateByUrl(pick.route);
   }
 
   closeModals(): void {
-    this.searchOpen.set(false);
+    this.closeSearch();
     this.mobileMenuOpen.set(false);
   }
 

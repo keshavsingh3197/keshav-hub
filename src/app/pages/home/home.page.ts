@@ -109,14 +109,16 @@ const TRUST_ITEMS: { key: string; icon: IconName; route: string }[] = [
           </div>
           <a routerLink="/apps" class="btn btn-outline btn-sm">{{ i18n.t('sections.compareApps') }} <app-icon name="arrow" [size]="15" /></a>
         </div>
-        <div class="aud-tabs" role="tablist" aria-label="Who are you?">
-          @for (a of audiences; track a.id) {
-            <button type="button" role="tab" class="aud-tab" [class.active]="audience() === a.id" [attr.aria-selected]="audience() === a.id" (click)="audience.set(a.id)">
+        <div class="aud-tabs" role="tablist" aria-label="Who are you?" (keydown)="onAudienceKey($event)">
+          @for (a of audiences; track a.id; let i = $index) {
+            <button type="button" role="tab" class="aud-tab" [id]="'aud-tab-' + i" aria-controls="aud-panel"
+              [class.active]="audience() === a.id" [attr.aria-selected]="audience() === a.id"
+              [attr.tabindex]="audience() === a.id ? 0 : -1" (click)="audience.set(a.id)">
               <app-icon [name]="a.icon" [size]="18" /> {{ a.label }}
             </button>
           }
         </div>
-        <div class="grid-3 app-grid" role="tabpanel">
+        <div class="grid-3 app-grid" role="tabpanel" id="aud-panel" [attr.aria-labelledby]="'aud-tab-' + audienceIndex()">
           @for (app of audienceApps(); track app.slug) {
             <article class="card card-interactive app-card">
               <div class="app-banner" [style.background]="gradient(appVisual(app.slug))">
@@ -286,7 +288,8 @@ const TRUST_ITEMS: { key: string; icon: IconName; route: string }[] = [
     .orbit-core img { width: 62%; height: auto; border-radius: 16px; background: #fff; padding: 6px; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 0.75rem; margin-top: clamp(-2rem, -3vw, -1.25rem); position: relative; z-index: 1; }
     .stat { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 0.75rem; align-items: center; padding: 0.95rem 1.1rem; background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--radius); box-shadow: var(--shadow-md); color: var(--text); text-decoration: none !important; }
-    .stat:hover { border-color: var(--primary); }
+    .stat { transition: border-color 140ms ease, transform 140ms ease; }
+    .stat:hover { border-color: var(--primary); transform: translateY(-2px); }
     .stat-ico { grid-row: span 2; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); }
     .stat strong { font-size: 1.5rem; line-height: 1; letter-spacing: -0.02em; }
     .stat span:last-child { font-size: 0.8rem; color: var(--text-muted); }
@@ -300,7 +303,9 @@ const TRUST_ITEMS: { key: string; icon: IconName; route: string }[] = [
     .mini-list app-icon { color: var(--primary); }
     .aud-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
     .aud-tab { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.6rem 1rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font: inherit; font-weight: 700; cursor: pointer; }
-    .aud-tab.active, .aud-tab:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .aud-tab { transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease; }
+    .aud-tab:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .aud-tab.active { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
     .app-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
     .app-banner { height: 88px; display: grid; place-items: center; color: #fff; }
     .app-body { display: flex; flex-direction: column; gap: 0.6rem; padding: 1rem 1.15rem 1.15rem; flex: 1; }
@@ -314,7 +319,8 @@ const TRUST_ITEMS: { key: string; icon: IconName; route: string }[] = [
     .play-grid { align-items: start; }
     .tool-strip { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
     .tool-chip { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.8rem 0.4rem 0.4rem; border-radius: 999px; border: 1px solid var(--border-soft); background: var(--surface); color: var(--text); font-size: 0.86rem; font-weight: 600; text-decoration: none !important; }
-    .tool-chip:hover { border-color: var(--primary); }
+    .tool-chip { transition: border-color 140ms ease, transform 140ms ease; }
+    .tool-chip:hover { border-color: var(--primary); transform: translateY(-1px); }
     .learn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1rem; }
     .learn { position: relative; overflow: hidden; display: grid; gap: 0.4rem; color: var(--text); text-decoration: none !important; padding-top: 1.4rem; }
     .learn::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--g1), var(--g2)); }
@@ -358,6 +364,34 @@ export class HomePageComponent {
 
   readonly audience = signal<Audience>('Families');
   readonly audienceApps = computed(() => ECOSYSTEM_APPS.filter((a) => a.audience === this.audience()));
+  readonly audienceIndex = computed(() => Math.max(0, AUDIENCES.findIndex((a) => a.id === this.audience())));
+
+  /** WAI-ARIA tabs: arrow keys, Home and End move between audiences and keep focus on the active tab. */
+  onAudienceKey(event: KeyboardEvent): void {
+    const last = AUDIENCES.length - 1;
+    const current = this.audienceIndex();
+    let next: number;
+    switch (event.key) {
+      case 'ArrowRight':
+        next = current === last ? 0 : current + 1;
+        break;
+      case 'ArrowLeft':
+        next = current === 0 ? last : current - 1;
+        break;
+      case 'Home':
+        next = 0;
+        break;
+      case 'End':
+        next = last;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    this.audience.set(AUDIENCES[next].id);
+    const tabs = (event.currentTarget as HTMLElement | null)?.querySelectorAll<HTMLElement>('[role="tab"]');
+    tabs?.[next]?.focus();
+  }
 
   readonly storySteps: { key: string; visual: VisualIdentity }[] = [
     { key: 'home', visual: { icon: 'heart', from: '#ea580c', to: '#f59e0b' } },
