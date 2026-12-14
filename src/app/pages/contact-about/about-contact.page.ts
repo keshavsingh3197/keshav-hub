@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, ElementRef, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { EcosystemApiService } from '../../services/ecosystem-api.service';
@@ -197,30 +197,36 @@ export function isValidContact(name: string, email: string, message: string): bo
             <div class="field">
               <label for="c-name">{{ i18n.t('contact.name') }}</label>
               <input id="c-name" name="name" required class="input" autocomplete="name" [attr.maxlength]="limits.name"
-                [ngModel]="name()" (ngModelChange)="name.set($event)" />
+                [attr.aria-invalid]="attempted() && !nameOk()" [ngModel]="name()" (ngModelChange)="name.set($event)" />
             </div>
             <div class="field">
               <label for="c-email">{{ i18n.t('contact.email') }}</label>
               <input id="c-email" name="email" type="email" required class="input" autocomplete="email" inputmode="email" [attr.maxlength]="limits.email"
-                [ngModel]="email()" (ngModelChange)="email.set($event)" />
+                [attr.aria-invalid]="attempted() && !emailOk()" [ngModel]="email()" (ngModelChange)="email.set($event)" />
             </div>
           </div>
           <div class="field">
             <label for="c-msg">{{ i18n.t('contact.message') }}</label>
             <textarea id="c-msg" name="message" rows="5" required class="textarea" [attr.minlength]="limits.messageMin" [attr.maxlength]="limits.messageMax"
+              [attr.aria-invalid]="attempted() && !messageOk()" aria-describedby="c-msg-count"
               [ngModel]="message()" (ngModelChange)="message.set($event)"></textarea>
-            <small class="counter">{{ message().length }} / {{ limits.messageMax }}</small>
+            <small id="c-msg-count" class="counter" [class.near]="message().length > limits.messageMax * 0.9"
+              [class.short]="attempted() && !messageOk()">{{ message().length }} / {{ limits.messageMax }}</small>
           </div>
 
-          <button type="submit" class="btn btn-primary send" [disabled]="submitting()">
+          <button type="submit" class="btn btn-primary send" [disabled]="submitting()" [attr.aria-busy]="submitting()">
             <app-icon name="mail" [size]="17" /> {{ submitting() ? i18n.t('contact.sending') : i18n.t('contact.send') }}
           </button>
 
-          @if (statusKind()) {
-            <div class="callout" role="status" [class.ok]="statusKind() === 'ok'" [class.err]="statusKind() !== 'ok'">
-              {{ i18n.t('contact.' + statusKind()) }}
-            </div>
-          }
+          <div aria-live="polite">
+            @if (statusKind()) {
+              <div class="callout status-msg" [attr.role]="statusKind() === 'ok' ? 'status' : 'alert'"
+                [class.callout-success]="statusKind() === 'ok'" [class.callout-danger]="statusKind() !== 'ok'">
+                <app-icon [name]="statusKind() === 'ok' ? 'check' : 'shield'" [size]="18" />
+                <span>{{ i18n.t('contact.' + statusKind()) }}</span>
+              </div>
+            }
+          </div>
           <p class="note"><app-icon name="lock" [size]="14" /> {{ i18n.t('contact.privacyNote') }}</p>
         </form>
 
@@ -253,10 +259,16 @@ export function isValidContact(name: string, email: string, message: string): bo
     .topic { display: inline-flex; align-items: center; gap: 0.4rem; font: inherit; font-size: 0.86rem; font-weight: 600; padding: 0.48rem 0.85rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); cursor: pointer; }
     .topic.active { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
     .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
-    .counter { align-self: flex-end; font-size: 0.75rem; color: var(--text-subtle); }
-    .send { justify-self: start; }
-    .ok { border-color: var(--success); background: var(--success-soft); }
-    .err { border-color: var(--warn); background: var(--warn-soft); }
+    .topic { transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease; }
+    .topic:hover:not(.active) { border-color: var(--primary); color: var(--primary); }
+    .counter { align-self: flex-end; font-size: 0.75rem; color: var(--text-subtle); font-variant-numeric: tabular-nums; }
+    .counter.near { color: var(--warn); font-weight: 600; }
+    .counter.short { color: var(--danger); font-weight: 600; }
+    .send { justify-self: start; min-width: 10rem; }
+    .status-msg { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.92rem; }
+    .status-msg app-icon { flex-shrink: 0; margin-top: 0.1rem; }
+    .callout-success app-icon { color: var(--success); }
+    .callout-danger app-icon { color: var(--danger); }
     .note { display: flex; align-items: center; gap: 0.4rem; margin: 0; font-size: 0.8rem; color: var(--text-subtle); }
     .aside-title { font-size: 1.05rem; margin: 0 0 0.85rem; }
     .channels { display: grid; gap: 0.6rem; }
@@ -270,6 +282,7 @@ export function isValidContact(name: string, email: string, message: string): bo
 export class ContactPageComponent implements OnInit {
   private readonly api = inject(EcosystemApiService);
   private readonly route = inject(ActivatedRoute);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly i18n = inject(I18nHubService);
 
   readonly topics = CONTACT_TOPICS;
@@ -282,6 +295,12 @@ export class ContactPageComponent implements OnInit {
   readonly message = signal('');
   readonly submitting = signal(false);
   readonly statusKind = signal<'ok' | 'err' | 'invalid' | ''>('');
+  /** Field highlighting only starts after the first submit attempt, so empty fields aren't red on load. */
+  readonly attempted = signal(false);
+
+  readonly nameOk = computed(() => isValidContact(this.name(), 'a@b.co', 'x'.repeat(CONTACT_LIMITS.messageMin)));
+  readonly emailOk = computed(() => isValidContact('x', this.email(), 'x'.repeat(CONTACT_LIMITS.messageMin)));
+  readonly messageOk = computed(() => isValidContact('x', 'a@b.co', this.message()));
 
   ngOnInit(): void {
     const topic = this.route.snapshot.queryParamMap.get('topic');
@@ -293,7 +312,9 @@ export class ContactPageComponent implements OnInit {
   submit(): void {
     if (this.submitting()) return;
     if (!isValidContact(this.name(), this.email(), this.message())) {
+      this.attempted.set(true);
       this.statusKind.set('invalid');
+      this.focusFirstInvalid();
       return;
     }
     const subject = (CONTACT_TOPICS.find((t) => t.id === this.topicId()) ?? CONTACT_TOPICS[0]).subject;
@@ -310,6 +331,7 @@ export class ContactPageComponent implements OnInit {
       .subscribe({
         next: () => {
           this.submitting.set(false);
+          this.attempted.set(false);
           this.statusKind.set('ok');
           this.message.set('');
         },
@@ -318,5 +340,10 @@ export class ContactPageComponent implements OnInit {
           this.statusKind.set('err');
         },
       });
+  }
+
+  private focusFirstInvalid(): void {
+    const id = !this.nameOk() ? 'c-name' : !this.emailOk() ? 'c-email' : !this.messageOk() ? 'c-msg' : null;
+    if (id) this.host.nativeElement.querySelector<HTMLElement>('#' + id)?.focus();
   }
 }

@@ -94,7 +94,7 @@ type CategoryFilter = 'All' | FestivalCategory;
 
         <div class="filters">
           <div class="pill-bar" role="group" aria-label="Filter by month">
-            <button type="button" class="pill-btn" [class.active]="selectedMonth() === null" (click)="selectedMonth.set(null)">
+            <button type="button" class="pill-btn" [class.active]="selectedMonth() === null" [attr.aria-pressed]="selectedMonth() === null" (click)="selectedMonth.set(null)">
               All months
             </button>
             @if (selectedMonth() !== null) {
@@ -147,8 +147,10 @@ type CategoryFilter = 'All' | FestivalCategory;
               }
             </article>
           } @empty {
-            <div class="card empty">
+            <div class="empty-state">
+              <span class="empty-ico" aria-hidden="true"><app-icon name="calendar" [size]="22" /></span>
               <p>No festivals of this type in this month. Try “All months” or another filter.</p>
+              <button type="button" class="btn btn-outline btn-sm" (click)="selectedMonth.set(null); selectedCategory.set(categoryFilters[0])">Show all festivals</button>
             </div>
           }
         </div>
@@ -267,7 +269,6 @@ type CategoryFilter = 'All' | FestivalCategory;
     .fast app-icon { color: var(--accent); margin-top: .2rem; }
     .regional { color: var(--text-muted); }
     .regional app-icon { margin-top: .2rem; }
-    .empty { text-align: center; color: var(--text-muted); }
     .eka { align-items: start; }
     .table-wrap { max-width: 100%; }
     .eka-table { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 340px; }

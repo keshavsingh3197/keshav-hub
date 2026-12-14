@@ -37,7 +37,7 @@ function toMinutes(t: string): number | null {
       </div>
 
       @if (loading()) {
-        <div class="skeleton-grid" aria-busy="true" aria-label="Loading today's Panchang">
+        <div class="skeleton-grid" role="status" aria-busy="true" aria-label="Loading today's Panchang">
           @for (i of [1, 2, 3, 4]; track i) { <div class="sk"></div> }
         </div>
         <p class="muted small">Waking up the Panchang server, this can take a few seconds the first time…</p>
@@ -84,7 +84,11 @@ function toMinutes(t: string): number | null {
           </blockquote>
         }
       } @else {
-        <p class="muted">Couldn't reach the Panchang server just now. You can open it directly below.</p>
+        <div class="pt-error" role="status">
+          <span class="err-ico" aria-hidden="true"><app-icon name="moon" [size]="20" /></span>
+          <p class="muted">Couldn't reach the Panchang server just now. You can open it directly below.</p>
+          <button type="button" class="btn btn-outline btn-sm" (click)="retry()">Try again</button>
+        </div>
       }
 
       <div class="links">
@@ -131,6 +135,11 @@ function toMinutes(t: string): number | null {
     .sk { height: 72px; border-radius: 12px; background: linear-gradient(90deg, var(--surface-alt), var(--surface-muted), var(--surface-alt)); background-size: 200% 100%; animation: sh 1.2s infinite; }
     @keyframes sh { to { background-position: -200% 0; } }
     .links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pt-error { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; padding: 0.85rem 1rem; border-radius: 12px; border: 1px dashed var(--border); background: var(--surface-alt); }
+    .pt-error p { flex: 1 1 220px; margin: 0; }
+    .err-ico { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--warn-soft); color: var(--warn); flex-shrink: 0; }
+    .seg { transition: opacity 140ms ease; }
+    .seg:hover { opacity: 1; }
   `,
 })
 export class PanchangTodayComponent implements OnInit {
@@ -178,6 +187,10 @@ export class PanchangTodayComponent implements OnInit {
     } catch {
       // Storage blocked: the choice just won't be remembered.
     }
+    this.load();
+  }
+
+  retry(): void {
     this.load();
   }
 
