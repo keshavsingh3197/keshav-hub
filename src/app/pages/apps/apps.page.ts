@@ -15,7 +15,7 @@ type AudienceFilter = 'All' | EcosystemAppDetail['audience'];
   template: `
     <section class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home', 'Home') }}</a> / <span>{{ i18n.t('nav.apps', 'Apps') }}</span></div>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home', 'Home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('nav.apps', 'Apps') }}</span></nav>
         <span class="eyebrow">{{ i18n.t('sections.appsEyebrow') }}</span>
         <h1>{{ i18n.t('pages.appsTitle') }}</h1>
         <p class="lead">{{ i18n.t('pages.appsLead') }}</p>

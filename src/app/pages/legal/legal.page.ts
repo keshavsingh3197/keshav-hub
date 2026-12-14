@@ -53,7 +53,7 @@ export class GlanceComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home') }}</a> / <span>Privacy Policy</span></div>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Privacy Policy</span></nav>
         <span class="eyebrow">Legal &amp; Compliance</span>
         <h1>{{ i18n.t('pages.privacyTitle') }}</h1>
         <p class="lead">Last updated: 21 November 2026 &middot; Applies to keshavsingh.in and connected ecosystem services.</p>
@@ -117,7 +117,7 @@ export class PrivacyPolicyPageComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home') }}</a> / <span>{{ i18n.t('nav.security') }}</span></div>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('nav.security') }}</span></nav>
         <span class="eyebrow">Trust &amp; Safety</span>
         <h1>{{ i18n.t('pages.securityTitle') }}</h1>
         <p class="lead">How keshavsingh.in protects your account and data — and how to report a vulnerability.</p>
@@ -175,7 +175,7 @@ export class SecurityPageComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home') }}</a> / <span>Terms &amp; Conditions</span></div>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Terms &amp; Conditions</span></nav>
         <span class="eyebrow">Legal &amp; Compliance</span>
         <h1>{{ i18n.t('pages.termsTitle') }}</h1>
         <p class="lead">Guidelines governing fair use of keshavsingh.in calculators, app pages, and connected web applications.</p>
@@ -208,7 +208,7 @@ export class TermsPageComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home') }}</a> / <span>Cookie Policy</span></div>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Cookie Policy</span></nav>
         <span class="eyebrow">Legal &amp; Compliance</span>
         <h1>{{ i18n.t('pages.cookiesTitle') }}</h1>
         <p class="lead">Transparent explanation of strictly functional preferences, analytics, and Google AdSense cookies.</p>
@@ -256,7 +256,7 @@ export class CookiePolicyPageComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a routerLink="/">Home</a> / <span>Disclaimer</span></div>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">Home</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Disclaimer</span></nav>
         <span class="eyebrow">Legal &amp; Compliance</span>
         <h1>General &amp; Calculator Disclaimer</h1>
         <p class="lead">Important scope disclosures for creator earnings estimates and calendar calculations.</p>
@@ -286,7 +286,7 @@ export class DisclaimerPageComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home') }}</a> / <span>Sitemap</span></div>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Sitemap</span></nav>
         <span class="eyebrow">Directory</span>
         <h1>{{ i18n.t('pages.sitemapTitle') }}</h1>
         <p class="lead">Every public calculator, app page, and policy route hosted on keshavsingh.in.</p>
@@ -360,7 +360,7 @@ export class SitemapPageComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home') }}</a> / <span>Robots Directives</span></div>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Robots Directives</span></nav>
         <span class="eyebrow">Crawler Access</span>
         <h1>Robots.txt Directives</h1>
         <p class="lead">Human-readable overview of crawler permissions matching /robots.txt for keshavsingh.in.</p>
@@ -388,7 +388,7 @@ export class RobotsPageComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home') }}</a> / <a routerLink="/privacy-policy">Privacy</a> / <span>Data Deletion</span></div>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <a routerLink="/privacy-policy">Privacy</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Data Deletion</span></nav>
         <span class="eyebrow">Privacy Rights</span>
         <h1>Account &amp; Data Deletion Instructions</h1>
         <p class="lead">How to delete Central SSO profile records, FamSphere mobile data, or submitted Contact messages.</p>
@@ -415,7 +415,7 @@ export class DataDeletionPageComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home') }}</a> / <span>Resume</span></div>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Resume</span></nav>
         <span class="eyebrow">Dedicated Portfolio Subdomain</span>
         <h1>{{ i18n.t('pages.resumeTitle') }}</h1>
         <p class="lead">Keshav’s career timeline, skills, projects, and printable PDF CV now live on portfolio.keshavsingh.in.</p>

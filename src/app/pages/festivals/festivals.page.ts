@@ -21,7 +21,7 @@ type CategoryFilter = 'All' | FestivalCategory;
   template: `
     <section class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a routerLink="/">Home</a> / <span>Festivals</span></div>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a routerLink="/">Home</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Festivals</span></nav>
         <span class="eyebrow">Hindu calendar guide</span>
         <h1>Hindu festivals through the year</h1>
         <p class="lead">

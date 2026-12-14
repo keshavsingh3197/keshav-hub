@@ -1,4 +1,5 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, ElementRef, afterEveryRender, computed, inject, signal, viewChild } from '@angular/core';
+import { I18nHubService } from '../../services/i18n-hub.service';
 import { IconComponent } from '../icon.component';
 
 interface QuizQuestion {
@@ -50,24 +51,41 @@ const QUESTIONS: QuizQuestion[] = [
       <span class="icon-chip" style="background: linear-gradient(135deg, #0891b2, #2563eb)"><app-icon name="trophy" [size]="22" /></span>
       <h3>Quick quiz: festivals &amp; the Panchang</h3>
       @if (!done()) {
-        <div class="progress" aria-hidden="true"><div [style.width.%]="(index() / total) * 100"></div></div>
-        <p class="muted small">Question {{ index() + 1 }} of {{ total }}</p>
-        <p class="q">{{ current().q }}</p>
-        <div class="opts">
+        <div class="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" [attr.aria-valuemax]="total"
+          [attr.aria-valuenow]="index() + (picked() !== null ? 1 : 0)"><div [style.width.%]="((index() + (picked() !== null ? 1 : 0)) / total) * 100"></div></div>
+        <p class="muted small">Question {{ index() + 1 }} of {{ total }} · Score {{ score() }}</p>
+        <p class="q" id="quiz-q" tabindex="-1" #question>{{ current().q }}</p>
+        <div class="opts" role="group" aria-labelledby="quiz-q">
           @for (o of current().options; track o; let i = $index) {
             <button type="button" class="opt" [disabled]="picked() !== null"
               [class.right]="picked() !== null && i === current().answer"
               [class.wrong]="picked() === i && i !== current().answer"
-              (click)="pick(i)">{{ o }}</button>
+              (click)="pick(i)">
+              <span class="opt-key" aria-hidden="true">{{ letters[i] }}</span>
+              <span class="opt-text">{{ o }}</span>
+              @if (picked() !== null && i === current().answer) {
+                <span class="opt-mark"><app-icon name="check" [size]="16" /><span class="visually-hidden">{{ i18n.t('ui.rightAnswer') }}</span></span>
+              } @else if (picked() === i) {
+                <span class="opt-mark" aria-hidden="true">&#10005;</span><span class="visually-hidden">{{ i18n.t('ui.yourAnswer') }}</span>
+              }
+            </button>
           }
         </div>
-        @if (picked() !== null) {
-          <p class="why" aria-live="polite">{{ picked() === current().answer ? 'Correct! ' : 'Not quite. ' }}{{ current().why }}</p>
-          <button type="button" class="btn btn-primary btn-sm" (click)="next()">{{ index() + 1 < total ? 'Next question' : 'See my score' }}</button>
-        }
       } @else {
-        <p class="score">{{ score() }} / {{ total }}</p>
+        <p class="score" tabindex="-1" #scoreEl>{{ score() }} / {{ total }}</p>
         <p class="muted">{{ score() === total ? 'Perfect! You know your Panchang.' : score() >= 3 ? 'Nicely done!' : 'Good try. The Panchang app explains every tithi and festival.' }}</p>
+      }
+      <div aria-live="polite" class="live">
+        @if (!done() && picked() !== null) {
+          <p class="why" [class.why-right]="picked() === current().answer" [class.why-wrong]="picked() !== current().answer">
+            <strong>{{ picked() === current().answer ? i18n.t('ui.correct') : i18n.t('ui.notQuite') }}</strong> {{ current().why }}
+          </p>
+        }
+      </div>
+      @if (!done() && picked() !== null) {
+        <button type="button" class="btn btn-primary btn-sm next-btn" #nextBtn (click)="next()">{{ index() + 1 < total ? 'Next question' : 'See my score' }}</button>
+      }
+      @if (done()) {
         <div class="row">
           <button type="button" class="btn btn-outline btn-sm" (click)="restart()">Play again</button>
           <a href="https://pratiyogita.keshavsingh.in" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">More quizzes on Pratiyogita <app-icon name="external" [size]="14" /></a>
@@ -84,17 +102,46 @@ const QUESTIONS: QuizQuestion[] = [
     .progress div { height: 100%; background: var(--primary); transition: width 200ms ease; }
     .q { font-weight: 700; margin: 0; }
     .opts { display: grid; gap: 0.45rem; }
-    .opt { text-align: left; padding: 0.6rem 0.8rem; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
-    .opt:hover:not(:disabled) { border-color: var(--primary); }
+    .opt { display: flex; align-items: center; gap: 0.65rem; text-align: left; padding: 0.55rem 0.75rem; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; transition: border-color 140ms ease, background-color 140ms ease; }
+    .opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
     .opt:disabled { cursor: default; }
-    .opt.right { background: #dcfce7; border-color: #16a34a; color: #14532d; }
-    .opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
-    .why { margin: 0; font-size: 0.9rem; }
+    .opt:disabled:not(.right):not(.wrong) { opacity: 0.7; }
+    .opt-key { flex-shrink: 0; width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; font-size: 0.78rem; font-weight: 700; background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border-soft); }
+    .opt-text { flex: 1; }
+    .opt-mark { flex-shrink: 0; display: inline-flex; font-weight: 800; }
+    .opt.right { background: var(--success-soft); border-color: var(--success); }
+    .opt.right .opt-key, .opt.right .opt-mark { color: var(--success); border-color: var(--success); }
+    .opt.wrong { background: var(--danger-soft); border-color: var(--danger); }
+    .opt.wrong .opt-key, .opt.wrong .opt-mark { color: var(--danger); border-color: var(--danger); }
+    .live:empty { display: none; }
+    .why { margin: 0; font-size: 0.9rem; padding: 0.65rem 0.8rem; border-radius: 10px; border-left: 3px solid var(--border); background: var(--surface-alt); }
+    .why-right { border-left-color: var(--success); }
+    .why-wrong { border-left-color: var(--danger); }
+    .next-btn { justify-self: start; }
+    .q:focus, .score:focus { outline: none; }
     .score { font-size: 2.2rem; font-weight: 800; margin: 0; color: var(--primary); }
     .row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   `,
 })
 export class FestivalQuizComponent {
+  readonly i18n = inject(I18nHubService);
+  readonly letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+  private readonly nextBtn = viewChild<ElementRef<HTMLButtonElement>>('nextBtn');
+  private readonly question = viewChild<ElementRef<HTMLElement>>('question');
+  private readonly scoreEl = viewChild<ElementRef<HTMLElement>>('scoreEl');
+  /** Element to focus after the next render, so keyboard users never lose their place. */
+  private focusTarget: 'next' | 'question' | 'score' | null = null;
+
+  constructor() {
+    afterEveryRender(() => {
+      const target = this.focusTarget;
+      if (!target) return;
+      this.focusTarget = null;
+      const el = target === 'next' ? this.nextBtn() : target === 'question' ? this.question() : this.scoreEl();
+      el?.nativeElement.focus();
+    });
+  }
+
   readonly total = QUESTIONS.length;
   readonly index = signal(0);
   readonly picked = signal<number | null>(null);
@@ -106,15 +153,19 @@ export class FestivalQuizComponent {
     if (this.picked() !== null) return;
     this.picked.set(i);
     if (i === this.current().answer) this.score.update((s) => s + 1);
+    // The clicked option is now disabled, which would drop focus to <body>.
+    this.focusTarget = 'next';
   }
 
   next(): void {
     if (this.index() + 1 >= this.total) {
       this.done.set(true);
+      this.focusTarget = 'score';
       return;
     }
     this.index.update((i) => i + 1);
     this.picked.set(null);
+    this.focusTarget = 'question';
   }
 
   restart(): void {
@@ -122,5 +173,6 @@ export class FestivalQuizComponent {
     this.picked.set(null);
     this.score.set(0);
     this.done.set(false);
+    this.focusTarget = 'question';
   }
 }
