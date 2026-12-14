@@ -12,7 +12,7 @@ import { IconComponent } from '../../ui/icon.component';
   template: `
     <section class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home', 'Home') }}</a> / <span>{{ i18n.t('nav.tools', 'Tools') }}</span></div>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home', 'Home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('nav.tools', 'Tools') }}</span></nav>
         <span class="eyebrow">{{ i18n.t('sections.toolsEyebrow') }}</span>
         <h1>{{ i18n.t('pages.toolsTitle') }}</h1>
         <p class="lead">{{ i18n.t('pages.toolsLead') }}</p>
@@ -24,7 +24,7 @@ import { IconComponent } from '../../ui/icon.component';
         <div class="grid-2 tools-grid">
           @for (tool of tools; track tool.slug) {
             <a [routerLink]="['/tools', tool.slug]" class="card card-interactive tile tool-item">
-              <span class="tool-banner" [style.background]="gradient(visual(tool.slug))">
+              <span class="tool-banner" aria-hidden="true" [style.background]="gradient(visual(tool.slug))">
                 <app-icon [name]="visual(tool.slug).icon" [size]="40" [stroke]="1.5" />
               </span>
               <div class="tool-body">
@@ -56,7 +56,11 @@ import { IconComponent } from '../../ui/icon.component';
   styles: `
     .tools-grid { margin-bottom: 2.5rem; }
     .tool-item { padding: 0; overflow: hidden; gap: 0; }
-    .tool-banner { height: 112px; display: grid; place-items: center; color: #fff; }
+    .tool-banner { height: 112px; display: grid; place-items: center; color: #fff; position: relative; overflow: hidden; }
+    .tool-banner::after { content: ''; position: absolute; inset: 0; background: radial-gradient(18rem 8rem at 85% 0%, rgba(255, 255, 255, 0.22), transparent 70%); }
+    .tool-banner app-icon { transition: transform 200ms ease; }
+    .tool-item:hover .tool-banner app-icon, .tool-item:focus-visible .tool-banner app-icon { transform: scale(1.12) rotate(-4deg); }
+    .tool-body .badge { margin-top: -1.95rem; position: relative; z-index: 1; background: var(--surface); border: 1px solid var(--border-soft); box-shadow: var(--shadow-sm); }
     .tool-body { padding: 1.15rem 1.25rem 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
     .tool-body h2 { margin: 0; font-size: 1.18rem; }
   `,

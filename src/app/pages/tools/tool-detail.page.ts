@@ -1,10 +1,11 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, WritableSignal, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { HUB_TOOLS } from '../../data/creators-plans.catalog';
 import { I18nHubService } from '../../services/i18n-hub.service';
 import { SeoHubService } from '../../services/seo-hub.service';
 import { toolSchema } from '../../services/structured-data';
+import { IconComponent } from '../../ui/icon.component';
 import {
   GeoTier,
   NicheTier,
@@ -19,15 +20,14 @@ import {
 @Component({
   selector: 'app-tool-detail-page',
   standalone: true,
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, FormsModule, IconComponent],
   template: `
     @if (tool(); as item) {
       <section class="page-header">
         <div class="container">
-          <div class="breadcrumb">
-            <a routerLink="/">{{ i18n.t('nav.home') }}</a> / <a routerLink="/tools">{{ i18n.t('nav.tools') }}</a> /
-            <span>{{ i18n.t('items.tools.' + item.slug + '.title', item.title) }}</span>
-          </div>
+          <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')">
+            <a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <a routerLink="/tools">{{ i18n.t('nav.tools') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('items.tools.' + item.slug + '.title', item.title) }}</span>
+          </nav>
           <span class="eyebrow">{{ i18n.t('items.tools.' + item.slug + '.badge', item.badge) }}</span>
           <h1>{{ i18n.t('items.tools.' + item.slug + '.title', item.title) }}</h1>
           <p class="lead">{{ i18n.t('items.tools.' + item.slug + '.shortDesc', item.shortDesc) }}</p>
@@ -45,12 +45,16 @@ import {
                   <div class="field">
                     <label for="yt-long">Monthly Long-Form Views (16:9)</label>
                     <input id="yt-long" type="number" min="0" step="1000" class="input"
-                      [ngModel]="ytLongViews()" (ngModelChange)="ytLongViews.set(+$event || 0)" />
+                      [attr.aria-invalid]="bad('yt-long') ? 'true' : null" [attr.aria-describedby]="bad('yt-long') ? 'yt-long-err' : null"
+                      [ngModel]="ytLongViews()" (ngModelChange)="setCount('yt-long', ytLongViews, $event)" />
+                    @if (bad('yt-long')) { <p class="field-error" id="yt-long-err">{{ i18n.t('ui.notNegative') }}</p> }
                   </div>
                   <div class="field">
                     <label for="yt-shorts">Monthly Shorts Views (9:16)</label>
                     <input id="yt-shorts" type="number" min="0" step="10000" class="input"
-                      [ngModel]="ytShortsViews()" (ngModelChange)="ytShortsViews.set(+$event || 0)" />
+                      [attr.aria-invalid]="bad('yt-shorts') ? 'true' : null" [attr.aria-describedby]="bad('yt-shorts') ? 'yt-shorts-err' : null"
+                      [ngModel]="ytShortsViews()" (ngModelChange)="setCount('yt-shorts', ytShortsViews, $event)" />
+                    @if (bad('yt-shorts')) { <p class="field-error" id="yt-shorts-err">{{ i18n.t('ui.notNegative') }}</p> }
                   </div>
                   <div class="field">
                     <label for="yt-geo">Primary Audience Geography</label>
@@ -72,18 +76,24 @@ import {
                   <div class="field">
                     <label for="yt-sponsors">Estimated Monthly Sponsors (USD)</label>
                     <input id="yt-sponsors" type="number" min="0" step="25" class="input"
-                      [ngModel]="ytSponsors()" (ngModelChange)="ytSponsors.set(+$event || 0)" />
+                      [attr.aria-invalid]="bad('yt-sponsors') ? 'true' : null" [attr.aria-describedby]="bad('yt-sponsors') ? 'yt-sponsors-err' : null"
+                      [ngModel]="ytSponsors()" (ngModelChange)="setCount('yt-sponsors', ytSponsors, $event)" />
+                    @if (bad('yt-sponsors')) { <p class="field-error" id="yt-sponsors-err">{{ i18n.t('ui.notNegative') }}</p> }
                   </div>
                   <div class="grid-2">
                     <div class="field">
                       <label for="yt-wh">365-Day Watch Hours (Target: 4,000)</label>
                       <input id="yt-wh" type="number" min="0" class="input"
-                        [ngModel]="ytWatchHours()" (ngModelChange)="ytWatchHours.set(+$event || 0)" />
+                        [attr.aria-invalid]="bad('yt-wh') ? 'true' : null" [attr.aria-describedby]="bad('yt-wh') ? 'yt-wh-err' : null"
+                        [ngModel]="ytWatchHours()" (ngModelChange)="setCount('yt-wh', ytWatchHours, $event)" />
+                      @if (bad('yt-wh')) { <p class="field-error" id="yt-wh-err">{{ i18n.t('ui.notNegative') }}</p> }
                     </div>
                     <div class="field">
                       <label for="yt-s90">90-Day Shorts Views (Target: 10M)</label>
                       <input id="yt-s90" type="number" min="0" step="50000" class="input"
-                        [ngModel]="ytShorts90d()" (ngModelChange)="ytShorts90d.set(+$event || 0)" />
+                        [attr.aria-invalid]="bad('yt-s90') ? 'true' : null" [attr.aria-describedby]="bad('yt-s90') ? 'yt-s90-err' : null"
+                        [ngModel]="ytShorts90d()" (ngModelChange)="setCount('yt-s90', ytShorts90d, $event)" />
+                      @if (bad('yt-s90')) { <p class="field-error" id="yt-s90-err">{{ i18n.t('ui.notNegative') }}</p> }
                     </div>
                   </div>
                 </div>
@@ -131,14 +141,19 @@ import {
                   </div>
 
                   @for (beat of beats(); track $index; let idx = $index) {
-                    <div class="beat-row card">
+                    <fieldset class="beat-row card">
+                      <legend class="visually-hidden">Scene {{ idx + 1 }}</legend>
                       <div class="beat-row-head">
-                        <strong>Scene {{ idx + 1 }}</strong>
-                        <span>~{{ pacingResult().beatTimings[idx]?.seconds }}s ({{ pacingResult().beatTimings[idx]?.words }} words)</span>
+                        <strong aria-hidden="true">Scene {{ idx + 1 }}</strong>
+                        <span class="beat-time">~{{ pacingResult().beatTimings[idx]?.seconds }}s ({{ pacingResult().beatTimings[idx]?.words }} words)</span>
+                        @if (beats().length > 1) {
+                          <button type="button" class="btn btn-ghost btn-sm beat-remove" (click)="removeBeat(idx)"
+                            [attr.aria-label]="i18n.t('ui.removeScene') + ' ' + (idx + 1)">&#10005; <span class="hide-sm">{{ i18n.t('ui.removeScene') }}</span></button>
+                        }
                       </div>
-                      <div class="grid-2">
-                        <input class="input" placeholder="Speaker" [ngModel]="beat.speaker" (ngModelChange)="updateBeat(idx, 'speaker', $event)" />
-                        <select class="select" [ngModel]="beat.emotion" (ngModelChange)="updateBeat(idx, 'emotion', $event)">
+                      <div class="grid-2 beat-pair">
+                        <input class="input" placeholder="Speaker" [attr.aria-label]="i18n.t('ui.sceneSpeaker')" [ngModel]="beat.speaker" (ngModelChange)="updateBeat(idx, 'speaker', $event)" />
+                        <select class="select" [attr.aria-label]="i18n.t('ui.sceneEmotion')" [ngModel]="beat.emotion" (ngModelChange)="updateBeat(idx, 'emotion', $event)">
                           <option value="excited">Excited</option>
                           <option value="funny">Funny</option>
                           <option value="surprised">Surprised</option>
@@ -146,9 +161,9 @@ import {
                           <option value="sarcastic">Sarcastic</option>
                         </select>
                       </div>
-                      <textarea rows="2" class="textarea" placeholder="Spoken line" [ngModel]="beat.dialogue" (ngModelChange)="updateBeat(idx, 'dialogue', $event)"></textarea>
-                      <input class="input" placeholder="3D scene visual prompt" [ngModel]="beat.visualPrompt" (ngModelChange)="updateBeat(idx, 'visualPrompt', $event)" />
-                    </div>
+                      <textarea rows="2" class="textarea beat-line" placeholder="Spoken line" [attr.aria-label]="i18n.t('ui.sceneLine')" [ngModel]="beat.dialogue" (ngModelChange)="updateBeat(idx, 'dialogue', $event)"></textarea>
+                      <input class="input" placeholder="3D scene visual prompt" [attr.aria-label]="i18n.t('ui.sceneVisual')" [ngModel]="beat.visualPrompt" (ngModelChange)="updateBeat(idx, 'visualPrompt', $event)" />
+                    </fieldset>
                   }
                 </div>
 
@@ -164,10 +179,13 @@ import {
                   </div>
                   <div class="cta-row">
                     <button type="button" class="btn btn-primary btn-sm" (click)="copyText(exportedStoryJson())">
-                      {{ copiedFlag() ? 'Copied!' : 'Copy JSON for AnimStudio' }}
+                      @if (copyState() === 'copied') { <app-icon name="check" [size]="15" /> Copied! } @else { Copy JSON for AnimStudio }
                     </button>
                     <a href="https://studio.keshavsingh.in" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open Studio &#8599;</a>
                   </div>
+                  <p class="copy-status" aria-live="polite" [class.copy-failed]="copyState() === 'failed'">
+                    @if (copyState() === 'copied') { {{ i18n.t('ui.copied') }} } @else if (copyState() === 'failed') { {{ i18n.t('ui.copyFailed') }} }
+                  </p>
                 </div>
               </div>
             </div>
@@ -178,18 +196,20 @@ import {
             <div class="card tool-widget">
               <div class="tool-top-bar">
                 <h2>Interactive Samvat &amp; Sunrise-Anchored Kaal Window Calculator</h2>
-                <div class="pill-bar">
-                  <button type="button" class="pill-btn" (click)="setCitySun('06:51', '17:25')">New Delhi</button>
-                  <button type="button" class="pill-btn" (click)="setCitySun('06:28', '17:09')">Varanasi</button>
-                  <button type="button" class="pill-btn" (click)="setCitySun('06:52', '17:59')">Mumbai</button>
-                  <button type="button" class="pill-btn" (click)="setCitySun('06:23', '17:50')">Bengaluru</button>
+                <div class="pill-bar" role="group" aria-label="Sunrise and sunset presets">
+                  <button type="button" class="pill-btn" [class.active]="isCitySun('06:51', '17:25')" [attr.aria-pressed]="isCitySun('06:51', '17:25')" (click)="setCitySun('06:51', '17:25')">New Delhi</button>
+                  <button type="button" class="pill-btn" [class.active]="isCitySun('06:28', '17:09')" [attr.aria-pressed]="isCitySun('06:28', '17:09')" (click)="setCitySun('06:28', '17:09')">Varanasi</button>
+                  <button type="button" class="pill-btn" [class.active]="isCitySun('06:52', '17:59')" [attr.aria-pressed]="isCitySun('06:52', '17:59')" (click)="setCitySun('06:52', '17:59')">Mumbai</button>
+                  <button type="button" class="pill-btn" [class.active]="isCitySun('06:23', '17:50')" [attr.aria-pressed]="isCitySun('06:23', '17:50')" (click)="setCitySun('06:23', '17:50')">Bengaluru</button>
                 </div>
               </div>
               <div class="grid-2">
                 <div class="form-grid">
                   <div class="field">
                     <label for="pan-date">Gregorian Date</label>
-                    <input id="pan-date" type="date" class="input" [ngModel]="panDate()" (ngModelChange)="panDate.set($event)" />
+                    <input id="pan-date" type="date" class="input" min="1900-01-01" max="2100-12-31" [ngModel]="panDate()" (ngModelChange)="setPanDate($event)"
+                      [attr.aria-invalid]="bad('pan-date') ? 'true' : null" [attr.aria-describedby]="bad('pan-date') ? 'pan-date-err' : null" />
+                    @if (bad('pan-date')) { <p class="field-error" id="pan-date-err">{{ i18n.t('ui.invalidDate') }}</p> }
                   </div>
                   <div class="field">
                     <label for="pan-rise">Local Sunrise (HH:MM, 24h)</label>
@@ -197,7 +217,9 @@ import {
                   </div>
                   <div class="field">
                     <label for="pan-set">Local Sunset (HH:MM, 24h)</label>
-                    <input id="pan-set" type="time" class="input" [ngModel]="panSunset()" (ngModelChange)="panSunset.set($event)" />
+                    <input id="pan-set" type="time" class="input" [ngModel]="panSunset()" (ngModelChange)="panSunset.set($event)"
+                      [attr.aria-invalid]="sunOrderBad() ? 'true' : null" [attr.aria-describedby]="sunOrderBad() ? 'pan-set-err' : null" />
+                    @if (sunOrderBad()) { <p class="field-error" id="pan-set-err" role="alert">{{ i18n.t('ui.sunsetBeforeSunrise') }}</p> }
                   </div>
                   <div class="callout">
                     Full lunar Tithi, Nakshatra, Yoga, Karana &amp; city tables are calculated live on
@@ -228,22 +250,26 @@ import {
             <div class="card tool-widget">
               <div class="tool-top-bar">
                 <h2>Interactive Nirayana Sun–Moon Panchang Limb Calculator</h2>
-                <div class="pill-bar">
-                  <button type="button" class="pill-btn" (click)="setLunarPreset(208.4, 334.4)">Shukla Ekadashi</button>
-                  <button type="button" class="pill-btn" (click)="setLunarPreset(212.0, 26.0)">Kartik Purnima</button>
-                  <button type="button" class="pill-btn" (click)="setLunarPreset(198.5, 196.2)">Amavasya (Diwali)</button>
-                  <button type="button" class="pill-btn" (click)="setLunarPreset(312.0, 293.0)">Krishna Chaturdashi</button>
+                <div class="pill-bar" role="group" aria-label="Sun and Moon presets">
+                  <button type="button" class="pill-btn" [class.active]="isLunar(208.4, 334.4)" [attr.aria-pressed]="isLunar(208.4, 334.4)" (click)="setLunarPreset(208.4, 334.4)">Shukla Ekadashi</button>
+                  <button type="button" class="pill-btn" [class.active]="isLunar(212.0, 26.0)" [attr.aria-pressed]="isLunar(212.0, 26.0)" (click)="setLunarPreset(212.0, 26.0)">Kartik Purnima</button>
+                  <button type="button" class="pill-btn" [class.active]="isLunar(198.5, 196.2)" [attr.aria-pressed]="isLunar(198.5, 196.2)" (click)="setLunarPreset(198.5, 196.2)">Amavasya (Diwali)</button>
+                  <button type="button" class="pill-btn" [class.active]="isLunar(312.0, 293.0)" [attr.aria-pressed]="isLunar(312.0, 293.0)" (click)="setLunarPreset(312.0, 293.0)">Krishna Chaturdashi</button>
                 </div>
               </div>
               <div class="grid-2">
                 <div class="form-grid">
                   <div class="field">
                     <label for="ved-sun">Nirayana Solar Longitude (&lambda;<sub>Sun</sub>: 0&deg;–360&deg;)</label>
-                    <input id="ved-sun" type="number" min="0" max="360" step="0.5" class="input" [ngModel]="sunLon()" (ngModelChange)="sunLon.set(+$event || 0)" />
+                    <input id="ved-sun" type="number" min="0" max="360" step="0.5" class="input" [attr.aria-invalid]="bad('ved-sun') ? 'true' : null" [attr.aria-describedby]="bad('ved-sun') ? 'ved-sun-err' : null"
+                      [ngModel]="sunLon()" (ngModelChange)="setLongitude('ved-sun', sunLon, $event)" />
+                    @if (bad('ved-sun')) { <p class="field-error" id="ved-sun-err">{{ i18n.t('ui.longitudeRange') }}</p> }
                   </div>
                   <div class="field">
                     <label for="ved-moon">Nirayana Lunar Longitude (&lambda;<sub>Moon</sub>: 0&deg;–360&deg;)</label>
-                    <input id="ved-moon" type="number" min="0" max="360" step="0.5" class="input" [ngModel]="moonLon()" (ngModelChange)="moonLon.set(+$event || 0)" />
+                    <input id="ved-moon" type="number" min="0" max="360" step="0.5" class="input" [attr.aria-invalid]="bad('ved-moon') ? 'true' : null" [attr.aria-describedby]="bad('ved-moon') ? 'ved-moon-err' : null"
+                      [ngModel]="moonLon()" (ngModelChange)="setLongitude('ved-moon', moonLon, $event)" />
+                    @if (bad('ved-moon')) { <p class="field-error" id="ved-moon-err">{{ i18n.t('ui.longitudeRange') }}</p> }
                   </div>
                   <div class="callout">
                     <strong>Formula check:</strong> Tithi = &lfloor;(&lambda;<sub>Moon</sub> &minus; &lambda;<sub>Sun</sub>) / 12&deg;&rfloor; + 1 &middot;
@@ -311,10 +337,18 @@ import {
       </section>
     } @else {
       <section class="section">
-        <div class="container card">
-          <h1>Tool Not Found</h1>
-          <p>Explore the free interactive calculators from the tools page.</p>
-          <a routerLink="/tools" class="btn btn-primary">Open Tools Hub</a>
+        <div class="container">
+          <div class="empty-state">
+            <span class="empty-ico" aria-hidden="true"><app-icon name="calculator" [size]="26" /></span>
+            <h1 class="nf-title">Tool Not Found</h1>
+            <p>{{ i18n.t('ui.toolNotFound') }}</p>
+            <ul class="nf-list">
+              @for (t of allTools; track t.slug) {
+                <li><a [routerLink]="['/tools', t.slug]">{{ i18n.t('items.tools.' + t.slug + '.title', t.title) }}</a></li>
+              }
+            </ul>
+            <a routerLink="/tools" class="btn btn-primary">Open Tools Hub</a>
+          </div>
         </div>
       </section>
     }
@@ -323,7 +357,7 @@ import {
     .tool-shell { display: grid; gap: 2.25rem; }
     .tool-widget h2 { margin-top: 0; font-size: 1.35rem; margin-bottom: 1.15rem; }
     .tool-top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
-    .results-panel { background: var(--surface-alt); border-radius: 12px; padding: 1.2rem; border: 1px solid var(--border-soft); }
+    .results-panel { align-self: start; background: var(--surface-alt); border-radius: 12px; padding: 1.2rem; border: 1px solid var(--border-soft); }
     .results-panel h3 { margin-top: 0; font-size: 1.05rem; margin-bottom: 0.85rem; }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
     .kpi { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 10px; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.15rem; }
@@ -336,8 +370,20 @@ import {
     .fill { height: 100%; background: var(--primary); transition: width 180ms ease; }
     .fill.accent { background: var(--accent); }
     .beats-editor { display: grid; gap: 0.75rem; }
-    .beat-row { display: grid; gap: 0.55rem; padding: 0.9rem; }
-    .beat-row-head { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); }
+    .beat-row { display: grid; gap: 0.55rem; padding: 0.9rem; margin: 0; min-width: 0; }
+    .beat-row-head { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
+    .beat-row-head strong { color: var(--text); }
+    .beat-time { margin-left: auto; }
+    .beat-remove { padding: 0.25rem 0.55rem; }
+    .beat-remove:hover { color: var(--danger); background: var(--danger-soft); }
+    .beat-pair { gap: 0.55rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+    .beat-line { min-height: 4.5rem; }
+    .copy-status { margin: 0.5rem 0 0; min-height: 1.2em; font-size: 0.85rem; color: var(--success); }
+    .copy-status.copy-failed { color: var(--danger); }
+    .nf-title { margin: 0; font-size: var(--fs-h2); }
+    .nf-list { list-style: none; padding: 0; margin: 0 0 0.75rem; display: grid; gap: 0.35rem; }
+    @media (min-width: 900px) { .results-panel { position: sticky; top: 84px; } }
+    @media (max-width: 480px) { .hide-sm { display: none; } }
     .kaal-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.55rem; }
     .kaal-list li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; padding: 0.55rem 0.75rem; background: var(--surface); border-radius: 8px; border: 1px solid var(--border-soft); font-size: 0.88rem; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
@@ -356,7 +402,10 @@ export class ToolDetailPageComponent implements OnInit {
     return HUB_TOOLS.find((t) => t.slug === slug) ?? null;
   });
 
-  readonly copiedFlag = signal(false);
+  readonly allTools = HUB_TOOLS;
+  readonly copyState = signal<'idle' | 'copied' | 'failed'>('idle');
+  /** Ids of inputs whose last typed value was rejected. */
+  private readonly invalid = signal<ReadonlySet<string>>(new Set());
 
   // Tool 1 signals
   readonly ytLongViews = signal(45000);
@@ -428,6 +477,12 @@ export class ToolDetailPageComponent implements OnInit {
   readonly panDate = signal(todayIsoDate());
   readonly panSunrise = signal('06:51');
   readonly panSunset = signal('17:25');
+  readonly sunOrderBad = computed(() => {
+    const [rh, rm] = this.panSunrise().split(':').map(Number);
+    const [sh, sm] = this.panSunset().split(':').map(Number);
+    if ([rh, rm, sh, sm].some((v) => !Number.isFinite(v))) return false;
+    return sh * 60 + sm <= rh * 60 + rm;
+  });
   readonly panResult = computed(() => calculatePanchangWindows(this.panDate(), this.panSunrise(), this.panSunset()));
 
   // Tool 6 signals (Vedic Lunar Limbs)
@@ -448,12 +503,58 @@ export class ToolDetailPageComponent implements OnInit {
     }
   }
 
+  bad(id: string): boolean {
+    return this.invalid().has(id);
+  }
+
+  private flag(id: string, isBad: boolean): void {
+    this.invalid.update((cur) => {
+      if (cur.has(id) === isBad) return cur;
+      const next = new Set(cur);
+      if (isBad) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  }
+
+  /** Counts must be non-negative numbers; anything else is flagged and treated as 0. */
+  setCount(id: string, target: WritableSignal<number>, raw: unknown): void {
+    const n = Number(raw);
+    const ok = raw !== '' && raw !== null && Number.isFinite(n) && n >= 0;
+    this.flag(id, raw !== '' && raw !== null && !ok);
+    target.set(ok ? n : 0);
+  }
+
+  /** Ecliptic longitudes must be in 0–360°; out-of-range input is flagged and clamped. */
+  setLongitude(id: string, target: WritableSignal<number>, raw: unknown): void {
+    const n = Number(raw);
+    const ok = raw !== '' && raw !== null && Number.isFinite(n) && n >= 0 && n <= 360;
+    this.flag(id, !ok);
+    target.set(Number.isFinite(n) ? Math.min(360, Math.max(0, n)) : 0);
+  }
+
+  setPanDate(value: string): void {
+    const ok = /^\d{4}-\d{2}-\d{2}$/.test(value ?? '') && value >= '1900-01-01' && value <= '2100-12-31';
+    this.flag('pan-date', !ok);
+    if (ok) this.panDate.set(value);
+  }
+
+  isCitySun(rise: string, set: string): boolean {
+    return this.panSunrise() === rise && this.panSunset() === set;
+  }
+
+  isLunar(sun: number, moon: number): boolean {
+    return this.sunLon() === sun && this.moonLon() === moon;
+  }
+
   setCitySun(rise: string, set: string): void {
     this.panSunrise.set(rise);
     this.panSunset.set(set);
   }
 
   setLunarPreset(sun: number, moon: number): void {
+    this.flag('ved-sun', false);
+    this.flag('ved-moon', false);
     this.sunLon.set(sun);
     this.moonLon.set(moon);
   }
@@ -506,15 +607,26 @@ export class ToolDetailPageComponent implements OnInit {
     ]);
   }
 
+  removeBeat(index: number): void {
+    this.beats.update((list) => (list.length > 1 ? list.filter((_, i) => i !== index) : list));
+  }
+
   updateBeat(index: number, field: keyof ShortBeatInput, value: string): void {
     this.beats.update((list) => list.map((item, idx) => (idx === index ? { ...item, [field]: value } : item)));
   }
 
   copyText(payload: string): void {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      void navigator.clipboard.writeText(payload);
-      this.copiedFlag.set(true);
-      setTimeout(() => this.copiedFlag.set(false), 2000);
+    const done = (state: 'copied' | 'failed') => {
+      this.copyState.set(state);
+      if (state === 'copied') setTimeout(() => this.copyState.set('idle'), 2500);
+    };
+    if (typeof navigator === 'undefined' || !navigator.clipboard) {
+      done('failed');
+      return;
     }
+    navigator.clipboard.writeText(payload).then(
+      () => done('copied'),
+      () => done('failed'),
+    );
   }
 }

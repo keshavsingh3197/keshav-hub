@@ -260,5 +260,28 @@
     "invalid": "Please add your name, a valid email and a message (10+ characters).",
     "elsewhere": "Verified Profiles & Direct Channels",
     "privacyNote": "Transmitted over TLS and encrypted at rest. Never sold or added to marketing lists."
+  },
+  "ui": {
+    "breadcrumb": "Breadcrumb",
+    "retry": "Try again",
+    "copied": "Copied to clipboard",
+    "copyFailed": "Couldn't copy automatically. Select the text and press Ctrl+C.",
+    "removeScene": "Remove scene",
+    "sceneSpeaker": "Speaker",
+    "sceneEmotion": "Emotion",
+    "sceneLine": "Spoken line",
+    "sceneVisual": "3D scene visual prompt",
+    "sunsetBeforeSunrise": "Sunset must be later than sunrise. Until you fix it, a 12-hour day is assumed.",
+    "longitudeRange": "Enter a value from 0 to 360 degrees.",
+    "notNegative": "Use 0 or a positive number.",
+    "invalidDate": "Pick a valid date.",
+    "opensNewTab": "(opens in a new tab)",
+    "recommended": "Recommended",
+    "correct": "Correct!",
+    "notQuite": "Not quite.",
+    "yourAnswer": "Your answer",
+    "rightAnswer": "Right answer",
+    "toolNotFound": "That calculator doesn't exist (any more). Here are the ones that do.",
+    "appNotFound": "This app page doesn't exist. Have a look at everything I've built instead."
   }
 }
