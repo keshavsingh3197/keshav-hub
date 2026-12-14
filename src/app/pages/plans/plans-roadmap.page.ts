@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MEMBERSHIP_PLANS, ROADMAP_MILESTONES } from '../../data/creators-plans.catalog';
 import { I18nHubService } from '../../services/i18n-hub.service';
+import { IconComponent } from '../../ui/icon.component';
 
 @Component({
   selector: 'app-plans-page',
@@ -10,7 +11,7 @@ import { I18nHubService } from '../../services/i18n-hub.service';
   template: `
     <section class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home') }}</a> / <span>{{ i18n.t('nav.plans') }}</span></div>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('nav.plans') }}</span></nav>
         <span class="eyebrow">{{ i18n.t('sections.plansEyebrow') }}</span>
         <h1>{{ i18n.t('pages.plansTitle') }}</h1>
         <p class="lead">
@@ -23,18 +24,21 @@ import { I18nHubService } from '../../services/i18n-hub.service';
       <div class="container">
         <div class="grid-3 plans-grid">
           @for (plan of plans; track plan.id) {
-            <article class="card plan-card" [class.featured]="plan.highlighted">
+            <article class="card plan-card" [class.featured]="plan.highlighted" [attr.aria-labelledby]="'plan-' + plan.id">
+              @if (plan.highlighted) {
+                <span class="ribbon">{{ i18n.t('ui.recommended') }}</span>
+              }
               <span class="badge badge-accent">{{ plan.badge }}</span>
-              <h2>{{ plan.name }}</h2>
+              <h2 [id]="'plan-' + plan.id">{{ plan.name }}</h2>
               <p class="price">{{ plan.priceLabel }}</p>
               <p class="small"><strong>Ideal for:</strong> {{ plan.targetAudience }}</p>
               <p class="muted">{{ plan.description }}</p>
-              <ul class="feat-list">
+              <ul class="tick-list feat-list">
                 @for (f of plan.features; track f) {
                   <li>{{ f }}</li>
                 }
               </ul>
-              <a [routerLink]="plan.ctaTarget" class="btn btn-primary btn-sm">{{ plan.ctaLabel }}</a>
+              <a [routerLink]="plan.ctaTarget" class="btn btn-sm plan-cta" [class.btn-primary]="plan.highlighted" [class.btn-outline]="!plan.highlighted">{{ plan.ctaLabel }}</a>
             </article>
           }
         </div>
@@ -58,13 +62,15 @@ import { I18nHubService } from '../../services/i18n-hub.service';
   `,
   styles: `
     .plans-grid { margin-bottom: 2.5rem; align-items: stretch; }
-    .plan-card { display: flex; flex-direction: column; }
-    .plan-card.featured { border-color: var(--primary); border-width: 2px; }
+    .plan-card { position: relative; display: flex; flex-direction: column; }
+    .plan-card.featured { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary), var(--shadow-lg); }
+    .ribbon { position: absolute; top: -0.75rem; right: 1.1rem; padding: 0.22rem 0.75rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.03em; background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow-sm); }
     .plan-card h2 { margin: 0.65rem 0 0.25rem; font-size: 1.35rem; }
-    .price { font-size: 1.25rem; font-weight: 800; color: var(--primary); margin: 0.25rem 0 0.65rem; }
+    .price { font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.6rem); font-weight: 800; color: var(--primary); margin: 0.25rem 0 0.65rem; letter-spacing: -0.02em; }
     .small { font-size: 0.88rem; margin: 0 0 0.5rem; }
     .muted { color: var(--text-muted); font-size: 0.94rem; }
-    .feat-list { padding-left: 1.2rem; color: var(--text-muted); font-size: 0.9rem; flex: 1; margin-bottom: 1.25rem; }
+    .feat-list { color: var(--text-muted); font-size: 0.9rem; flex: 1; margin: 0.25rem 0 1.25rem; padding-top: 0.9rem; border-top: 1px solid var(--border-soft); }
+    .plan-cta { width: 100%; }
   `,
 })
 export class PlansPageComponent {
@@ -75,11 +81,11 @@ export class PlansPageComponent {
 @Component({
   selector: 'app-roadmap-page',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, IconComponent],
   template: `
     <section class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home') }}</a> / <a routerLink="/plans">{{ i18n.t('nav.plans') }}</a> / <span>Roadmap</span></div>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <a routerLink="/plans">{{ i18n.t('nav.plans') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Roadmap</span></nav>
         <span class="eyebrow">Public Product Roadmap</span>
         <h1>{{ i18n.t('pages.roadmapTitle') }}</h1>
         <p class="lead">
@@ -90,23 +96,28 @@ export class PlansPageComponent {
 
     <section class="section">
       <div class="container">
-        <div class="grid-2">
+        <ol class="timeline">
           @for (m of milestones; track m.quarter) {
-            <article class="card">
-              <div class="meta">
-                <span class="badge">{{ m.quarter }}</span>
-                <span class="badge"
-                  [class.badge-success]="m.status === 'Shipped'"
-                  [class.badge-accent]="m.status === 'In Progress'">
-                  {{ m.status }}
-                </span>
-                <span class="badge">{{ m.area }}</span>
-              </div>
-              <h2>{{ m.title }}</h2>
-              <p class="muted">{{ m.details }}</p>
-            </article>
+            <li class="tl-item" [class.shipped]="m.status === 'Shipped'" [class.progress]="m.status === 'In Progress'">
+              <span class="tl-dot" aria-hidden="true">
+                @if (m.status === 'Shipped') { <app-icon name="check" [size]="14" /> }
+              </span>
+              <article class="card tl-card">
+                <div class="meta">
+                  <span class="badge quarter">{{ m.quarter }}</span>
+                  <span class="badge"
+                    [class.badge-success]="m.status === 'Shipped'"
+                    [class.badge-accent]="m.status === 'In Progress'">
+                    {{ m.status }}
+                  </span>
+                  <span class="badge">{{ m.area }}</span>
+                </div>
+                <h2>{{ m.title }}</h2>
+                <p class="muted">{{ m.details }}</p>
+              </article>
+            </li>
           }
-        </div>
+        </ol>
         <div class="callout suggest-box">
           <div>
             <strong>Have a feature request or bug report?</strong>
@@ -121,7 +132,17 @@ export class PlansPageComponent {
     .meta { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.65rem; }
     h2 { margin: 0 0 0.45rem; font-size: 1.2rem; }
     .muted { color: var(--text-muted); margin: 0; }
-    .suggest-box { margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .timeline { list-style: none; margin: 0 auto; padding: 0; max-width: 860px; position: relative; display: grid; gap: 1rem; }
+    .timeline::before { content: ''; position: absolute; left: 0.8rem; top: 0.5rem; bottom: 0.5rem; width: 2px; background: var(--border-soft); }
+    .tl-item { position: relative; padding-left: 2.6rem; }
+    .tl-dot { position: absolute; left: 0.15rem; top: 1.35rem; width: 1.35rem; height: 1.35rem; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 2px solid var(--border); color: var(--on-primary); }
+    .tl-item.shipped .tl-dot { background: var(--success); border-color: var(--success); }
+    .tl-item.progress .tl-dot { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+    .tl-item.shipped .tl-card { border-left: 3px solid var(--success); }
+    .tl-item.progress .tl-card { border-left: 3px solid var(--accent); }
+    .quarter { font-weight: 700; color: var(--text); }
+    .suggest-box { margin: 2rem auto 0; max-width: 860px; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    @media (max-width: 520px) { .suggest-box .btn { width: 100%; } }
   `,
 })
 export class RoadmapPageComponent {
@@ -136,7 +157,7 @@ export class RoadmapPageComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home') }}</a> / <span>Interact</span></div>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Interact</span></nav>
         <span class="eyebrow">Community &amp; Collaboration</span>
         <h1>{{ i18n.t('pages.interactTitle') }}</h1>
         <p class="lead">

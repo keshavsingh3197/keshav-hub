@@ -41,7 +41,7 @@ const LIMBS = [
   template: `
     <section class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a routerLink="/">Home</a> / <span>How to read a Panchang</span></div>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a routerLink="/">Home</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">How to read a Panchang</span></nav>
         <span class="eyebrow">A plain-language guide</span>
         <h1>How to read a Hindu Panchang</h1>
         <p class="lead">

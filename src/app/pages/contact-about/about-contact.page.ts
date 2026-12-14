@@ -37,7 +37,7 @@ const ABOUT_CHANNELS: { name: string; handle: string; url: string; text: string 
       <div class="container about-head">
         <img src="assets/k.png" width="88" height="88" alt="keshavsingh.in logo" class="about-avatar" />
         <div>
-          <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home') }}</a> / <span>{{ i18n.t('nav.about') }}</span></div>
+          <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('nav.about') }}</span></nav>
           <h1>{{ i18n.t('pages.aboutTitle') }}</h1>
           <p class="lead">Hi, I’m Keshav Singh — a software architect and digital creator who builds free, simple apps for families, students, schools and Indian creators.</p>
         </div>
@@ -172,7 +172,7 @@ export function isValidContact(name: string, email: string, message: string): bo
   template: `
     <section class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a routerLink="/">{{ i18n.t('nav.home') }}</a> / <span>{{ i18n.t('nav.contact') }}</span></div>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('nav.contact') }}</span></nav>
         <span class="eyebrow">{{ i18n.t('contact.eyebrow') }}</span>
         <h1>{{ i18n.t('pages.contactTitle') }}</h1>
         <p class="lead">{{ i18n.t('contact.lead') }}</p>
