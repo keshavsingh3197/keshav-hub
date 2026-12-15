@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ECOSYSTEM_APPS, EcosystemAppDetail } from '../../data/apps.catalog';
+import { AUDIENCE_KEYS, localizeApp } from '../../data/apps.catalog.hi';
 import { APP_VISUALS, VisualIdentity, gradientOf, visualOf } from '../../data/visuals';
 import { I18nHubService } from '../../services/i18n-hub.service';
 import { IconComponent } from '../../ui/icon.component';
@@ -25,22 +26,22 @@ type AudienceFilter = 'All' | EcosystemAppDetail['audience'];
     <section class="section">
       <div class="container">
         <div class="controls-bar card">
-          <div class="pill-bar" role="group" aria-label="Filter apps by who they are for">
+          <div class="pill-bar" role="group" [attr.aria-label]="i18n.t('appsPage.filterLabel')">
             @for (a of audiences; track a) {
               <button type="button" class="pill-btn" [class.active]="selected() === a" [attr.aria-pressed]="selected() === a" (click)="selected.set(a)">
-                {{ a === 'All' ? 'Everyone' : a }}
+                {{ a === 'All' ? i18n.t('appsPage.everyone') : i18n.t(audienceKeys[a]) }}
               </button>
             }
           </div>
           <div class="search-box">
-            <label for="app-filter-q" class="visually-hidden">Search apps</label>
+            <label for="app-filter-q" class="visually-hidden">{{ i18n.t('appsPage.searchLabel') }}</label>
             <input id="app-filter-q" type="search" class="input" maxlength="60"
-              placeholder="Search: Panchang, quiz, family, video..."
+              [placeholder]="i18n.t('appsPage.searchPlaceholder')"
               [ngModel]="query()" (ngModelChange)="query.set($event)" />
           </div>
         </div>
         <p class="result-count" role="status" aria-live="polite">
-          {{ filteredApps().length }} {{ filteredApps().length === 1 ? 'app' : 'apps' }}
+          {{ i18n.tp(filteredApps().length === 1 ? 'appsPage.countOne' : 'appsPage.countMany', { n: i18n.num(filteredApps().length) }) }}
         </p>
 
         <div class="grid-2 apps-list">
@@ -48,13 +49,13 @@ type AudienceFilter = 'All' | EcosystemAppDetail['audience'];
             <article class="card card-interactive app-card">
               <div class="app-banner" [style.background]="gradient(visual(app.slug))">
                 <app-icon [name]="visual(app.slug).icon" [size]="38" [stroke]="1.5" />
-                <span class="aud">{{ app.audience }}</span>
+                <span class="aud">{{ i18n.t(audienceKeys[app.audience]) }}</span>
               </div>
               <div class="app-body">
                 <h2><a [routerLink]="['/apps', app.slug]">{{ i18n.t('items.apps.' + app.slug + '.name', app.name) }}</a></h2>
                 <p class="muted">{{ i18n.t('items.apps.' + app.slug + '.shortTagline', app.shortTagline) }}</p>
                 <ul class="hl">
-                  @for (h of app.highlights; track h) {
+                  @for (h of app.highlights; track $index) {
                     <li><app-icon name="check" [size]="15" [stroke]="2.4" /> {{ h }}</li>
                   }
                 </ul>
@@ -69,20 +70,16 @@ type AudienceFilter = 'All' | EcosystemAppDetail['audience'];
           } @empty {
             <div class="empty-state">
               <span class="empty-ico" aria-hidden="true"><app-icon name="search" [size]="22" /></span>
-              <h3>Nothing matches that search</h3>
-              <p>Try a different word, or show every app.</p>
-              <button type="button" class="btn btn-outline btn-sm" (click)="selected.set('All'); query.set('')">Show all apps</button>
+              <h3>{{ i18n.t('appsPage.emptyTitle') }}</h3>
+              <p>{{ i18n.t('appsPage.emptyText') }}</p>
+              <button type="button" class="btn btn-outline btn-sm" (click)="selected.set('All'); query.set('')">{{ i18n.t('appsPage.showAll') }}</button>
             </div>
           }
         </div>
 
         <div class="section-tight prose">
-          <h2>Why I build these</h2>
-          <p>
-            Each app started with a small, real need at home or in my community: checking the day's tithi before a puja, keeping the
-            household accounts tidy, running a quiz for local schools, or making animated stories for my YouTube channels. They are free
-            to use, and one sign-in works across all of them, so you don't need a new account for each one.
-          </p>
+          <h2>{{ i18n.t('appsPage.whyTitle') }}</h2>
+          <p>{{ i18n.t('appsPage.whyText') }}</p>
         </div>
       </div>
     </section>
@@ -109,6 +106,7 @@ type AudienceFilter = 'All' | EcosystemAppDetail['audience'];
 export class AppsPageComponent {
   readonly i18n = inject(I18nHubService);
   readonly gradient = gradientOf;
+  readonly audienceKeys = AUDIENCE_KEYS;
   readonly audiences: AudienceFilter[] = ['All', 'Families', 'Students & Schools', 'Creators', 'About Me'];
   readonly selected = signal<AudienceFilter>('All');
   readonly query = signal('');
@@ -120,11 +118,16 @@ export class AppsPageComponent {
   readonly filteredApps = computed(() => {
     const a = this.selected();
     const q = this.query().trim().toLowerCase();
+    const locale = this.i18n.locale();
     return ECOSYSTEM_APPS.filter((app) => {
       if (a !== 'All' && app.audience !== a) return false;
       if (!q) return true;
-      const hay = `${app.name} ${app.shortTagline} ${app.summary} ${app.highlights.join(' ')} ${app.capabilities.join(' ')}`.toLowerCase();
+      // Match both languages so a Hindi reader typing "Panchang" or an English reader typing "पंचांग" still finds it.
+      const hay = [app, localizeApp(app, 'hi')]
+        .map((x) => `${x.name} ${x.shortTagline} ${x.summary} ${x.highlights.join(' ')} ${x.capabilities.join(' ')}`)
+        .join(' ')
+        .toLowerCase();
       return hay.includes(q);
-    });
+    }).map((app) => localizeApp(app, locale));
   });
 }

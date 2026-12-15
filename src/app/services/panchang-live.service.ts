@@ -47,9 +47,9 @@ export interface PanchangCity {
 
 /** Same fallback list the Panchang app ships with, used if the city list can't be fetched. */
 export const DEFAULT_CITIES: PanchangCity[] = [
-  { id: 'city-del', name: 'New Delhi, India' },
-  { id: 'city-vns', name: 'Varanasi, India' },
-  { id: 'city-ayo', name: 'Ayodhya, India' },
+  { id: 'city-del', name: 'New Delhi, India', labelHindi: 'नई दिल्ली, भारत' },
+  { id: 'city-vns', name: 'Varanasi, India', labelHindi: 'वाराणसी, भारत' },
+  { id: 'city-ayo', name: 'Ayodhya, India', labelHindi: 'अयोध्या, भारत' },
 ];
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -65,7 +65,13 @@ export class PanchangLiveService {
     if (!this.isBrowser) return of(DEFAULT_CITIES);
     this.cities$ ??= this.http.get<PanchangCity[]>(`${PANCHANG_API}/cities`).pipe(
       timeout(45000),
-      map((list) => (Array.isArray(list) ? list.filter((c) => typeof c?.name === 'string' && c.name.length < 80) : [])),
+      map((list) =>
+        Array.isArray(list)
+          ? list
+              .filter((c) => typeof c?.name === 'string' && c.name.length < 80)
+              .map((c) => (typeof c.labelHindi === 'string' && c.labelHindi.length < 80 ? c : { ...c, labelHindi: undefined }))
+          : [],
+      ),
       map((list) => (list.length ? list : DEFAULT_CITIES)),
       catchError(() => of(DEFAULT_CITIES)),
       shareReplay(1),

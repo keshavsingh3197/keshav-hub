@@ -2,6 +2,8 @@ import { Component, OnInit, WritableSignal, computed, inject, signal } from '@an
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { HUB_TOOLS } from '../../data/creators-plans.catalog';
+import { localizeTool } from '../../data/creators-plans.catalog.hi';
+import { panchangTerm } from '../../data/panchang-terms';
 import { I18nHubService } from '../../services/i18n-hub.service';
 import { SeoHubService } from '../../services/seo-hub.service';
 import { toolSchema } from '../../services/structured-data';
@@ -39,42 +41,42 @@ import {
           <!-- Tool 1: YouTube Earnings & YPP Estimator -->
           @if (item.slug === 'youtube-earnings-estimator') {
             <div class="card tool-widget">
-              <h2>Interactive YouTube &amp; Shorts Revenue Simulator</h2>
+              <h2>{{ i18n.t('toolDetail.ytHeading') }}</h2>
               <div class="grid-2">
                 <div class="form-grid">
                   <div class="field">
-                    <label for="yt-long">Monthly Long-Form Views (16:9)</label>
+                    <label for="yt-long">{{ i18n.t('toolDetail.ytLong') }}</label>
                     <input id="yt-long" type="number" min="0" step="1000" class="input"
                       [attr.aria-invalid]="bad('yt-long') ? 'true' : null" [attr.aria-describedby]="bad('yt-long') ? 'yt-long-err' : null"
                       [ngModel]="ytLongViews()" (ngModelChange)="setCount('yt-long', ytLongViews, $event)" />
                     @if (bad('yt-long')) { <p class="field-error" id="yt-long-err">{{ i18n.t('ui.notNegative') }}</p> }
                   </div>
                   <div class="field">
-                    <label for="yt-shorts">Monthly Shorts Views (9:16)</label>
+                    <label for="yt-shorts">{{ i18n.t('toolDetail.ytShorts') }}</label>
                     <input id="yt-shorts" type="number" min="0" step="10000" class="input"
                       [attr.aria-invalid]="bad('yt-shorts') ? 'true' : null" [attr.aria-describedby]="bad('yt-shorts') ? 'yt-shorts-err' : null"
                       [ngModel]="ytShortsViews()" (ngModelChange)="setCount('yt-shorts', ytShortsViews, $event)" />
                     @if (bad('yt-shorts')) { <p class="field-error" id="yt-shorts-err">{{ i18n.t('ui.notNegative') }}</p> }
                   </div>
                   <div class="field">
-                    <label for="yt-geo">Primary Audience Geography</label>
+                    <label for="yt-geo">{{ i18n.t('toolDetail.ytGeo') }}</label>
                     <select id="yt-geo" class="select" [ngModel]="ytGeo()" (ngModelChange)="ytGeo.set($event)">
-                      <option value="india">India-Focused Regional</option>
-                      <option value="mixed">Mixed Bilingual (India + Global)</option>
-                      <option value="international">Tier-1 International (US/UK/CA/AU)</option>
+                      <option value="india">{{ i18n.t('toolDetail.geoIndia') }}</option>
+                      <option value="mixed">{{ i18n.t('toolDetail.geoMixed') }}</option>
+                      <option value="international">{{ i18n.t('toolDetail.geoIntl') }}</option>
                     </select>
                   </div>
                   <div class="field">
-                    <label for="yt-niche">Channel Content Niche</label>
+                    <label for="yt-niche">{{ i18n.t('toolDetail.ytNiche') }}</label>
                     <select id="yt-niche" class="select" [ngModel]="ytNiche()" (ngModelChange)="ytNiche.set($event)">
-                      <option value="entertainment">Comedy / Stories / Shorts</option>
-                      <option value="devotional">Devotional / Cultural / Panchang</option>
-                      <option value="tech-dev">Software Engineering / AI Tutorials</option>
-                      <option value="finance-edu">Career / Productivity / SaaS Reviews</option>
+                      <option value="entertainment">{{ i18n.t('toolDetail.nicheEnt') }}</option>
+                      <option value="devotional">{{ i18n.t('toolDetail.nicheDev') }}</option>
+                      <option value="tech-dev">{{ i18n.t('toolDetail.nicheTech') }}</option>
+                      <option value="finance-edu">{{ i18n.t('toolDetail.nicheFin') }}</option>
                     </select>
                   </div>
                   <div class="field">
-                    <label for="yt-sponsors">Estimated Monthly Sponsors (USD)</label>
+                    <label for="yt-sponsors">{{ i18n.t('toolDetail.ytSponsors') }}</label>
                     <input id="yt-sponsors" type="number" min="0" step="25" class="input"
                       [attr.aria-invalid]="bad('yt-sponsors') ? 'true' : null" [attr.aria-describedby]="bad('yt-sponsors') ? 'yt-sponsors-err' : null"
                       [ngModel]="ytSponsors()" (ngModelChange)="setCount('yt-sponsors', ytSponsors, $event)" />
@@ -82,14 +84,14 @@ import {
                   </div>
                   <div class="grid-2">
                     <div class="field">
-                      <label for="yt-wh">365-Day Watch Hours (Target: 4,000)</label>
+                      <label for="yt-wh">{{ i18n.t('toolDetail.ytWh') }}</label>
                       <input id="yt-wh" type="number" min="0" class="input"
                         [attr.aria-invalid]="bad('yt-wh') ? 'true' : null" [attr.aria-describedby]="bad('yt-wh') ? 'yt-wh-err' : null"
                         [ngModel]="ytWatchHours()" (ngModelChange)="setCount('yt-wh', ytWatchHours, $event)" />
                       @if (bad('yt-wh')) { <p class="field-error" id="yt-wh-err">{{ i18n.t('ui.notNegative') }}</p> }
                     </div>
                     <div class="field">
-                      <label for="yt-s90">90-Day Shorts Views (Target: 10M)</label>
+                      <label for="yt-s90">{{ i18n.t('toolDetail.ytS90') }}</label>
                       <input id="yt-s90" type="number" min="0" step="50000" class="input"
                         [attr.aria-invalid]="bad('yt-s90') ? 'true' : null" [attr.aria-describedby]="bad('yt-s90') ? 'yt-s90-err' : null"
                         [ngModel]="ytShorts90d()" (ngModelChange)="setCount('yt-s90', ytShorts90d, $event)" />
@@ -99,17 +101,17 @@ import {
                 </div>
 
                 <div class="results-panel">
-                  <h3>Projected Monthly Breakdown</h3>
+                  <h3>{{ i18n.t('toolDetail.ytResults') }}</h3>
                   <div class="kpi-grid">
-                    <div class="kpi"><span>Est. Monthly Total</span><strong>\${{ ytResult().totalCombinedUsd }}</strong><small>~₹{{ ytResult().totalCombinedInr.toLocaleString('en-IN') }} INR</small></div>
-                    <div class="kpi"><span>AdSense Subtotal</span><strong>\${{ ytResult().totalAdSenseUsd }}</strong><small>Blended RPM \${{ ytResult().blendedRpmUsd }}</small></div>
-                    <div class="kpi"><span>Long-Form RPM</span><strong>\${{ ytResult().calibratedLongRpmUsd }}</strong><small>\${{ ytResult().longRevenueUsd }} earned</small></div>
-                    <div class="kpi"><span>Shorts RPM</span><strong>\${{ ytResult().calibratedShortsRpmUsd }}</strong><small>\${{ ytResult().shortsRevenueUsd }} earned</small></div>
+                    <div class="kpi"><span>{{ i18n.t('toolDetail.kpiTotal') }}</span><strong>{{ usd(ytResult().totalCombinedUsd) }}</strong><small>~{{ i18n.num(ytResult().totalCombinedInr, { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }) }}</small></div>
+                    <div class="kpi"><span>{{ i18n.t('toolDetail.kpiAdsense') }}</span><strong>{{ usd(ytResult().totalAdSenseUsd) }}</strong><small>{{ i18n.tp('toolDetail.blendedRpm', { v: usd(ytResult().blendedRpmUsd) }) }}</small></div>
+                    <div class="kpi"><span>{{ i18n.t('toolDetail.kpiLongRpm') }}</span><strong>{{ usd(ytResult().calibratedLongRpmUsd) }}</strong><small>{{ i18n.tp('toolDetail.earned', { v: usd(ytResult().longRevenueUsd) }) }}</small></div>
+                    <div class="kpi"><span>{{ i18n.t('toolDetail.kpiShortsRpm') }}</span><strong>{{ usd(ytResult().calibratedShortsRpmUsd) }}</strong><small>{{ i18n.tp('toolDetail.earned', { v: usd(ytResult().shortsRevenueUsd) }) }}</small></div>
                   </div>
                   <div class="progress-block">
-                    <div class="prog-row"><span>YPP Watch-Hour Goal (4,000h)</span><strong>{{ ytResult().yppLongProgressPct }}%</strong></div>
+                    <div class="prog-row"><span>{{ i18n.t('toolDetail.yppWh') }}</span><strong>{{ i18n.num(ytResult().yppLongProgressPct) }}%</strong></div>
                     <div class="bar"><div class="fill" [style.width.%]="ytResult().yppLongProgressPct"></div></div>
-                    <div class="prog-row"><span>YPP Shorts Goal (10M / 90d)</span><strong>{{ ytResult().yppShortsProgressPct }}%</strong></div>
+                    <div class="prog-row"><span>{{ i18n.t('toolDetail.yppShorts') }}</span><strong>{{ i18n.num(ytResult().yppShortsProgressPct) }}%</strong></div>
                     <div class="bar"><div class="fill accent" [style.width.%]="ytResult().yppShortsProgressPct"></div></div>
                   </div>
                 </div>
@@ -121,67 +123,67 @@ import {
           @if (item.slug === 'short-hook-pacing-planner') {
             <div class="card tool-widget">
               <div class="tool-top-bar">
-                <h2>Interactive Short Script Timing &amp; Story Agent JSON Builder</h2>
+                <h2>{{ i18n.t('toolDetail.shortHeading') }}</h2>
                 <div class="pill-bar">
-                  <button type="button" class="pill-btn" (click)="loadShortPreset('comedy')">Load 3D Comedy Preset</button>
-                  <button type="button" class="pill-btn" (click)="loadShortPreset('katha')">Load Katha Preset</button>
-                  <button type="button" class="pill-btn" (click)="addBeat()">+ Add Scene Beat</button>
+                  <button type="button" class="pill-btn" (click)="loadShortPreset('comedy')">{{ i18n.t('toolDetail.presetComedy') }}</button>
+                  <button type="button" class="pill-btn" (click)="loadShortPreset('katha')">{{ i18n.t('toolDetail.presetKatha') }}</button>
+                  <button type="button" class="pill-btn" (click)="addBeat()">{{ i18n.t('toolDetail.addBeat') }}</button>
                 </div>
               </div>
 
               <div class="grid-2">
                 <div class="beats-editor">
                   <div class="field">
-                    <label for="short-title">Project Title</label>
+                    <label for="short-title">{{ i18n.t('toolDetail.projectTitle') }}</label>
                     <input id="short-title" class="input" [ngModel]="shortTitle()" (ngModelChange)="shortTitle.set($event)" />
                   </div>
                   <div class="field">
-                    <label for="short-wpm">Voiceover Speed (Words / Min: {{ shortWpm() }})</label>
+                    <label for="short-wpm">{{ i18n.tp('toolDetail.wpm', { n: i18n.num(shortWpm()) }) }}</label>
                     <input id="short-wpm" type="range" min="100" max="190" [ngModel]="shortWpm()" (ngModelChange)="shortWpm.set(+$event)" />
                   </div>
 
                   @for (beat of beats(); track $index; let idx = $index) {
                     <fieldset class="beat-row card">
-                      <legend class="visually-hidden">Scene {{ idx + 1 }}</legend>
+                      <legend class="visually-hidden">{{ i18n.tp('toolDetail.scene', { n: i18n.num(idx + 1) }) }}</legend>
                       <div class="beat-row-head">
-                        <strong aria-hidden="true">Scene {{ idx + 1 }}</strong>
-                        <span class="beat-time">~{{ pacingResult().beatTimings[idx]?.seconds }}s ({{ pacingResult().beatTimings[idx]?.words }} words)</span>
+                        <strong aria-hidden="true">{{ i18n.tp('toolDetail.scene', { n: i18n.num(idx + 1) }) }}</strong>
+                        <span class="beat-time">{{ i18n.tp('toolDetail.beatTime', { s: i18n.num(pacingResult().beatTimings[idx]?.seconds ?? 0), w: i18n.num(pacingResult().beatTimings[idx]?.words ?? 0) }) }}</span>
                         @if (beats().length > 1) {
                           <button type="button" class="btn btn-ghost btn-sm beat-remove" (click)="removeBeat(idx)"
                             [attr.aria-label]="i18n.t('ui.removeScene') + ' ' + (idx + 1)">&#10005; <span class="hide-sm">{{ i18n.t('ui.removeScene') }}</span></button>
                         }
                       </div>
                       <div class="grid-2 beat-pair">
-                        <input class="input" placeholder="Speaker" [attr.aria-label]="i18n.t('ui.sceneSpeaker')" [ngModel]="beat.speaker" (ngModelChange)="updateBeat(idx, 'speaker', $event)" />
+                        <input class="input" [placeholder]="i18n.t('ui.sceneSpeaker')" [attr.aria-label]="i18n.t('ui.sceneSpeaker')" [ngModel]="beat.speaker" (ngModelChange)="updateBeat(idx, 'speaker', $event)" />
                         <select class="select" [attr.aria-label]="i18n.t('ui.sceneEmotion')" [ngModel]="beat.emotion" (ngModelChange)="updateBeat(idx, 'emotion', $event)">
-                          <option value="excited">Excited</option>
-                          <option value="funny">Funny</option>
-                          <option value="surprised">Surprised</option>
-                          <option value="calm">Calm</option>
-                          <option value="sarcastic">Sarcastic</option>
+                          <option value="excited">{{ i18n.t('toolDetail.emoExcited') }}</option>
+                          <option value="funny">{{ i18n.t('toolDetail.emoFunny') }}</option>
+                          <option value="surprised">{{ i18n.t('toolDetail.emoSurprised') }}</option>
+                          <option value="calm">{{ i18n.t('toolDetail.emoCalm') }}</option>
+                          <option value="sarcastic">{{ i18n.t('toolDetail.emoSarcastic') }}</option>
                         </select>
                       </div>
-                      <textarea rows="2" class="textarea beat-line" placeholder="Spoken line" [attr.aria-label]="i18n.t('ui.sceneLine')" [ngModel]="beat.dialogue" (ngModelChange)="updateBeat(idx, 'dialogue', $event)"></textarea>
-                      <input class="input" placeholder="3D scene visual prompt" [attr.aria-label]="i18n.t('ui.sceneVisual')" [ngModel]="beat.visualPrompt" (ngModelChange)="updateBeat(idx, 'visualPrompt', $event)" />
+                      <textarea rows="2" class="textarea beat-line" [placeholder]="i18n.t('ui.sceneLine')" [attr.aria-label]="i18n.t('ui.sceneLine')" [ngModel]="beat.dialogue" (ngModelChange)="updateBeat(idx, 'dialogue', $event)"></textarea>
+                      <input class="input" [placeholder]="i18n.t('ui.sceneVisual')" [attr.aria-label]="i18n.t('ui.sceneVisual')" [ngModel]="beat.visualPrompt" (ngModelChange)="updateBeat(idx, 'visualPrompt', $event)" />
                     </fieldset>
                   }
                 </div>
 
                 <div class="results-panel">
-                  <h3>Retention &amp; Export Summary</h3>
+                  <h3>{{ i18n.t('toolDetail.shortResults') }}</h3>
                   <div class="kpi-grid">
-                    <div class="kpi"><span>Estimated Runtime</span><strong>{{ pacingResult().estimatedSeconds }}s</strong><small>{{ pacingResult().estimatedSeconds <= 58 ? 'Fits YouTube Shorts (< 60s)' : 'Consider trimming for Shorts' }}</small></div>
-                    <div class="kpi"><span>Opening Hook Pace</span><strong>{{ pacingResult().hookSeconds }}s</strong><small>{{ pacingResult().hookStatus }}</small></div>
+                    <div class="kpi"><span>{{ i18n.t('toolDetail.runtime') }}</span><strong>{{ i18n.tp('toolDetail.seconds', { n: i18n.num(pacingResult().estimatedSeconds) }) }}</strong><small>{{ i18n.t(pacingResult().estimatedSeconds <= 58 ? 'toolDetail.fitsShorts' : 'toolDetail.trimShorts') }}</small></div>
+                    <div class="kpi"><span>{{ i18n.t('toolDetail.hookPace') }}</span><strong>{{ i18n.tp('toolDetail.seconds', { n: i18n.num(pacingResult().hookSeconds) }) }}</strong><small>{{ hookStatusText() }}</small></div>
                   </div>
                   <div class="field" style="margin-top: 1rem;">
-                    <label for="story-json-out">AnimStudio AI Story Agent JSON</label>
+                    <label for="story-json-out">{{ i18n.t('toolDetail.jsonLabel') }}</label>
                     <textarea id="story-json-out" rows="12" readonly class="textarea mono" [value]="exportedStoryJson()"></textarea>
                   </div>
                   <div class="cta-row">
                     <button type="button" class="btn btn-primary btn-sm" (click)="copyText(exportedStoryJson())">
-                      @if (copyState() === 'copied') { <app-icon name="check" [size]="15" /> Copied! } @else { Copy JSON for AnimStudio }
+                      @if (copyState() === 'copied') { <app-icon name="check" [size]="15" /> {{ i18n.t('toolDetail.copied') }} } @else { {{ i18n.t('toolDetail.copyJson') }} }
                     </button>
-                    <a href="https://studio.keshavsingh.in" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open Studio &#8599;</a>
+                    <a href="https://studio.keshavsingh.in" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">{{ i18n.t('toolDetail.openStudio') }}</a>
                   </div>
                   <p class="copy-status" aria-live="polite" [class.copy-failed]="copyState() === 'failed'">
                     @if (copyState() === 'copied') { {{ i18n.t('ui.copied') }} } @else if (copyState() === 'failed') { {{ i18n.t('ui.copyFailed') }} }
@@ -195,50 +197,50 @@ import {
           @if (item.slug === 'panchang-samvat-converter') {
             <div class="card tool-widget">
               <div class="tool-top-bar">
-                <h2>Interactive Samvat &amp; Sunrise-Anchored Kaal Window Calculator</h2>
-                <div class="pill-bar" role="group" aria-label="Sunrise and sunset presets">
-                  <button type="button" class="pill-btn" [class.active]="isCitySun('06:51', '17:25')" [attr.aria-pressed]="isCitySun('06:51', '17:25')" (click)="setCitySun('06:51', '17:25')">New Delhi</button>
-                  <button type="button" class="pill-btn" [class.active]="isCitySun('06:28', '17:09')" [attr.aria-pressed]="isCitySun('06:28', '17:09')" (click)="setCitySun('06:28', '17:09')">Varanasi</button>
-                  <button type="button" class="pill-btn" [class.active]="isCitySun('06:52', '17:59')" [attr.aria-pressed]="isCitySun('06:52', '17:59')" (click)="setCitySun('06:52', '17:59')">Mumbai</button>
-                  <button type="button" class="pill-btn" [class.active]="isCitySun('06:23', '17:50')" [attr.aria-pressed]="isCitySun('06:23', '17:50')" (click)="setCitySun('06:23', '17:50')">Bengaluru</button>
+                <h2>{{ i18n.t('toolDetail.panHeading') }}</h2>
+                <div class="pill-bar" role="group" [attr.aria-label]="i18n.t('toolDetail.sunPresets')">
+                  <button type="button" class="pill-btn" [class.active]="isCitySun('06:51', '17:25')" [attr.aria-pressed]="isCitySun('06:51', '17:25')" (click)="setCitySun('06:51', '17:25')">{{ i18n.t('toolDetail.cityDelhi') }}</button>
+                  <button type="button" class="pill-btn" [class.active]="isCitySun('06:28', '17:09')" [attr.aria-pressed]="isCitySun('06:28', '17:09')" (click)="setCitySun('06:28', '17:09')">{{ i18n.t('toolDetail.cityVaranasi') }}</button>
+                  <button type="button" class="pill-btn" [class.active]="isCitySun('06:52', '17:59')" [attr.aria-pressed]="isCitySun('06:52', '17:59')" (click)="setCitySun('06:52', '17:59')">{{ i18n.t('toolDetail.cityMumbai') }}</button>
+                  <button type="button" class="pill-btn" [class.active]="isCitySun('06:23', '17:50')" [attr.aria-pressed]="isCitySun('06:23', '17:50')" (click)="setCitySun('06:23', '17:50')">{{ i18n.t('toolDetail.cityBengaluru') }}</button>
                 </div>
               </div>
               <div class="grid-2">
                 <div class="form-grid">
                   <div class="field">
-                    <label for="pan-date">Gregorian Date</label>
+                    <label for="pan-date">{{ i18n.t('toolDetail.gregDate') }}</label>
                     <input id="pan-date" type="date" class="input" min="1900-01-01" max="2100-12-31" [ngModel]="panDate()" (ngModelChange)="setPanDate($event)"
                       [attr.aria-invalid]="bad('pan-date') ? 'true' : null" [attr.aria-describedby]="bad('pan-date') ? 'pan-date-err' : null" />
                     @if (bad('pan-date')) { <p class="field-error" id="pan-date-err">{{ i18n.t('ui.invalidDate') }}</p> }
                   </div>
                   <div class="field">
-                    <label for="pan-rise">Local Sunrise (HH:MM, 24h)</label>
+                    <label for="pan-rise">{{ i18n.t('toolDetail.sunrise') }}</label>
                     <input id="pan-rise" type="time" class="input" [ngModel]="panSunrise()" (ngModelChange)="panSunrise.set($event)" />
                   </div>
                   <div class="field">
-                    <label for="pan-set">Local Sunset (HH:MM, 24h)</label>
+                    <label for="pan-set">{{ i18n.t('toolDetail.sunset') }}</label>
                     <input id="pan-set" type="time" class="input" [ngModel]="panSunset()" (ngModelChange)="panSunset.set($event)"
                       [attr.aria-invalid]="sunOrderBad() ? 'true' : null" [attr.aria-describedby]="sunOrderBad() ? 'pan-set-err' : null" />
                     @if (sunOrderBad()) { <p class="field-error" id="pan-set-err" role="alert">{{ i18n.t('ui.sunsetBeforeSunrise') }}</p> }
                   </div>
                   <div class="callout">
-                    Full lunar Tithi, Nakshatra, Yoga, Karana &amp; city tables are calculated live on
+                    {{ i18n.t('toolDetail.panCallout') }}
                     <a href="https://panchang.keshavsingh.in" target="_blank" rel="noopener noreferrer">panchang.keshavsingh.in &#8599;</a>.
                   </div>
                 </div>
 
                 <div class="results-panel">
-                  <h3>Computed Vedic Era &amp; Daytime Periods ({{ panResult().weekdayName }})</h3>
+                  <h3>{{ i18n.tp('toolDetail.panResults', { day: term(panResult().weekdayName) }) }}</h3>
                   <div class="kpi-grid">
-                    <div class="kpi"><span>Vikram Samvat</span><strong>VS {{ panResult().vikramSamvat }}</strong><small>Traditional Lunar Era</small></div>
-                    <div class="kpi"><span>Shaka Samvat</span><strong>SE {{ panResult().shakaSamvat }}</strong><small>Official Indian Civil Epoch</small></div>
-                    <div class="kpi"><span>Daylight Length</span><strong>{{ panResult().dayDurationMinutes }} min</strong><small>8 slices &times; {{ panResult().sliceMinutes }} min</small></div>
-                    <div class="kpi"><span>Abhijit Muhurat</span><strong>{{ panResult().abhijitMuhurat }}</strong><small>Solar Noon Window</small></div>
+                    <div class="kpi"><span>{{ i18n.t('toolDetail.vs') }}</span><strong>{{ i18n.tp('toolDetail.vsYear', { y: panResult().vikramSamvat }) }}</strong><small>{{ i18n.t('toolDetail.vsNote') }}</small></div>
+                    <div class="kpi"><span>{{ i18n.t('toolDetail.se') }}</span><strong>{{ i18n.tp('toolDetail.seYear', { y: panResult().shakaSamvat }) }}</strong><small>{{ i18n.t('toolDetail.seNote') }}</small></div>
+                    <div class="kpi"><span>{{ i18n.t('toolDetail.daylight') }}</span><strong>{{ i18n.tp('toolDetail.minutes', { n: i18n.num(panResult().dayDurationMinutes) }) }}</strong><small>{{ i18n.tp('toolDetail.slices', { n: i18n.num(panResult().sliceMinutes) }) }}</small></div>
+                    <div class="kpi"><span>{{ i18n.t('toolDetail.abhijit') }}</span><strong>{{ panResult().weekdayIndex === 3 ? i18n.tp('toolDetail.abhijitWed', { w: i18n.clock(panResult().abhijitWindow) }) : i18n.clock(panResult().abhijitWindow) }}</strong><small>{{ i18n.t('toolDetail.abhijitNote') }}</small></div>
                   </div>
                   <ul class="kaal-list">
-                    <li><strong>Rahu Kaal (Avoid Starting Auspicious Tasks):</strong> <span>{{ panResult().rahuKaal }}</span></li>
-                    <li><strong>Yamaganda Kaal:</strong> <span>{{ panResult().yamaganda }}</span></li>
-                    <li><strong>Gulika Kaal:</strong> <span>{{ panResult().gulikaKaal }}</span></li>
+                    <li><strong>{{ i18n.t('toolDetail.rahu') }}</strong> <span>{{ i18n.clock(panResult().rahuKaal) }}</span></li>
+                    <li><strong>{{ i18n.t('toolDetail.yama') }}</strong> <span>{{ i18n.clock(panResult().yamaganda) }}</span></li>
+                    <li><strong>{{ i18n.t('toolDetail.gulika') }}</strong> <span>{{ i18n.clock(panResult().gulikaKaal) }}</span></li>
                   </ul>
                 </div>
               </div>
@@ -249,41 +251,41 @@ import {
           @if (item.slug === 'tithi-nakshatra-lunar-phase-calculator') {
             <div class="card tool-widget">
               <div class="tool-top-bar">
-                <h2>Interactive Nirayana Sun–Moon Panchang Limb Calculator</h2>
-                <div class="pill-bar" role="group" aria-label="Sun and Moon presets">
-                  <button type="button" class="pill-btn" [class.active]="isLunar(208.4, 334.4)" [attr.aria-pressed]="isLunar(208.4, 334.4)" (click)="setLunarPreset(208.4, 334.4)">Shukla Ekadashi</button>
-                  <button type="button" class="pill-btn" [class.active]="isLunar(212.0, 26.0)" [attr.aria-pressed]="isLunar(212.0, 26.0)" (click)="setLunarPreset(212.0, 26.0)">Kartik Purnima</button>
-                  <button type="button" class="pill-btn" [class.active]="isLunar(198.5, 196.2)" [attr.aria-pressed]="isLunar(198.5, 196.2)" (click)="setLunarPreset(198.5, 196.2)">Amavasya (Diwali)</button>
-                  <button type="button" class="pill-btn" [class.active]="isLunar(312.0, 293.0)" [attr.aria-pressed]="isLunar(312.0, 293.0)" (click)="setLunarPreset(312.0, 293.0)">Krishna Chaturdashi</button>
+                <h2>{{ i18n.t('toolDetail.lunarHeading') }}</h2>
+                <div class="pill-bar" role="group" [attr.aria-label]="i18n.t('toolDetail.lunarPresets')">
+                  <button type="button" class="pill-btn" [class.active]="isLunar(208.4, 334.4)" [attr.aria-pressed]="isLunar(208.4, 334.4)" (click)="setLunarPreset(208.4, 334.4)">{{ term('Shukla Ekadashi') }}</button>
+                  <button type="button" class="pill-btn" [class.active]="isLunar(212.0, 26.0)" [attr.aria-pressed]="isLunar(212.0, 26.0)" (click)="setLunarPreset(212.0, 26.0)">{{ i18n.t('toolDetail.kartikPurnima') }}</button>
+                  <button type="button" class="pill-btn" [class.active]="isLunar(198.5, 196.2)" [attr.aria-pressed]="isLunar(198.5, 196.2)" (click)="setLunarPreset(198.5, 196.2)">{{ i18n.t('toolDetail.diwaliAmavasya') }}</button>
+                  <button type="button" class="pill-btn" [class.active]="isLunar(312.0, 293.0)" [attr.aria-pressed]="isLunar(312.0, 293.0)" (click)="setLunarPreset(312.0, 293.0)">{{ term('Krishna Chaturdashi') }}</button>
                 </div>
               </div>
               <div class="grid-2">
                 <div class="form-grid">
                   <div class="field">
-                    <label for="ved-sun">Nirayana Solar Longitude (&lambda;<sub>Sun</sub>: 0&deg;–360&deg;)</label>
+                    <label for="ved-sun">{{ i18n.t('toolDetail.sunLon') }} (&lambda;<sub>{{ i18n.t('toolDetail.sun') }}</sub>: 0&deg;–360&deg;)</label>
                     <input id="ved-sun" type="number" min="0" max="360" step="0.5" class="input" [attr.aria-invalid]="bad('ved-sun') ? 'true' : null" [attr.aria-describedby]="bad('ved-sun') ? 'ved-sun-err' : null"
                       [ngModel]="sunLon()" (ngModelChange)="setLongitude('ved-sun', sunLon, $event)" />
                     @if (bad('ved-sun')) { <p class="field-error" id="ved-sun-err">{{ i18n.t('ui.longitudeRange') }}</p> }
                   </div>
                   <div class="field">
-                    <label for="ved-moon">Nirayana Lunar Longitude (&lambda;<sub>Moon</sub>: 0&deg;–360&deg;)</label>
+                    <label for="ved-moon">{{ i18n.t('toolDetail.moonLon') }} (&lambda;<sub>{{ i18n.t('toolDetail.moon') }}</sub>: 0&deg;–360&deg;)</label>
                     <input id="ved-moon" type="number" min="0" max="360" step="0.5" class="input" [attr.aria-invalid]="bad('ved-moon') ? 'true' : null" [attr.aria-describedby]="bad('ved-moon') ? 'ved-moon-err' : null"
                       [ngModel]="moonLon()" (ngModelChange)="setLongitude('ved-moon', moonLon, $event)" />
                     @if (bad('ved-moon')) { <p class="field-error" id="ved-moon-err">{{ i18n.t('ui.longitudeRange') }}</p> }
                   </div>
                   <div class="callout">
-                    <strong>Formula check:</strong> Tithi = &lfloor;(&lambda;<sub>Moon</sub> &minus; &lambda;<sub>Sun</sub>) / 12&deg;&rfloor; + 1 &middot;
-                    Nakshatra = &lfloor;&lambda;<sub>Moon</sub> / 13&deg;20&prime;&rfloor; + 1.
+                    <strong>{{ i18n.t('toolDetail.formula') }}</strong> {{ i18n.t('toolDetail.tithi') }} = &lfloor;(&lambda;<sub>{{ i18n.t('toolDetail.moon') }}</sub> &minus; &lambda;<sub>{{ i18n.t('toolDetail.sun') }}</sub>) / 12&deg;&rfloor; + 1 &middot;
+                    {{ i18n.t('toolDetail.nakshatra') }} = &lfloor;&lambda;<sub>{{ i18n.t('toolDetail.moon') }}</sub> / 13&deg;20&prime;&rfloor; + 1.
                   </div>
                 </div>
 
                 <div class="results-panel">
-                  <h3>Computed 5-Limb Astronomical State</h3>
+                  <h3>{{ i18n.t('toolDetail.lunarResults') }}</h3>
                   <div class="kpi-grid">
-                    <div class="kpi"><span>Active Tithi (#{{ lunarResult().tithiNumber }}/30)</span><strong>{{ lunarResult().tithiName }}</strong><small>{{ lunarResult().paksha }}</small></div>
-                    <div class="kpi"><span>Synodic Elongation</span><strong>{{ lunarResult().elongationDeg }}&deg;</strong><small>{{ lunarResult().tithiElapsedPct }}% elapsed ({{ lunarResult().degreesToNextTithi }}&deg; left)</small></div>
-                    <div class="kpi"><span>Lunar Nakshatra (#{{ lunarResult().nakshatraNumber }}/27)</span><strong>{{ lunarResult().nakshatraName }}</strong><small>Pada {{ lunarResult().nakshatraPada }} of 4</small></div>
-                    <div class="kpi"><span>Yoga &amp; Karana</span><strong>{{ lunarResult().yogaName }}</strong><small>Karana: {{ lunarResult().karanaName }}</small></div>
+                    <div class="kpi"><span>{{ i18n.tp('toolDetail.activeTithi', { n: i18n.num(lunarResult().tithiNumber) }) }}</span><strong>{{ term(lunarResult().tithiName) }}</strong><small>{{ term(lunarResult().paksha) }}</small></div>
+                    <div class="kpi"><span>{{ i18n.t('toolDetail.elongation') }}</span><strong>{{ i18n.num(lunarResult().elongationDeg) }}&deg;</strong><small>{{ i18n.tp('toolDetail.elapsed', { p: i18n.num(lunarResult().tithiElapsedPct), d: i18n.num(lunarResult().degreesToNextTithi) }) }}</small></div>
+                    <div class="kpi"><span>{{ i18n.tp('toolDetail.activeNak', { n: i18n.num(lunarResult().nakshatraNumber) }) }}</span><strong>{{ term(lunarResult().nakshatraName) }}</strong><small>{{ i18n.tp('toolDetail.pada', { n: i18n.num(lunarResult().nakshatraPada) }) }}</small></div>
+                    <div class="kpi"><span>{{ i18n.t('toolDetail.yogaKarana') }}</span><strong>{{ term(lunarResult().yogaName) }}</strong><small>{{ i18n.tp('toolDetail.karana', { k: term(lunarResult().karanaName) }) }}</small></div>
                   </div>
                 </div>
               </div>
@@ -292,36 +294,36 @@ import {
 
           <!-- Editorial Context, Instructions, Worked Example, Methodology & FAQs -->
           <div class="prose tool-editorial">
-            <h2>Why People Use This Calculator</h2>
+            <h2>{{ i18n.t('toolDetail.why') }}</h2>
             <p>{{ item.whyUseful }}</p>
 
-            <h2>Step-by-Step Instructions</h2>
+            <h2>{{ i18n.t('toolDetail.steps') }}</h2>
             <ol>
-              @for (step of item.howToUse; track step) {
+              @for (step of item.howToUse; track $index) {
                 <li>{{ step }}</li>
               }
             </ol>
 
-            <h2>Calculation Methodology &amp; Formulas</h2>
+            <h2>{{ i18n.t('toolDetail.method') }}</h2>
             <ul>
-              @for (note of item.methodology; track note) {
+              @for (note of item.methodology; track $index) {
                 <li>{{ note }}</li>
               }
             </ul>
 
-            <h2>Worked Production Example: {{ item.workedExample.title }}</h2>
+            <h2>{{ i18n.tp('toolDetail.example', { title: item.workedExample.title }) }}</h2>
             <div class="card faq-card">
-              <p><strong>Scenario:</strong> {{ item.workedExample.scenario }}</p>
+              <p><strong>{{ i18n.t('toolDetail.scenario') }}</strong> {{ item.workedExample.scenario }}</p>
               <ol>
-                @for (s of item.workedExample.steps; track s) {
+                @for (s of item.workedExample.steps; track $index) {
                   <li>{{ s }}</li>
                 }
               </ol>
-              <p style="margin-bottom: 0;"><strong>Key Takeaway:</strong> {{ item.workedExample.takeaway }}</p>
+              <p style="margin-bottom: 0;"><strong>{{ i18n.t('toolDetail.takeaway') }}</strong> {{ item.workedExample.takeaway }}</p>
             </div>
 
-            <h2>Frequently Asked Questions</h2>
-            @for (faq of item.faqs; track faq.question) {
+            <h2>{{ i18n.t('toolDetail.faqs') }}</h2>
+            @for (faq of item.faqs; track $index) {
               <div class="card faq-card">
                 <h3>{{ faq.question }}</h3>
                 <p>{{ faq.answer }}</p>
@@ -329,8 +331,8 @@ import {
             }
 
             <div class="cta-row">
-              <a [routerLink]="['/apps', item.relatedAppSlug]" class="btn btn-outline btn-sm">Open the Related App</a>
-              <a routerLink="/tools" class="btn btn-outline btn-sm">Browse All Tools</a>
+              <a [routerLink]="['/apps', item.relatedAppSlug]" class="btn btn-outline btn-sm">{{ i18n.t('toolDetail.relatedApp') }}</a>
+              <a routerLink="/tools" class="btn btn-outline btn-sm">{{ i18n.t('toolDetail.allTools') }}</a>
             </div>
           </div>
         </div>
@@ -340,14 +342,14 @@ import {
         <div class="container">
           <div class="empty-state">
             <span class="empty-ico" aria-hidden="true"><app-icon name="calculator" [size]="26" /></span>
-            <h1 class="nf-title">Tool Not Found</h1>
+            <h1 class="nf-title">{{ i18n.t('toolDetail.notFound') }}</h1>
             <p>{{ i18n.t('ui.toolNotFound') }}</p>
             <ul class="nf-list">
               @for (t of allTools; track t.slug) {
                 <li><a [routerLink]="['/tools', t.slug]">{{ i18n.t('items.tools.' + t.slug + '.title', t.title) }}</a></li>
               }
             </ul>
-            <a routerLink="/tools" class="btn btn-primary">Open Tools Hub</a>
+            <a routerLink="/tools" class="btn btn-primary">{{ i18n.t('toolDetail.toolsHub') }}</a>
           </div>
         </div>
       </section>
@@ -399,7 +401,8 @@ export class ToolDetailPageComponent implements OnInit {
 
   readonly tool = computed(() => {
     const slug = this.route.snapshot.paramMap.get('slug') ?? '';
-    return HUB_TOOLS.find((t) => t.slug === slug) ?? null;
+    const found = HUB_TOOLS.find((t) => t.slug === slug);
+    return found ? localizeTool(found, this.i18n.locale()) : null;
   });
 
   readonly allTools = HUB_TOOLS;
@@ -494,6 +497,14 @@ export class ToolDetailPageComponent implements OnInit {
     const item = this.tool();
     if (item) {
       this.seo.update({
+        localized: () => {
+          if (!this.i18n.isHindi()) return { title: `${item.title} | Free Interactive Tool — keshavsingh.in`, description: item.shortDesc };
+          const k = `items.tools.${item.slug}`;
+          return {
+            title: this.i18n.tp('toolDetail.seoTitle', { title: this.i18n.t(k + '.title', item.title) }),
+            description: this.i18n.t(k + '.shortDesc', item.shortDesc),
+          };
+        },
         title: `${item.title} | Free Interactive Tool — keshavsingh.in`,
         description: item.shortDesc,
         path: `/tools/${item.slug}`,
@@ -502,6 +513,20 @@ export class ToolDetailPageComponent implements OnInit {
       });
     }
   }
+
+  /** Panchang names (tithi, nakshatra, weekday…) in the active language. */
+  term(name: string): string {
+    return panchangTerm(name, this.i18n.locale());
+  }
+
+  usd(value: number): string {
+    return this.i18n.num(value, { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  readonly hookStatusText = computed(() => {
+    const s = this.pacingResult().hookStatus;
+    return this.i18n.t(s.startsWith('Tight') ? 'toolDetail.hookTight' : s.startsWith('Moderate') ? 'toolDetail.hookModerate' : 'toolDetail.hookSlow');
+  });
 
   bad(id: string): boolean {
     return this.invalid().has(id);
@@ -599,9 +624,9 @@ export class ToolDetailPageComponent implements OnInit {
     this.beats.update((list) => [
       ...list,
       {
-        speaker: 'Character',
+        speaker: this.i18n.t('toolDetail.newSpeaker'),
         emotion: 'funny',
-        dialogue: 'New punchline scene beat.',
+        dialogue: this.i18n.t('toolDetail.newLine'),
         visualPrompt: 'Expressive 3D cartoon close-up reaction frame',
       },
     ]);

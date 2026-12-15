@@ -42,6 +42,40 @@ const QUESTIONS: QuizQuestion[] = [
   },
 ];
 
+/** Same questions in Hindi, in the same order and with the same answer index. */
+const QUESTIONS_HI: QuizQuestion[] = [
+  {
+    q: 'दीवाली किस तिथि को मनाई जाती है?',
+    options: ['कार्तिक पूर्णिमा', 'कार्तिक अमावस्या', 'आश्विन एकादशी', 'चैत्र नवमी'],
+    answer: 1,
+    why: 'दीवाली कार्तिक अमावस्या, यानी नए चाँद की रात को पड़ती है, इसीलिए पूरा नगर दीये जलाता है।',
+  },
+  {
+    q: 'हिंदू कैलेंडर में कितने नक्षत्र होते हैं?',
+    options: ['12', '24', '27', '30'],
+    answer: 2,
+    why: 'चंद्रमा 27 नक्षत्रों से होकर गुज़रता है, और हर नक्षत्र आकाश के 13°20′ भाग में फैला है।',
+  },
+  {
+    q: 'राम नवमी श्री राम के जन्म का दिन है। यह किस तिथि को होती है?',
+    options: ['चैत्र शुक्ल नवमी', 'भाद्रपद कृष्ण अष्टमी', 'माघ शुक्ल पंचमी', 'श्रावण पूर्णिमा'],
+    answer: 0,
+    why: 'राम नवमी चैत्र के शुक्ल पक्ष के नौवें दिन होती है। कृष्ण जन्माष्टमी भाद्रपद की अष्टमी को होती है।',
+  },
+  {
+    q: 'राहु काल रोज़ का वह समय है जिसमें लोग नई शुरुआत से बचते हैं। यह लगभग कितना लंबा होता है?',
+    options: ['15 मिनट', 'लगभग डेढ़ घंटा', '4 घंटे', 'पूरी दोपहर'],
+    answer: 1,
+    why: 'दिन को 8 भागों में बाँटा जाता है और उनमें से एक राहु काल होता है, इसलिए यह लगभग डेढ़ घंटे का होता है।',
+  },
+  {
+    q: 'रक्षा बंधन किस दिन मनाया जाता है?',
+    options: ['श्रावण पूर्णिमा', 'कार्तिक अमावस्या', 'फाल्गुन पूर्णिमा', 'आश्विन दशमी'],
+    answer: 0,
+    why: 'रक्षा बंधन श्रावण की पूर्णिमा को होता है। होली फाल्गुन पूर्णिमा को और दशहरा आश्विन दशमी को होता है।',
+  },
+];
+
 @Component({
   selector: 'app-festival-quiz',
   standalone: true,
@@ -49,19 +83,19 @@ const QUESTIONS: QuizQuestion[] = [
   template: `
     <div class="card widget">
       <span class="icon-chip" style="background: linear-gradient(135deg, #0891b2, #2563eb)"><app-icon name="trophy" [size]="22" /></span>
-      <h3>Quick quiz: festivals &amp; the Panchang</h3>
+      <h3>{{ i18n.t('quiz.title') }}</h3>
       @if (!done()) {
-        <div class="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" [attr.aria-valuemax]="total"
+        <div class="progress" role="progressbar" [attr.aria-label]="i18n.t('quiz.progress')" aria-valuemin="0" [attr.aria-valuemax]="total"
           [attr.aria-valuenow]="index() + (picked() !== null ? 1 : 0)"><div [style.width.%]="((index() + (picked() !== null ? 1 : 0)) / total) * 100"></div></div>
-        <p class="muted small">Question {{ index() + 1 }} of {{ total }} · Score {{ score() }}</p>
+        <p class="muted small">{{ i18n.tp('quiz.status', { n: i18n.num(index() + 1), total: i18n.num(total), score: i18n.num(score()) }) }}</p>
         <p class="q" id="quiz-q" tabindex="-1" #question>{{ current().q }}</p>
         <div class="opts" role="group" aria-labelledby="quiz-q">
-          @for (o of current().options; track o; let i = $index) {
+          @for (o of current().options; track $index; let i = $index) {
             <button type="button" class="opt" [disabled]="picked() !== null"
               [class.right]="picked() !== null && i === current().answer"
               [class.wrong]="picked() === i && i !== current().answer"
               (click)="pick(i)">
-              <span class="opt-key" aria-hidden="true">{{ letters[i] }}</span>
+              <span class="opt-key" aria-hidden="true">{{ i18n.isHindi() ? lettersHi[i] : letters[i] }}</span>
               <span class="opt-text">{{ o }}</span>
               @if (picked() !== null && i === current().answer) {
                 <span class="opt-mark"><app-icon name="check" [size]="16" /><span class="visually-hidden">{{ i18n.t('ui.rightAnswer') }}</span></span>
@@ -72,8 +106,8 @@ const QUESTIONS: QuizQuestion[] = [
           }
         </div>
       } @else {
-        <p class="score" tabindex="-1" #scoreEl>{{ score() }} / {{ total }}</p>
-        <p class="muted">{{ score() === total ? 'Perfect! You know your Panchang.' : score() >= 3 ? 'Nicely done!' : 'Good try. The Panchang app explains every tithi and festival.' }}</p>
+        <p class="score" tabindex="-1" #scoreEl>{{ i18n.num(score()) }} / {{ i18n.num(total) }}</p>
+        <p class="muted">{{ i18n.t(score() === total ? 'quiz.perfect' : score() >= 3 ? 'quiz.nice' : 'quiz.goodTry') }}</p>
       }
       <div aria-live="polite" class="live">
         @if (!done() && picked() !== null) {
@@ -83,12 +117,12 @@ const QUESTIONS: QuizQuestion[] = [
         }
       </div>
       @if (!done() && picked() !== null) {
-        <button type="button" class="btn btn-primary btn-sm next-btn" #nextBtn (click)="next()">{{ index() + 1 < total ? 'Next question' : 'See my score' }}</button>
+        <button type="button" class="btn btn-primary btn-sm next-btn" #nextBtn (click)="next()">{{ i18n.t(index() + 1 < total ? 'quiz.next' : 'quiz.seeScore') }}</button>
       }
       @if (done()) {
         <div class="row">
-          <button type="button" class="btn btn-outline btn-sm" (click)="restart()">Play again</button>
-          <a href="https://pratiyogita.keshavsingh.in" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">More quizzes on Pratiyogita <app-icon name="external" [size]="14" /></a>
+          <button type="button" class="btn btn-outline btn-sm" (click)="restart()">{{ i18n.t('quiz.again') }}</button>
+          <a href="https://pratiyogita.keshavsingh.in" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">{{ i18n.t('quiz.more') }} <app-icon name="external" [size]="14" /></a>
         </div>
       }
     </div>
@@ -126,6 +160,7 @@ const QUESTIONS: QuizQuestion[] = [
 export class FestivalQuizComponent {
   readonly i18n = inject(I18nHubService);
   readonly letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+  readonly lettersHi = ['क', 'ख', 'ग', 'घ', 'ङ', 'च'];
   private readonly nextBtn = viewChild<ElementRef<HTMLButtonElement>>('nextBtn');
   private readonly question = viewChild<ElementRef<HTMLElement>>('question');
   private readonly scoreEl = viewChild<ElementRef<HTMLElement>>('scoreEl');
@@ -147,7 +182,7 @@ export class FestivalQuizComponent {
   readonly picked = signal<number | null>(null);
   readonly score = signal(0);
   readonly done = signal(false);
-  readonly current = computed(() => QUESTIONS[this.index()]);
+  readonly current = computed(() => (this.i18n.isHindi() ? QUESTIONS_HI : QUESTIONS)[this.index()]);
 
   pick(i: number): void {
     if (this.picked() !== null) return;

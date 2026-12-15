@@ -1,5 +1,7 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { panchangTerm } from '../../data/panchang-terms';
+import { I18nHubService } from '../../services/i18n-hub.service';
 import { IconComponent } from '../../ui/icon.component';
 
 const TITHI_NAMES = [
@@ -14,22 +16,27 @@ const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frida
 const LIMBS = [
   {
     name: 'Tithi', hindi: 'तिथि', icon: 'moon' as const,
+    textHi: 'चंद्र दिवस। चंद्रमा जब भी सूर्य से 12° और आगे निकलता है, एक नई तिथि शुरू होती है, इसलिए एक चंद्र मास में 30 तिथियाँ होती हैं। चंद्रमा की गति घटती-बढ़ती रहती है, इसलिए एक तिथि लगभग 19 से 26 घंटे तक की हो सकती है, और वह शायद ही कभी आधी रात या सूर्योदय पर शुरू होती है।',
     text: 'The lunar day. Every time the Moon moves 12° further ahead of the Sun, a new tithi begins, so a lunar month has 30 tithis. Because the Moon speeds up and slows down, a tithi can last anywhere from about 19 to 26 hours, and it rarely starts at midnight or sunrise.',
   },
   {
     name: 'Vaar', hindi: 'वार', icon: 'sun' as const,
+    textHi: 'सप्ताह का दिन, रविवार से शनिवार तक। पंचांग में दिन एक सूर्योदय से अगले सूर्योदय तक चलता है, आधी रात से नहीं; इसीलिए सूर्योदय से पहले सुबह-सुबह की कोई घटना पिछले वार में ही गिनी जाती है।',
     text: 'The weekday, Sunday (Ravivaar) to Saturday (Shanivaar). In the Panchang a day runs from one sunrise to the next, not from midnight, which is why an early-morning event before sunrise still belongs to the previous vaar.',
   },
   {
     name: 'Nakshatra', hindi: 'नक्षत्र', icon: 'sparkles' as const,
+    textHi: 'वह तारा-समूह जिससे चंद्रमा गुज़र रहा है। आकाश को 13°20′ के 27 नक्षत्रों में बाँटा गया है, अश्विनी से रेवती तक, और हर नक्षत्र के चार हिस्से होते हैं जिन्हें पद कहते हैं। चंद्रमा हर नक्षत्र में लगभग एक दिन रहता है, इसलिए आपका जन्म नक्षत्र आपके जन्म के समय चंद्रमा की स्थिति है।',
     text: 'The star group the Moon is passing through. The sky is divided into 27 nakshatras of 13°20′ each, from Ashwini to Revati, and each has four quarters called padas. The Moon spends roughly a day in each one, so your birth nakshatra is the Moon’s position when you were born.',
   },
   {
     name: 'Yoga', hindi: 'योग', icon: 'heart' as const,
+    textHi: 'सूर्य और चंद्रमा की स्थितियों को जोड़कर बनने वाला मेल, जिसे फिर 27 भागों में बाँटा जाता है। सिद्धि, शुभ और सौभाग्य जैसे नाम शुभ माने जाते हैं, जबकि व्यतीपात और वैधृति में परंपरागत रूप से नई शुरुआत से बचा जाता है।',
     text: 'A combination of the Sun’s and Moon’s positions added together, again split into 27 parts. Names such as Siddhi, Shubha and Saubhagya are considered favourable, while Vyatipata and Vaidhriti are traditionally avoided for new beginnings.',
   },
   {
     name: 'Karana', hindi: 'करण', icon: 'clock' as const,
+    textHi: 'तिथि का आधा भाग, इसलिए हर तिथि में दो करण और एक महीने में 60 करण होते हैं। कुल 11 करण हैं: सात जो महीने भर दोहराए जाते हैं और चार स्थिर, जो अमावस्या के आसपास आते हैं। विष्टि, जिसे भद्रा भी कहते हैं, वह करण है जिसे ज़्यादातर लोग कोई ज़रूरी काम शुरू करने से पहले देखते हैं।',
     text: 'Half of a tithi, so there are two karanas in every tithi and 60 in a month. There are 11 karanas in all: seven that repeat through the month and four fixed ones near Amavasya. Vishti, also called Bhadra, is the one most people check before starting something important.',
   },
 ];
@@ -41,32 +48,43 @@ const LIMBS = [
   template: `
     <section class="page-header">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a routerLink="/">Home</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">How to read a Panchang</span></nav>
-        <span class="eyebrow">A plain-language guide</span>
-        <h1>How to read a Hindu Panchang</h1>
-        <p class="lead">
-          A Panchang looks like a page full of strange words and times. Once you know what each line means, it becomes a simple daily
-          planner: what lunar day it is, which hours are good for starting something, and which ones families usually avoid.
-        </p>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('nav.panchangGuide') }}</span></nav>
+        <span class="eyebrow">{{ i18n.t('guide.eyebrow') }}</span>
+        <h1>{{ i18n.t('guide.title') }}</h1>
+        <p class="lead">{{ i18n.t('guide.lead') }}</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container prose">
+@if (i18n.isHindi()) {
+        <h2>“पंचांग” का अर्थ</h2>
+        <p>
+          <em>पंच</em> का अर्थ है पाँच और <em>अंग</em> का अर्थ है हिस्सा, इसलिए पंचांग सूर्य और चंद्रमा से जुड़ी पाँच जानकारियों से बना कैलेंडर है।
+          दादा-दादी इसे पढ़कर विवाह, गृह प्रवेश और पूजा के दिन चुनते थे, और जानते थे कि कोई व्रत या त्योहार कब पड़ता है। आज ज़्यादातर लोग इसे
+          फ़ोन पर ही देख लेते हैं, लेकिन पाँचों अंग आज भी वही हैं।
+        </p>
+      } @else {
         <h2>What “Panchang” means</h2>
         <p>
           <em>Panch</em> means five and <em>ang</em> means limb, so a Panchang is a calendar built from five pieces of information about
           the Sun and the Moon. Grandparents read it to pick days for weddings, griha pravesh and puja, and to know when a vrat or festival
           falls. Today most people simply check it on a phone, but the five limbs are still the same.
         </p>
+      }
       </div>
       <div class="container limbs">
         @for (l of limbs; track l.name; let i = $index) {
           <article class="card limb">
             <span class="num">{{ i + 1 }}</span>
             <span class="icon-chip" [style.background]="'linear-gradient(135deg,#ea580c,#db2777)'"><app-icon [name]="l.icon" [size]="20" /></span>
-            <h3>{{ l.name }} <span class="hi" lang="hi">{{ l.hindi }}</span></h3>
-            <p>{{ l.text }}</p>
+            @if (i18n.isHindi()) {
+              <h3>{{ l.hindi }}</h3>
+              <p>{{ l.textHi }}</p>
+            } @else {
+              <h3>{{ l.name }}</h3>
+              <p>{{ l.text }}</p>
+            }
           </article>
         }
       </div>
@@ -76,38 +94,62 @@ const LIMBS = [
     <section class="section alt-band">
       <div class="container explorer">
         <div class="prose">
-          <span class="eyebrow">Try it</span>
-          <h2>See how the Moon makes a tithi</h2>
-          <p>
-            Drag the slider to move the Moon away from the Sun. Near 0° they line up: that is the new moon, the end of Amavasya. Every 12° adds one
-            tithi. Purnima is the last 12° before 180°, when the Moon is opposite the Sun and fully lit. After that the Moon wanes through Krishna Paksha back to
-            Amavasya.
-          </p>
+          <span class="eyebrow">{{ i18n.t('guide.tryIt') }}</span>
+          <h2>{{ i18n.t('guide.moonTitle') }}</h2>
+          <p>{{ i18n.t('guide.moonText') }}</p>
           <label class="slider">
-            <span>Moon ahead of the Sun by <strong>{{ angle() }}°</strong></span>
-            <input type="range" min="0" max="359" step="1" [value]="angle()" (input)="setAngle($event)" aria-label="Angle between Moon and Sun in degrees" />
+            <span>{{ i18n.t('guide.ahead') }} <strong>{{ i18n.num(angle()) }}°</strong></span>
+            <input type="range" min="0" max="359" step="1" [value]="angle()" (input)="setAngle($event)" [attr.aria-label]="i18n.t('guide.angleAria')" />
           </label>
           <div class="presets">
-            <button type="button" class="pill-btn" (click)="angle.set(354)">Amavasya</button>
-            <button type="button" class="pill-btn" (click)="angle.set(42)">Chaturthi</button>
-            <button type="button" class="pill-btn" (click)="angle.set(126)">Ekadashi</button>
-            <button type="button" class="pill-btn" (click)="angle.set(174)">Purnima</button>
-            <button type="button" class="pill-btn" (click)="angle.set(306)">Krishna Ekadashi</button>
+            <button type="button" class="pill-btn" (click)="angle.set(354)">{{ term('Amavasya') }}</button>
+            <button type="button" class="pill-btn" (click)="angle.set(42)">{{ term('Chaturthi') }}</button>
+            <button type="button" class="pill-btn" (click)="angle.set(126)">{{ term('Ekadashi') }}</button>
+            <button type="button" class="pill-btn" (click)="angle.set(174)">{{ term('Purnima') }}</button>
+            <button type="button" class="pill-btn" (click)="angle.set(306)">{{ term('Krishna Ekadashi') }}</button>
           </div>
         </div>
         <div class="card moon-card" aria-live="polite">
-          <svg viewBox="0 0 200 200" width="200" height="200" role="img" [attr.aria-label]="'Moon about ' + lit() + ' percent lit'">
+          <svg viewBox="0 0 200 200" width="200" height="200" role="img" [attr.aria-label]="i18n.tp('guide.litAria', { n: i18n.num(lit()) })">
             <circle cx="100" cy="100" r="80" class="moon-dark" />
             <path [attr.d]="moonPath()" class="moon-lit" />
           </svg>
-          <p class="tithi-name">{{ tithi().name }}</p>
-          <p class="muted">{{ tithi().paksha }} · tithi {{ tithi().number }} of 30 · about {{ lit() }}% lit</p>
+          <p class="tithi-name">{{ term(tithi().name) }}</p>
+          <p class="muted">{{ i18n.tp('guide.tithiLine', { paksha: term(tithi().paksha), n: i18n.num(tithi().number), lit: i18n.num(lit()) }) }}</p>
         </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container prose">
+@if (i18n.isHindi()) {
+        <h2>शुक्ल पक्ष और कृष्ण पक्ष</h2>
+        <p>
+          हर चंद्र मास के 15-15 तिथियों के दो हिस्से होते हैं। <strong>शुक्ल पक्ष</strong> उजला पखवाड़ा है, अमावस्या के अगले दिन से
+          पूर्णिमा तक, जब चंद्रमा बढ़ता है। <strong>कृष्ण पक्ष</strong> अँधेरा पखवाड़ा है, पूर्णिमा के अगले दिन से फिर अमावस्या तक।
+          इसीलिए “एकादशी” के साथ हमेशा पक्ष बताना पड़ता है: हर महीने एक शुक्ल एकादशी और एक कृष्ण एकादशी होती है।
+        </p>
+        <p>
+          उत्तर भारत में महीना ज़्यादातर पूर्णिमा पर ख़त्म होता है (<em>पूर्णिमांत</em> पद्धति), जबकि गुजरात, महाराष्ट्र और दक्षिण भारत के
+          बड़े हिस्से में अमावस्या पर (<em>अमांत</em>)। तिथियाँ एक जैसी रहती हैं; केवल कृष्ण पक्ष के महीने का नाम बदलता है। इसीलिए एक ही दिन
+          किसी परिवार के लिए “कार्तिक कृष्ण एकादशी” और दूसरे के लिए “आश्विन कृष्ण एकादशी” हो सकता है।
+        </p>
+
+        <h2>सूर्योदय के समय की तिथि क्यों मायने रखती है</h2>
+        <p>
+          तिथि किसी भी घंटे शुरू हो सकती है, इसलिए पंचांग हर दिन का नाम उस तिथि पर रखता है जो स्थानीय सूर्योदय के समय चल रही हो, जिसे
+          <em>उदया तिथि</em> कहते हैं। कभी-कभी कोई छोटी तिथि एक सूर्योदय के बाद शुरू होकर अगले सूर्योदय से पहले ख़त्म हो जाती है, इसलिए वह
+          किसी सूर्योदय को नहीं छूती और “छूट” जाती है (<em>क्षय</em> तिथि)। कोई लंबी तिथि दो सूर्योदय तक फैल सकती है (<em>वृद्धि</em> तिथि)।
+          इसीलिए कोई त्योहार दो शहरों में अलग-अलग तारीख़ों पर पड़ सकता है, और पंचांग देखते समय आपका अपना शहर मायने रखता है।
+        </p>
+
+        <h2>राहु काल, यमगंड और गुलिक</h2>
+        <p>
+          सूर्योदय से सूर्यास्त तक के समय को आठ बराबर हिस्सों में बाँटा जाता है। हर वार को इनमें से एक हिस्सा राहु काल होता है, लगभग डेढ़
+          घंटे का समय, जिसमें परिवार नया काम, यात्रा या ख़रीदारी शुरू करने से बचते हैं। यमगंड और गुलिक काल भी इसी तरह निकाले जाते हैं, हर
+          दिन के लिए अलग हिस्से से। ये आपके सूर्योदय और सूर्यास्त पर निर्भर करते हैं, इसलिए घड़ी का समय आपके शहर और मौसम के साथ बदलता है।
+        </p>
+      } @else {
         <h2>Shukla Paksha and Krishna Paksha</h2>
         <p>
           Each lunar month has two halves of 15 tithis. <strong>Shukla Paksha</strong> is the bright half, from the day after Amavasya
@@ -135,13 +177,14 @@ const LIMBS = [
           out the same way with a different part for each day. Because they depend on your sunrise and sunset, the clock times change
           with your city and the season.
         </p>
+      }
       </div>
       <div class="container">
         <div class="card rahu">
-          <div class="rahu-head"><strong>Which part of the day is Rahu Kaal?</strong><span class="muted small">each bar = sunrise to sunset, split into 8</span></div>
+          <div class="rahu-head"><strong>{{ i18n.t('guide.rahuQ') }}</strong><span class="muted small">{{ i18n.t('guide.rahuHint') }}</span></div>
           @for (d of weekdays; track d; let i = $index) {
             <div class="rahu-row">
-              <span class="day">{{ d }}</span>
+              <span class="day">{{ term(d) }}</span>
               <div class="bar">
                 @for (p of parts; track p) {
                   <span class="part" [class.rahu-part]="p === rahuPart[i]"></span>
@@ -149,13 +192,54 @@ const LIMBS = [
               </div>
             </div>
           }
-          <p class="muted small">On a day with sunrise at 6:00 and sunset at 18:00, each part is 90 minutes, so Monday’s Rahu Kaal is 7:30 to 9:00.</p>
+          <p class="muted small">{{ i18n.t('guide.rahuExample') }}</p>
         </div>
       </div>
     </section>
 
     <section class="section alt-band">
       <div class="container prose">
+@if (i18n.isHindi()) {
+        <h2>चौघड़िया, अभिजित और ब्रह्म मुहूर्त</h2>
+        <p>
+          <strong>चौघड़िया</strong> दिन और रात दोनों को आठ-आठ हिस्सों में बाँटता है। इनमें से चार को काम शुरू करने के लिए अच्छा माना जाता
+          है: <em>अमृत</em>, <em>शुभ</em>, <em>लाभ</em> और <em>चर</em>। तीन से आमतौर पर बचा जाता है: <em>उद्वेग</em>, <em>रोग</em> और
+          <em>काल</em>। गुजरात और राजस्थान में दुकानदार अक्सर नए बही-खाते लाभ या अमृत चौघड़िया में खोलते हैं, और परिवार यात्रा पर निकलने
+          का समय चुनने के लिए इसका उपयोग करते हैं।
+        </p>
+        <p>
+          <strong>अभिजित मुहूर्त</strong> स्थानीय दोपहर के आसपास लगभग 48 मिनट का समय है, जिसे ज़्यादातर दिनों में शुभ माना जाता है।
+          <strong>ब्रह्म मुहूर्त</strong> सूर्योदय से लगभग डेढ़ घंटा पहले का समय है, जो परंपरागत रूप से प्रार्थना, ध्यान और पढ़ाई के लिए रखा
+          जाता है।
+        </p>
+
+        <h2>विक्रम संवत और हिंदू महीना</h2>
+        <p>
+          उत्तर भारत के ज़्यादातर पंचांगों पर छपा वर्ष <strong>विक्रम संवत</strong> है, जो ग्रेगोरियन वर्ष से लगभग 57 साल आगे चलता है।
+          भारत के राष्ट्रीय कैलेंडर में उपयोग होने वाला <strong>शक संवत</strong> 78 साल पीछे चलता है। बारह चंद्र महीने लगभग 354 दिन के
+          होते हैं, यानी सौर वर्ष से लगभग 11 दिन कम। ऋतुओं के साथ तालमेल बनाए रखने के लिए लगभग हर तीन साल में एक अतिरिक्त महीना जोड़ा
+          जाता है, जिसे <strong>अधिक मास</strong> कहते हैं। इसीलिए दीवाली या होली एक साल से दूसरे साल तक तीन हफ़्ते तक खिसक सकती है।
+        </p>
+
+        <h2>सब कुछ एक साथ</h2>
+        <p>पंचांग की एक आम पंक्ति ऐसी दिखती है, और यह आपको यह बताती है:</p>
+        <ul>
+          <li><strong>“मार्गशीर्ष कृष्ण द्वादशी रात 12:54 तक”</strong>: यह अँधेरे पखवाड़े का 12वाँ चंद्र दिवस है, और अगली तिथि आधी रात के बाद शुरू होगी।</li>
+          <li><strong>“नक्षत्र चित्रा सुबह 11:50 तक”</strong>: आज सुबह चंद्रमा चित्रा में है और दोपहर से पहले स्वाति में चला जाएगा।</li>
+          <li><strong>“राहु काल सुबह 9:35 – 10:54”</strong>: आज इस समय में कुछ नया शुरू करने से बचें।</li>
+          <li><strong>“अभिजित दोपहर 11:51 – 12:32”</strong>: आज कुछ शुरू करना हो तो यह अच्छा समय है।</li>
+        </ul>
+        <p>
+          आपको यह सब ख़ुद निकालने की ज़रूरत नहीं है। मेरा <a href="https://panchang.keshavsingh.in" target="_blank" rel="noopener noreferrer">पंचांग ऐप</a>
+          आपके अपने शहर के लिए यह गणना करता है, और इस साइट का होम पेज आज का पंचांग लाइव दिखाता है।
+        </p>
+
+        <div class="cta-row">
+          <a routerLink="/" fragment="today" class="btn btn-primary btn-sm">{{ i18n.t('home.hero.ctaToday') }}</a>
+          <a routerLink="/festivals" class="btn btn-outline btn-sm">{{ i18n.t('home.learn.festTitle') }}</a>
+          <a routerLink="/tools/tithi-nakshatra-lunar-phase-calculator" class="btn btn-outline btn-sm">तिथि और नक्षत्र कैलकुलेटर</a>
+        </div>
+      } @else {
         <h2>Choghadiya, Abhijit and Brahma Muhurat</h2>
         <p>
           <strong>Choghadiya</strong> divides the day and the night into eight periods each. Four are considered good for beginning
@@ -196,6 +280,7 @@ const LIMBS = [
           <a routerLink="/festivals" class="btn btn-outline btn-sm">Festivals through the year</a>
           <a routerLink="/tools/tithi-nakshatra-lunar-phase-calculator" class="btn btn-outline btn-sm">Tithi &amp; Nakshatra calculator</a>
         </div>
+      }
       </div>
     </section>
   `,
@@ -229,6 +314,12 @@ const LIMBS = [
   `,
 })
 export class PanchangGuidePageComponent {
+  readonly i18n = inject(I18nHubService);
+
+  term(name: string): string {
+    return panchangTerm(name, this.i18n.locale());
+  }
+
   readonly limbs = LIMBS;
   readonly weekdays = WEEKDAYS;
   readonly rahuPart = RAHU_PART;

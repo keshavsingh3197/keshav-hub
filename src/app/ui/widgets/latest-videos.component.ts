@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CREATOR_CHANNELS } from '../../data/creators-plans.catalog';
+import { localizeChannel } from '../../data/creators-plans.catalog.hi';
 import { EcosystemApiService, LiveVideoRecord } from '../../services/ecosystem-api.service';
 import { I18nHubService } from '../../services/i18n-hub.service';
 import { IconComponent } from '../icon.component';
@@ -34,7 +35,7 @@ const YT_ID = /^[A-Za-z0-9_-]{6,20}$/;
           <a class="card card-interactive ch" [href]="ch.url" target="_blank" rel="noopener noreferrer">
             <app-icon name="youtube" [size]="26" />
             <strong>{{ ch.name }}</strong>
-            <small>{{ ch.handle }} · {{ ch.niche }}</small>
+            <small>{{ ch.handle }} · {{ niche(ch) }}</small>
             <span class="visually-hidden">{{ i18n.t('ui.opensNewTab') }}</span>
           </a>
         }
@@ -64,6 +65,10 @@ export class LatestVideosComponent implements OnInit {
   readonly channels = CREATOR_CHANNELS;
   readonly i18n = inject(I18nHubService);
   readonly videos = signal<LiveVideoRecord[]>([]);
+
+  niche(ch: (typeof CREATOR_CHANNELS)[number]): string {
+    return localizeChannel(ch, this.i18n.locale()).niche;
+  }
 
   ngOnInit(): void {
     // The prerendered page shows the channel cards; live videos replace them once loaded.

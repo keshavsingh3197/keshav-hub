@@ -1,4 +1,4 @@
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import { Component, OnInit, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
@@ -6,37 +6,37 @@ import {
   LiveEcosystemStatusReport,
   LiveServiceStatus,
 } from '../../services/ecosystem-api.service';
+import { I18nHubService } from '../../services/i18n-hub.service';
 
 @Component({
   selector: 'app-status-page',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink],
   template: `
     <section class="status-hero">
       <div class="container">
-        <p class="eyebrow">LIVE INFRASTRUCTURE TELEMETRY</p>
-        <h1>Keshav Ecosystem System Status</h1>
+        <p class="eyebrow">{{ i18n.t('statusPage.eyebrow') }}</p>
+        <h1>{{ i18n.t('statusPage.title') }}</h1>
         <p class="lead">
-          Real-time availability and response latency across all public web applications and Google Cloud Run
-          backend APIs under <code>*.keshavsingh.in</code>.
+          {{ i18n.t('statusPage.lead') }} <code>*.keshavsingh.in</code>.
         </p>
 
         <div aria-live="polite">
         @if (loading() && !report()) {
           <div class="banner loading" role="status">
             <span class="pulse-dot checking" aria-hidden="true"></span>
-            <strong>Checking live service health…</strong>
+            <strong>{{ i18n.t('statusPage.checking') }}</strong>
           </div>
         } @else if (error() && !report()) {
           <div class="banner outage" role="alert">
             <div class="banner-main">
               <span class="pulse-dot" aria-hidden="true"></span>
               <div>
-                <strong>Status Monitor Unreachable</strong>
-                <p>{{ error() }}</p>
+                <strong>{{ i18n.t('statusPage.unreachable') }}</strong>
+                <p>{{ i18n.t(error()) }}</p>
               </div>
             </div>
-            <button type="button" class="btn btn-outline btn-sm" (click)="load(true)">Retry</button>
+            <button type="button" class="btn btn-outline btn-sm" (click)="load(true)">{{ i18n.t('ui.retry') }}</button>
           </div>
         } @else if (report(); as r) {
           <div
@@ -50,13 +50,13 @@ import {
               <div>
                 <strong>{{ overallTitle(r) }}</strong>
                 <p>
-                  {{ r.healthyCount }} of {{ r.totalCount }} services operational · Last checked
-                  <time [attr.datetime]="r.checkedAtUtc">{{ r.checkedAtUtc | date: 'medium' }}</time>
+                  {{ i18n.tp('statusPage.summary', { ok: i18n.num(r.healthyCount), total: i18n.num(r.totalCount) }) }}
+                  <time [attr.datetime]="r.checkedAtUtc">{{ i18n.date(r.checkedAtUtc, { dateStyle: 'medium', timeStyle: 'medium' }) }}</time>
                 </p>
               </div>
             </div>
             <button type="button" class="btn btn-outline btn-sm" [disabled]="loading()" [attr.aria-busy]="loading()" (click)="load(true)">
-              {{ loading() ? 'Refreshing…' : 'Refresh' }}
+              {{ i18n.t(loading() ? 'statusPage.refreshing' : 'statusPage.refresh') }}
             </button>
           </div>
         }
@@ -89,8 +89,8 @@ import {
       <section class="container status-body">
         <div class="group-card">
           <div class="group-head">
-            <h2>Backend APIs (Google Cloud Run · us-central1)</h2>
-            <span>{{ backends().length }} services</span>
+            <h2>{{ i18n.t('statusPage.backends') }}</h2>
+            <span>{{ i18n.tp('statusPage.services', { n: i18n.num(backends().length) }) }}</span>
           </div>
           <div class="service-list">
             @for (svc of backends(); track svc.key) {
@@ -107,7 +107,7 @@ import {
                     <span class="note">{{ svc.note }}</span>
                   }
                   @if (svc.latencyMs !== null) {
-                    <span class="latency">{{ svc.latencyMs }} ms</span>
+                    <span class="latency">{{ i18n.tp('statusPage.ms', { n: i18n.num(svc.latencyMs) }) }}</span>
                   }
                   <span class="status-badge" [class]="svc.status">
                     {{ statusLabel(svc) }}
@@ -120,8 +120,8 @@ import {
 
         <div class="group-card">
           <div class="group-head">
-            <h2>Frontend Web Applications</h2>
-            <span>{{ frontends().length }} apps</span>
+            <h2>{{ i18n.t('statusPage.frontends') }}</h2>
+            <span>{{ i18n.tp('statusPage.apps', { n: i18n.num(frontends().length) }) }}</span>
           </div>
           <div class="service-list">
             @for (svc of frontends(); track svc.key) {
@@ -135,7 +135,7 @@ import {
                 </div>
                 <div class="svc-meta">
                   @if (svc.latencyMs !== null) {
-                    <span class="latency">{{ svc.latencyMs }} ms</span>
+                    <span class="latency">{{ i18n.tp('statusPage.ms', { n: i18n.num(svc.latencyMs) }) }}</span>
                   }
                   <span class="status-badge" [class]="svc.status">
                     {{ statusLabel(svc) }}
@@ -147,16 +147,15 @@ import {
         </div>
 
         <div class="status-notes">
-          <h3>How Health Checks Work</h3>
+          <h3>{{ i18n.t('statusPage.howTitle') }}</h3>
           <p>
-            Status probes are executed server-side by the central identity hub (<code>id.keshavsingh.in/api/status</code>)
-            and cached for 60 seconds so public monitoring stays fast without triggering unnecessary cold starts.
-            Services marked <strong>Degraded</strong> responded slowly (often due to a serverless cold start) or returned
-            a non-5xx status, while <strong>Operational</strong> indicates an active HTTP response within normal latency.
+            {{ i18n.t('statusPage.how1') }} (<code>id.keshavsingh.in/api/status</code>)
+            {{ i18n.t('statusPage.how2') }}
+            {{ i18n.t('statusPage.how3') }}
           </p>
           <p>
-            Need to inspect platform architecture or report an issue? Visit
-            <a routerLink="/apps">Ecosystem Architecture</a> or <a routerLink="/contact">Contact Support</a>.
+            {{ i18n.t('statusPage.need') }}
+            <a routerLink="/apps">{{ i18n.t('statusPage.arch') }}</a> {{ i18n.t('statusPage.or') }} <a routerLink="/contact">{{ i18n.t('statusPage.support') }}</a>.
           </p>
         </div>
       </section>
@@ -216,6 +215,7 @@ import {
 })
 export class StatusPageComponent implements OnInit {
   private readonly api = inject(EcosystemApiService);
+  readonly i18n = inject(I18nHubService);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   readonly report = signal<LiveEcosystemStatusReport | null>(null);
@@ -250,20 +250,20 @@ export class StatusPageComponent implements OnInit {
       },
       error: () => {
         this.loading.set(false);
-        this.error.set('Could not reach id.keshavsingh.in/api/status right now.');
+        this.error.set('statusPage.loadError');
       },
     });
   }
 
   overallTitle(r: LiveEcosystemStatusReport): string {
-    if (r.overallStatus === 'operational') return 'All Systems Operational';
-    if (r.overallStatus === 'degraded') return 'Partial Service Degradation';
-    return 'Service Outage Detected';
+    if (r.overallStatus === 'operational') return this.i18n.t('statusPage.allOk');
+    if (r.overallStatus === 'degraded') return this.i18n.t('statusPage.partial');
+    return this.i18n.t('statusPage.outage');
   }
 
   statusLabel(svc: LiveServiceStatus): string {
-    if (svc.status === 'operational') return svc.httpStatus ? `Operational (${svc.httpStatus})` : 'Operational';
-    if (svc.status === 'degraded') return svc.httpStatus ? `Degraded (${svc.httpStatus})` : 'Degraded';
-    return svc.httpStatus ? `Down (${svc.httpStatus})` : 'Down';
+    const key = svc.status === 'operational' ? 'statusPage.operational' : svc.status === 'degraded' ? 'statusPage.degraded' : 'statusPage.down';
+    const label = this.i18n.t(key);
+    return svc.httpStatus ? `${label} (${svc.httpStatus})` : label;
   }
 }

@@ -1,6 +1,8 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { choghadiyaTerm, monthTerm, panchangTerm } from '../../data/panchang-terms';
+import { I18nHubService } from '../../services/i18n-hub.service';
 import { ChoghadiyaSlot, DEFAULT_CITIES, LivePanchang, PanchangCity, PanchangLiveService } from '../../services/panchang-live.service';
 import { IconComponent } from '../icon.component';
 
@@ -23,56 +25,56 @@ function toMinutes(t: string): number | null {
     <div class="pt card">
       <div class="pt-head">
         <div>
-          <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Live from my Panchang app</span>
-          <h3>{{ data()?.formattedDate || "Today's Panchang" }}</h3>
+          <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> {{ i18n.t('panchangToday.live') }}</span>
+          <h3>{{ dateText() || i18n.t('panchangToday.title') }}</h3>
         </div>
         <label class="city">
-          <span class="visually-hidden">City</span>
+          <span class="visually-hidden">{{ i18n.t('panchangToday.city') }}</span>
           <select class="input" [ngModel]="city()" (ngModelChange)="setCity($event)">
             @for (c of cities(); track c.id) {
-              <option [value]="c.name">{{ c.name }}</option>
+              <option [value]="c.name">{{ cityLabel(c) }}</option>
             }
           </select>
         </label>
       </div>
 
       @if (loading()) {
-        <div class="skeleton-grid" role="status" aria-busy="true" aria-label="Loading today's Panchang">
+        <div class="skeleton-grid" role="status" aria-busy="true" [attr.aria-label]="i18n.t('panchangToday.loading')">
           @for (i of [1, 2, 3, 4]; track i) { <div class="sk"></div> }
         </div>
-        <p class="muted small">Waking up the Panchang server, this can take a few seconds the first time…</p>
+        <p class="muted small">{{ i18n.t('panchangToday.waking') }}</p>
       } @else if (data(); as p) {
         <div class="hero-row">
           <div class="ring" [style.--pct]="(p.tithiPercentElapsedAtSunrise ?? 0) + '%'" aria-hidden="true">
             <app-icon name="moon" [size]="30" />
           </div>
           <div>
-            <p class="big">{{ p.tithi }}</p>
-            <p class="muted">{{ p.paksha }} · {{ p.monthPurnimanta }} · Vikram Samvat {{ p.vikramSamvat }}</p>
-            <p class="muted small">{{ p.tithiEndTime }}</p>
+            <p class="big">{{ term(p.tithi) }}</p>
+            <p class="muted">{{ term(p.paksha) }} · {{ month(p.monthPurnimanta) }} · {{ i18n.tp('panchangToday.vs', { y: samvat(p.vikramSamvat) }) }}</p>
+            <p class="muted small">{{ endTime(p.tithiEndTime) }}</p>
           </div>
         </div>
 
         <div class="facts">
-          <div class="fact"><app-icon name="sparkles" [size]="18" /><span>Nakshatra</span><strong>{{ p.nakshatra }}</strong><small>{{ p.nakshatraEndTime }}</small></div>
-          <div class="fact"><app-icon name="sun" [size]="18" /><span>Sunrise · Sunset</span><strong>{{ p.sunrise }} · {{ p.sunset }}</strong></div>
-          <div class="fact warn"><app-icon name="clock" [size]="18" /><span>Rahu Kaal (avoid)</span><strong>{{ p.rahuKaal }}</strong></div>
-          <div class="fact good"><app-icon name="check" [size]="18" /><span>Abhijit Muhurat</span><strong>{{ p.abhijitMuhurat }}</strong></div>
+          <div class="fact"><app-icon name="sparkles" [size]="18" /><span>{{ i18n.t('panchangToday.nakshatra') }}</span><strong>{{ term(p.nakshatra) }}</strong><small>{{ endTime(p.nakshatraEndTime) }}</small></div>
+          <div class="fact"><app-icon name="sun" [size]="18" /><span>{{ i18n.t('panchangToday.sun') }}</span><strong>{{ i18n.clock(p.sunrise) }} · {{ i18n.clock(p.sunset) }}</strong></div>
+          <div class="fact warn"><app-icon name="clock" [size]="18" /><span>{{ i18n.t('panchangToday.rahu') }}</span><strong>{{ i18n.clock(p.rahuKaal) }}</strong></div>
+          <div class="fact good"><app-icon name="check" [size]="18" /><span>{{ i18n.t('panchangToday.abhijit') }}</span><strong>{{ i18n.clock(p.abhijitMuhurat) }}</strong></div>
         </div>
 
         @if (p.dayChoghadiya.length) {
           <div class="chog">
-            <div class="chog-label"><strong>Day Choghadiya</strong><span class="muted small">green = good time to start things</span></div>
+            <div class="chog-label"><strong>{{ i18n.t('panchangToday.chog') }}</strong><span class="muted small">{{ i18n.t('panchangToday.chogHint') }}</span></div>
             <div class="chog-bar" role="list">
               @for (s of p.dayChoghadiya; track s.timeRange; let i = $index) {
                 <div role="listitem" class="seg" [class.good]="isGood(s)" [class.now]="i === nowIndex()"
-                  [title]="s.name + ' · ' + s.timeRange" [attr.aria-label]="s.name + ', ' + s.timeRange">
+                  [title]="chogFull(s) + ' · ' + i18n.clock(s.timeRange)" [attr.aria-label]="chogFull(s) + ', ' + i18n.clock(s.timeRange)">
                   <span>{{ shortName(s) }}</span>
                 </div>
               }
             </div>
             @if (nowIndex() >= 0) {
-              <p class="small muted">Right now: <strong>{{ p.dayChoghadiya[nowIndex()].name }}</strong> ({{ p.dayChoghadiya[nowIndex()].timeRange }})</p>
+              <p class="small muted">{{ i18n.t('panchangToday.now') }} <strong>{{ chogFull(p.dayChoghadiya[nowIndex()]) }}</strong> ({{ i18n.clock(p.dayChoghadiya[nowIndex()].timeRange) }})</p>
             }
           </div>
         }
@@ -80,22 +82,22 @@ function toMinutes(t: string): number | null {
         @if (p.dailySanskritSutra) {
           <blockquote class="sutra">
             <p lang="sa">{{ p.dailySanskritSutra }}</p>
-            @if (p.dailySutraMeaning) { <footer>{{ p.dailySutraMeaning }}</footer> }
+            @if (p.dailySutraMeaning && !i18n.isHindi()) { <footer>{{ p.dailySutraMeaning }}</footer> }
           </blockquote>
         }
       } @else {
         <div class="pt-error" role="status">
           <span class="err-ico" aria-hidden="true"><app-icon name="moon" [size]="20" /></span>
-          <p class="muted">Couldn't reach the Panchang server just now. You can open it directly below.</p>
-          <button type="button" class="btn btn-outline btn-sm" (click)="retry()">Try again</button>
+          <p class="muted">{{ i18n.t('panchangToday.error') }}</p>
+          <button type="button" class="btn btn-outline btn-sm" (click)="retry()">{{ i18n.t('ui.retry') }}</button>
         </div>
       }
 
       <div class="links">
         <a href="https://panchang.keshavsingh.in" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-          Full Panchang, festivals &amp; Rashifal <app-icon name="external" [size]="14" />
+          {{ i18n.t('panchangToday.full') }} <app-icon name="external" [size]="14" />
         </a>
-        <a routerLink="/panchang-guide" class="btn btn-outline btn-sm">What do these mean?</a>
+        <a routerLink="/panchang-guide" class="btn btn-outline btn-sm">{{ i18n.t('panchangToday.meaning') }}</a>
       </div>
     </div>
   `,
@@ -144,6 +146,7 @@ function toMinutes(t: string): number | null {
 })
 export class PanchangTodayComponent implements OnInit {
   private readonly api = inject(PanchangLiveService);
+  readonly i18n = inject(I18nHubService);
   readonly cities = signal<PanchangCity[]>(DEFAULT_CITIES);
   readonly city = signal(DEFAULT_CITIES[0].name);
   readonly data = signal<LivePanchang | null>(null);
@@ -199,8 +202,44 @@ export class PanchangTodayComponent implements OnInit {
   }
 
   shortName(s: ChoghadiyaSlot): string {
-    return s.name.split(' ')[0];
+    return choghadiyaTerm(s.name, this.i18n.locale(), 'short');
   }
+
+  chogFull(s: ChoghadiyaSlot): string {
+    return choghadiyaTerm(s.name, this.i18n.locale(), 'full');
+  }
+
+  term(name: string): string {
+    return panchangTerm(name, this.i18n.locale());
+  }
+
+  month(name: string): string {
+    return monthTerm(name, this.i18n.locale());
+  }
+
+  /** "2083 (Kalayukta)": the samvatsara name is only available in English, so Hindi shows the year alone. */
+  samvat(value: string): string {
+    return this.i18n.isHindi() ? (value ?? '').split('(')[0].trim() : value;
+  }
+
+  /** The server sends "Until 04:12 PM" or "Until 01:05 AM (+1d)". */
+  endTime(value: string): string {
+    const m = /^Until\s+(.+?)(\s*\(\+1d\))?$/.exec((value ?? '').trim());
+    if (!m) return this.i18n.clock(value);
+    return this.i18n.tp(m[2] ? 'panchangToday.untilNextDay' : 'panchangToday.until', { t: this.i18n.clock(m[1]) });
+  }
+
+  cityLabel(c: PanchangCity): string {
+    return this.i18n.isHindi() && c.labelHindi ? c.labelHindi : c.name;
+  }
+
+  /** Server date such as "Thursday, November 05, 2026", re-written in the visitor's language. */
+  readonly dateText = computed(() => {
+    const raw = this.data()?.formattedDate ?? '';
+    if (!raw || !this.i18n.isHindi()) return raw;
+    const d = new Date(raw.replace(/^[A-Za-z]+,\s*/, ''));
+    return Number.isNaN(d.getTime()) ? raw : this.i18n.date(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  });
 
   private load(): void {
     this.loading.set(true);

@@ -48,8 +48,18 @@
           t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         d.setAttribute('data-theme', t);
-        var lang = localStorage.getItem('ks_hub_lang');
-        if (lang === 'hi' || lang === 'en') d.setAttribute('lang', lang);
+        // Same order as I18nHubService: shared ks_lang cookie, legacy key, browser/OS languages.
+        var m = /(?:^|;\s*)ks_lang=(hi|en)(?:;|$)/.exec(document.cookie || '');
+        var lang = m ? m[1] : localStorage.getItem('ks_hub_lang');
+        if (lang !== 'hi' && lang !== 'en') {
+          lang = 'en';
+          var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+          for (var i = 0; i < langs.length; i++) {
+            var base = String(langs[i]).toLowerCase().split(/[-_]/)[0];
+            if (base === 'hi' || base === 'en') { lang = base; break; }
+          }
+        }
+        d.setAttribute('lang', lang);
         var c = localStorage.getItem('ks_hub_consent');
         window.adsbygoogle = window.adsbygoogle || [];
         window.adsbygoogle.requestNonPersonalizedAds = c === 'accepted' ? 0 : 1;

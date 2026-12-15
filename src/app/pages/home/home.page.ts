@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ECOSYSTEM_APPS, EcosystemAppDetail } from '../../data/apps.catalog';
+import { localizeApp } from '../../data/apps.catalog.hi';
 import { CREATOR_CHANNELS, HUB_TOOLS } from '../../data/creators-plans.catalog';
 import { APP_VISUALS, TOOL_VISUALS, VisualIdentity, gradientOf, visualOf } from '../../data/visuals';
 import { I18nHubService } from '../../services/i18n-hub.service';
@@ -13,10 +14,10 @@ import { PanchangTodayComponent } from '../../ui/widgets/panchang-today.componen
 
 type Audience = EcosystemAppDetail['audience'];
 
-const AUDIENCES: { id: Audience; icon: IconName; label: string }[] = [
-  { id: 'Families', icon: 'heart', label: 'Families' },
-  { id: 'Students & Schools', icon: 'trophy', label: 'Students & Schools' },
-  { id: 'Creators', icon: 'film', label: 'Creators' },
+const AUDIENCES: { id: Audience; icon: IconName; key: string }[] = [
+  { id: 'Families', icon: 'heart', key: 'audience.families' },
+  { id: 'Students & Schools', icon: 'trophy', key: 'audience.students' },
+  { id: 'Creators', icon: 'film', key: 'audience.creators' },
 ];
 
 const TRUST_ITEMS: { key: string; icon: IconName; route: string }[] = [
@@ -53,16 +54,16 @@ const TRUST_ITEMS: { key: string; icon: IconName; route: string }[] = [
           </ul>
         </div>
 
-        <nav class="orbit" aria-label="My apps">
+        <nav class="orbit" [attr.aria-label]="i18n.t('footer.websites')">
           @for (app of orbitApps; track app.slug; let i = $index) {
-            <a [routerLink]="['/apps', app.slug]" class="orbit-tile" [title]="app.name">
+            <a [routerLink]="['/apps', app.slug]" class="orbit-tile" [title]="i18n.t('items.apps.' + app.slug + '.name', app.name)">
               <span class="icon-chip lg" [style.background]="gradient(appVisual(app.slug))">
                 <app-icon [name]="appVisual(app.slug).icon" [size]="26" />
               </span>
               <span class="orbit-name">{{ i18n.t('items.apps.' + app.slug + '.name', app.name) }}</span>
             </a>
             @if (i === 3) {
-              <a routerLink="/about" class="orbit-core" aria-label="About Keshav Singh">
+              <a routerLink="/about" class="orbit-core" [attr.aria-label]="i18n.t('pages.aboutTitle')">
                 <img src="assets/k.png" width="72" height="72" alt="" />
               </a>
             }
@@ -71,11 +72,11 @@ const TRUST_ITEMS: { key: string; icon: IconName; route: string }[] = [
       </div>
     </section>
 
-    <section class="container stats" aria-label="At a glance">
+    <section class="container stats" [attr.aria-label]="i18n.t('home.stats.label')">
       @for (s of stats; track s.key) {
         <a [routerLink]="s.route" class="stat">
           <span class="stat-ico"><app-icon [name]="s.icon" [size]="20" /></span>
-          <strong>{{ s.value }}</strong>
+          <strong>{{ i18n.num(s.value) }}</strong>
           <span>{{ i18n.t('home.stats.' + s.key) }}</span>
         </a>
       }
@@ -89,9 +90,9 @@ const TRUST_ITEMS: { key: string; icon: IconName; route: string }[] = [
           <h2>{{ i18n.t('home.today.title') }}</h2>
           <p>{{ i18n.t('home.today.sub') }}</p>
           <ul class="mini-list">
-            <li><app-icon name="moon" [size]="16" /> Tithi, paksha and the Hindu month</li>
-            <li><app-icon name="sun" [size]="16" /> Sunrise and sunset for your city</li>
-            <li><app-icon name="clock" [size]="16" /> Rahu Kaal and the day's Choghadiya</li>
+            <li><app-icon name="moon" [size]="16" /> {{ i18n.t('home.today.li1') }}</li>
+            <li><app-icon name="sun" [size]="16" /> {{ i18n.t('home.today.li2') }}</li>
+            <li><app-icon name="clock" [size]="16" /> {{ i18n.t('home.today.li3') }}</li>
           </ul>
         </div>
         <app-panchang-today />
@@ -109,12 +110,12 @@ const TRUST_ITEMS: { key: string; icon: IconName; route: string }[] = [
           </div>
           <a routerLink="/apps" class="btn btn-outline btn-sm">{{ i18n.t('sections.compareApps') }} <app-icon name="arrow" [size]="15" /></a>
         </div>
-        <div class="aud-tabs" role="tablist" aria-label="Who are you?" (keydown)="onAudienceKey($event)">
+        <div class="aud-tabs" role="tablist" [attr.aria-label]="i18n.t('home.apps.whoAreYou')" (keydown)="onAudienceKey($event)">
           @for (a of audiences; track a.id; let i = $index) {
             <button type="button" role="tab" class="aud-tab" [id]="'aud-tab-' + i" aria-controls="aud-panel"
               [class.active]="audience() === a.id" [attr.aria-selected]="audience() === a.id"
               [attr.tabindex]="audience() === a.id ? 0 : -1" (click)="audience.set(a.id)">
-              <app-icon [name]="a.icon" [size]="18" /> {{ a.label }}
+              <app-icon [name]="a.icon" [size]="18" /> {{ i18n.t(a.key) }}
             </button>
           }
         </div>
@@ -128,7 +129,7 @@ const TRUST_ITEMS: { key: string; icon: IconName; route: string }[] = [
                 <h3><a [routerLink]="['/apps', app.slug]">{{ i18n.t('items.apps.' + app.slug + '.name', app.name) }}</a></h3>
                 <p class="muted">{{ i18n.t('items.apps.' + app.slug + '.shortTagline', app.shortTagline) }}</p>
                 <ul class="hl">
-                  @for (h of app.highlights; track h) {
+                  @for (h of app.highlights; track $index) {
                     <li><app-icon name="check" [size]="14" [stroke]="2.4" /> {{ h }}</li>
                   }
                 </ul>
@@ -176,17 +177,17 @@ const TRUST_ITEMS: { key: string; icon: IconName; route: string }[] = [
       <div class="container learn-grid">
         <a routerLink="/panchang-guide" class="card card-interactive learn" style="--g1:#ea580c;--g2:#db2777">
           <span class="learn-ico"><app-icon name="moon" [size]="28" /></span>
-          <span class="eyebrow">Learn</span>
-          <h3>How to read a Panchang</h3>
-          <p>Tithi, nakshatra, Rahu Kaal and Choghadiya explained in plain words, with a moon you can move yourself.</p>
-          <span class="tile-go">Read the guide <app-icon name="arrow" [size]="15" /></span>
+          <span class="eyebrow">{{ i18n.t('home.learn.guideEyebrow') }}</span>
+          <h3>{{ i18n.t('nav.panchangGuide') }}</h3>
+          <p>{{ i18n.t('home.learn.guideText') }}</p>
+          <span class="tile-go">{{ i18n.t('home.learn.guideGo') }} <app-icon name="arrow" [size]="15" /></span>
         </a>
         <a routerLink="/festivals" class="card card-interactive learn" style="--g1:#7c3aed;--g2:#2563eb">
           <span class="learn-ico"><app-icon name="calendar" [size]="28" /></span>
-          <span class="eyebrow">Explore</span>
-          <h3>Festivals through the year</h3>
-          <p>Every major festival month by month: its tithi, what it celebrates and how families observe it, plus all 24 Ekadashis.</p>
-          <span class="tile-go">See the festival calendar <app-icon name="arrow" [size]="15" /></span>
+          <span class="eyebrow">{{ i18n.t('home.learn.festEyebrow') }}</span>
+          <h3>{{ i18n.t('home.learn.festTitle') }}</h3>
+          <p>{{ i18n.t('home.learn.festText') }}</p>
+          <span class="tile-go">{{ i18n.t('home.learn.festGo') }} <app-icon name="arrow" [size]="15" /></span>
         </a>
       </div>
     </section>
@@ -363,7 +364,9 @@ export class HomePageComponent {
   readonly orbitApps = ECOSYSTEM_APPS.filter((a) => a.audience !== 'About Me').slice(0, 8);
 
   readonly audience = signal<Audience>('Families');
-  readonly audienceApps = computed(() => ECOSYSTEM_APPS.filter((a) => a.audience === this.audience()));
+  readonly audienceApps = computed(() =>
+    ECOSYSTEM_APPS.filter((a) => a.audience === this.audience()).map((a) => localizeApp(a, this.i18n.locale())),
+  );
   readonly audienceIndex = computed(() => Math.max(0, AUDIENCES.findIndex((a) => a.id === this.audience())));
 
   /** WAI-ARIA tabs: arrow keys, Home and End move between audiences and keep focus on the active tab. */

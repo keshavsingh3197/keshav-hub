@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
-import { Inject, Injectable } from '@angular/core';
+import { Inject, Injectable, effect, inject, untracked } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import { I18nHubService } from './i18n-hub.service';
 
 export interface RouteSeoMeta {
   title: string;
@@ -16,6 +17,12 @@ export interface RouteSeoMeta {
   crumbName?: string;
   /** Extra schema.org nodes (Article, SoftwareApplication, FAQPage…) merged into the route graph. */
   schema?: Record<string, unknown>[];
+  /**
+   * Visitor-language title/description. Called on every update and again whenever the language
+   * changes, so the tab title and meta description follow the picker. Structured data and the
+   * canonical URL stay as given.
+   */
+  localized?: () => { title: string; description: string };
 }
 
 export const SITE_ORIGIN = 'https://keshavsingh.in';
@@ -44,29 +51,36 @@ const SEGMENT_LABELS: Record<string, string> = {
 
 @Injectable({ providedIn: 'root' })
 export class SeoHubService {
+  private readonly i18n = inject(I18nHubService);
+  private last: RouteSeoMeta | null = null;
+
   constructor(
     private readonly titleService: Title,
     private readonly metaService: Meta,
     @Inject(DOCUMENT) private readonly doc: Document,
-  ) {}
+  ) {
+    // Re-apply the visible title/description when the visitor switches language.
+    effect(() => {
+      this.i18n.locale();
+      untracked(() => {
+        if (this.last) this.applyText(this.last);
+      });
+    });
+  }
 
   update(meta: RouteSeoMeta): void {
+    this.last = meta;
     const canonicalUrl = toAbsoluteUrl(meta.canonicalPath || meta.path);
 
-    this.titleService.setTitle(meta.title);
-    this.upsertName('description', meta.description);
+    this.applyText(meta);
     if (meta.keywords) this.upsertName('keywords', meta.keywords);
     this.upsertName('robots', meta.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large');
 
     this.upsertProperty('og:type', meta.ogType ?? 'website');
-    this.upsertProperty('og:title', meta.title);
-    this.upsertProperty('og:description', meta.description);
     this.upsertProperty('og:url', canonicalUrl);
     this.upsertProperty('og:image', SOCIAL_IMAGE);
     this.upsertProperty('og:image:alt', 'keshavsingh.in logo');
     this.upsertName('twitter:card', 'summary');
-    this.upsertName('twitter:title', meta.title);
-    this.upsertName('twitter:description', meta.description);
     this.upsertName('twitter:image', SOCIAL_IMAGE);
 
     let canonical = this.doc.querySelector("link[rel='canonical']") as HTMLLinkElement | null;
@@ -78,6 +92,18 @@ export class SeoHubService {
     canonical.setAttribute('href', canonicalUrl);
 
     this.writeStructuredData(meta, canonicalUrl);
+  }
+
+  private applyText(meta: RouteSeoMeta): void {
+    const text = meta.localized?.() ?? { title: meta.title, description: meta.description };
+    this.titleService.setTitle(text.title);
+    this.upsertName('description', text.description);
+    this.upsertProperty('og:title', text.title);
+    this.upsertProperty('og:description', text.description);
+    this.upsertName('twitter:title', text.title);
+    this.upsertName('twitter:description', text.description);
+    this.upsertProperty('og:locale', this.i18n.locale() === 'hi' ? 'hi_IN' : 'en_IN');
+    this.upsertProperty('og:locale:alternate', this.i18n.locale() === 'hi' ? 'en_IN' : 'hi_IN');
   }
 
   private writeStructuredData(meta: RouteSeoMeta, canonicalUrl: string): void {

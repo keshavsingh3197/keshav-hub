@@ -2,6 +2,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { CREATOR_CHANNELS, CURATED_VIDEOS } from '../../data/creators-plans.catalog';
+import { localizeChannel, localizeVideo } from '../../data/creators-plans.catalog.hi';
 import { EcosystemApiService, LiveVideoRecord } from '../../services/ecosystem-api.service';
 import { I18nHubService } from '../../services/i18n-hub.service';
 
@@ -21,9 +22,9 @@ import { I18nHubService } from '../../services/i18n-hub.service';
 
     <section class="section">
       <div class="container">
-        <h2>Active Official Creator Channels</h2>
+        <h2>{{ i18n.t('creatorsPage.channels') }}</h2>
         <div class="grid-3 channels-grid">
-          @for (ch of channels; track ch.key) {
+          @for (ch of channels(); track ch.key) {
             <article class="card">
               <div class="meta-line">
                 <span class="badge badge-accent">{{ ch.handle }}</span>
@@ -31,47 +32,47 @@ import { I18nHubService } from '../../services/i18n-hub.service';
               </div>
               <h3>{{ ch.name }}</h3>
               <p class="muted">{{ ch.tagline }}</p>
-              <p class="small"><strong>Audience:</strong> {{ ch.audience }}</p>
+              <p class="small"><strong>{{ i18n.t('creatorsPage.audience') }}</strong> {{ ch.audience }}</p>
               <ul>
-                @for (s of ch.seriesList; track s) {
+                @for (s of ch.seriesList; track $index) {
                   <li>{{ s }}</li>
                 }
               </ul>
-              <a [href]="ch.url" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open on YouTube &#8599;</a>
+              <a [href]="ch.url" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">{{ i18n.t('creatorsPage.openYt') }}</a>
             </article>
           }
         </div>
 
         <div class="prose production-notes">
-          <h2>How Episodes Are Produced With Uniqueness &amp; Policy Compliance</h2>
+          <h2>{{ i18n.t('creatorsPage.prodTitle') }}</h2>
           <p>
-            Every series published across our network follows an explicit human-reviewed production chain built on
-            <a routerLink="/apps/animstudio">AnimStudio AI</a> rather than low-effort mass re-uploads:
+            {{ i18n.t('creatorsPage.prodLead') }}
+            <a routerLink="/apps/animstudio">AnimStudio AI</a> {{ i18n.t('creatorsPage.prodLeadEnd') }}
           </p>
           <ul>
-            <li><strong>Original 3D Visual Archetypes:</strong> Procedural character animations, stage lights, exaggerated reaction facial timing, and Motion Copy 3D body replacement create distinct visual identity rather than scraped footage.</li>
-            <li><strong>Source-Grounded Devotional Storytelling:</strong> Cultural kathas cite classical texts responsibly, paired with verified daily timings from <a href="https://panchang.keshavsingh.in" target="_blank" rel="noopener noreferrer">Hindu Panchang</a>.</li>
-            <li><strong>Pre-Publish Verification:</strong> Scheduled titles, multilingual tags, thumbnails, and chapter notes are audited inside our studio schedule view before release.</li>
+            <li><strong>{{ i18n.t('creatorsPage.p1Label') }}</strong> {{ i18n.t('creatorsPage.p1') }}</li>
+            <li><strong>{{ i18n.t('creatorsPage.p2Label') }}</strong> {{ i18n.t('creatorsPage.p2') }} <a href="https://panchang.keshavsingh.in" target="_blank" rel="noopener noreferrer">{{ i18n.t('creatorsPage.p2Link') }}</a>.</li>
+            <li><strong>{{ i18n.t('creatorsPage.p3Label') }}</strong> {{ i18n.t('creatorsPage.p3') }}</li>
           </ul>
         </div>
 
         <div class="catalog-box card">
           <div class="catalog-head">
             <div>
-              <h2>Search Ecosystem Video Archive</h2>
-              <p class="muted">Filter featured series and live synced uploads from id.keshavsingh.in across English and Hindi.</p>
+              <h2>{{ i18n.t('creatorsPage.archive') }}</h2>
+              <p class="muted">{{ i18n.t('creatorsPage.archiveSub') }}</p>
             </div>
-            <div class="pill-bar" role="group" aria-label="Filter videos by format">
-              <button type="button" class="pill-btn" [class.active]="selectedFormat() === 'all'" [attr.aria-pressed]="selectedFormat() === 'all'" (click)="setFormat('all')">All Formats</button>
-              <button type="button" class="pill-btn" [class.active]="selectedFormat() === 'Short'" [attr.aria-pressed]="selectedFormat() === 'Short'" (click)="setFormat('Short')">Shorts</button>
-              <button type="button" class="pill-btn" [class.active]="selectedFormat() === 'Video'" [attr.aria-pressed]="selectedFormat() === 'Video'" (click)="setFormat('Video')">Full Videos</button>
+            <div class="pill-bar" role="group" [attr.aria-label]="i18n.t('creatorsPage.formatFilter')">
+              <button type="button" class="pill-btn" [class.active]="selectedFormat() === 'all'" [attr.aria-pressed]="selectedFormat() === 'all'" (click)="setFormat('all')">{{ i18n.t('creatorsPage.allFormats') }}</button>
+              <button type="button" class="pill-btn" [class.active]="selectedFormat() === 'Short'" [attr.aria-pressed]="selectedFormat() === 'Short'" (click)="setFormat('Short')">{{ i18n.t('creatorsPage.shorts') }}</button>
+              <button type="button" class="pill-btn" [class.active]="selectedFormat() === 'Video'" [attr.aria-pressed]="selectedFormat() === 'Video'" (click)="setFormat('Video')">{{ i18n.t('creatorsPage.fullVideos') }}</button>
             </div>
           </div>
 
           <div class="filter-bar">
-            <label for="creator-video-q" class="visually-hidden">Search videos</label>
+            <label for="creator-video-q" class="visually-hidden">{{ i18n.t('creatorsPage.searchLabel') }}</label>
             <input id="creator-video-q" type="search" class="input"
-              placeholder="Search comedy, panchang, SSO architecture, katha..."
+              [placeholder]="i18n.t('creatorsPage.searchPlaceholder')"
               [ngModel]="query()" (ngModelChange)="onSearch($event)" />
           </div>
 
@@ -79,10 +80,10 @@ import { I18nHubService } from '../../services/i18n-hub.service';
             <div class="grid-3 video-grid">
               @for (v of liveVideos(); track v.id) {
                 <article class="card video-card">
-                  <span class="badge">{{ v.channelHandle || v.channelName }} &middot; {{ v.format }}</span>
+                  <span class="badge">{{ v.channelHandle || v.channelName }} &middot; {{ formatLabel(v.format) }}</span>
                   <h3>{{ v.title }}</h3>
                   <p class="muted small">{{ v.description }}</p>
-                  <a [href]="v.url" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Watch Video &#8599;</a>
+                  <a [href]="v.url" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">{{ i18n.t('creatorsPage.watch') }}</a>
                 </article>
               }
             </div>
@@ -92,11 +93,11 @@ import { I18nHubService } from '../../services/i18n-hub.service';
                 <article class="card video-card">
                   <div class="meta-line">
                     <span class="badge badge-accent">{{ v.channelHandle }}</span>
-                    <span class="badge">{{ v.format }} &middot; {{ v.language }}</span>
+                    <span class="badge">{{ formatLabel(v.format) }} &middot; {{ i18n.t(v.language === 'English' ? 'creatorsPage.langEn' : 'creatorsPage.langHi') }}</span>
                   </div>
                   <h3>{{ v.title }}</h3>
                   <p class="muted small">{{ v.summary }}</p>
-                  <a [href]="v.url" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open {{ v.channelName }} &#8599;</a>
+                  <a [href]="v.url" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">{{ i18n.tp('creatorsPage.openChannel', { name: v.channelName }) }}</a>
                 </article>
               }
             </div>
@@ -122,7 +123,7 @@ export class CreatorsPageComponent implements OnInit {
   private readonly api = inject(EcosystemApiService);
   readonly i18n = inject(I18nHubService);
 
-  readonly channels = CREATOR_CHANNELS;
+  readonly channels = computed(() => CREATOR_CHANNELS.map((c) => localizeChannel(c, this.i18n.locale())));
   readonly query = signal('');
   readonly selectedFormat = signal<'all' | 'Short' | 'Video'>('all');
   readonly liveVideos = signal<LiveVideoRecord[]>([]);
@@ -133,9 +134,17 @@ export class CreatorsPageComponent implements OnInit {
     return CURATED_VIDEOS.filter((v) => {
       if (fmt !== 'all' && v.format !== fmt) return false;
       if (!q) return true;
-      return `${v.title} ${v.channelName} ${v.niche} ${v.summary}`.toLowerCase().includes(q);
-    });
+      return [v, localizeVideo(v, 'hi')]
+        .map((x) => `${x.title} ${x.channelName} ${x.niche} ${x.summary}`)
+        .join(' ')
+        .toLowerCase()
+        .includes(q);
+    }).map((v) => localizeVideo(v, this.i18n.locale()));
   });
+
+  formatLabel(format: string): string {
+    return format === 'Short' ? this.i18n.t('creatorsPage.formatShort') : format === 'Video' ? this.i18n.t('creatorsPage.formatVideo') : format;
+  }
 
   ngOnInit(): void {
     this.fetchVideos();

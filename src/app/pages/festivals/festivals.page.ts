@@ -9,6 +9,14 @@ import {
   FestivalCategory,
   HINDU_MONTHS,
 } from '../../data/festivals.catalog';
+import {
+  EKADASHI_EXPLAINER_HI,
+  FESTIVAL_CATEGORY_KEYS,
+  localizeFestival,
+  localizeMonth,
+} from '../../data/festivals.catalog.hi';
+import { panchangTerm } from '../../data/panchang-terms';
+import { I18nHubService } from '../../services/i18n-hub.service';
 import { SeoHubService } from '../../services/seo-hub.service';
 import { IconComponent } from '../../ui/icon.component';
 
@@ -21,18 +29,41 @@ type CategoryFilter = 'All' | FestivalCategory;
   template: `
     <section class="page-header">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a routerLink="/">Home</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Festivals</span></nav>
-        <span class="eyebrow">Hindu calendar guide</span>
-        <h1>Hindu festivals through the year</h1>
-        <p class="lead">
-          A month-by-month guide to the major festivals, vrats and Ekadashis: which tithi each one falls on, what it
-          celebrates, and how families usually keep it.
-        </p>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('nav.festivals') }}</span></nav>
+        <span class="eyebrow">{{ i18n.t('festivals.eyebrow') }}</span>
+        <h1>{{ i18n.t('festivals.title') }}</h1>
+        <p class="lead">{{ i18n.t('festivals.lead') }}</p>
       </div>
     </section>
 
     <section class="section-tight">
       <div class="container prose">
+@if (i18n.isHindi()) {
+        <h2>तारीख़ें हर साल क्यों बदलती हैं</h2>
+        <p>
+          हिंदू त्योहार चंद्र कैलेंडर पर चलते हैं, दीवार पर टँगे ग्रेगोरियन कैलेंडर पर नहीं। हर चंद्र महीना एक अमावस्या या पूर्णिमा से अगली
+          तक चलता है और तीस तिथियों में बँटा होता है। हर त्योहार किसी तिथि से जुड़ा है, जैसे “भाद्रपद के कृष्ण पक्ष की अष्टमी”, इसलिए उसकी
+          ग्रेगोरियन तारीख़ हर साल खिसकती है। बारह चंद्र महीने मिलकर लगभग 354 दिन होते हैं, यानी सौर वर्ष से लगभग 11 दिन कम, इसीलिए
+          दीवाली किसी साल अक्टूबर के आख़िर में और किसी साल नवंबर के बीच में पड़ती है।
+        </p>
+        <p>
+          त्योहार अपनी ऋतुओं से खिसक न जाएँ, इसके लिए कैलेंडर लगभग हर तीन साल में एक अतिरिक्त महीना जोड़ता है, जिसे अधिक मास (पुरुषोत्तम मास
+          भी) कहते हैं। अधिक मास के बाद त्योहार लगभग एक महीना आगे चले जाते हैं और फिर धीरे-धीरे पहले आने लगते हैं। तिथि किसी भी घंटे शुरू हो
+          सकती है, इसलिए कोई त्योहार किसी दिन पड़ेगा या नहीं, यह इस पर निर्भर करता है कि उसके लिए ज़रूरी समय पर कौन-सी तिथि चल रही है:
+          ज़्यादातर के लिए सूर्योदय, जन्माष्टमी के लिए आधी रात, करवा चौथ के लिए चंद्रोदय, और दीवाली की लक्ष्मी पूजा के लिए शाम। इसीलिए एक
+          ही त्योहार अलग-अलग शहरों या छपे कैलेंडरों में एक दिन आगे-पीछे हो सकता है।
+        </p>
+        <div class="note card">
+          <app-icon name="book" [size]="18" />
+          <p>
+            <strong>महीनों के नामों पर एक बात।</strong> उत्तर भारत ज़्यादातर <em>पूर्णिमांत</em> पद्धति मानता है, जिसमें महीना पूर्णिमा पर
+            ख़त्म होता है; महाराष्ट्र, गुजरात और दक्षिण का बड़ा हिस्सा <em>अमांत</em> मानता है, जिसमें महीना अमावस्या पर ख़त्म होता है।
+            शुक्ल पक्ष का नाम दोनों में एक ही होता है, लेकिन पूर्णिमांत में कृष्ण पक्ष का नाम एक महीना आगे का होता है। यह मार्गदर्शिका
+            पूर्णिमांत नाम लेती है और जहाँ ज़रूरी हो वहाँ अमांत नाम बताती है, इसलिए जन्माष्टमी भाद्रपद में दिखती है, जबकि अमांत कैलेंडर उसे
+            श्रावण में रखते हैं। त्योहार का दिन वही रहता है।
+          </p>
+        </div>
+      } @else {
         <h2>Why the dates move every year</h2>
         <p>
           Hindu festivals follow the lunar calendar, not the Gregorian one on your wall. Each lunar month runs from one new
@@ -59,15 +90,16 @@ type CategoryFilter = 'All' | FestivalCategory;
             under Bhadrapada even though Amanta calendars list it in Shravana. The festival day itself is the same.
           </p>
         </div>
+      }
       </div>
     </section>
 
     <section class="section-tight">
       <div class="container">
-        <h2>The year at a glance</h2>
-        <p class="hint">Tap a month to see its festivals below.</p>
+        <h2>{{ i18n.t('festivals.glance') }}</h2>
+        <p class="hint">{{ i18n.t('festivals.hint') }}</p>
         <div class="wheel">
-          @for (m of monthTiles; track m.index) {
+          @for (m of monthTiles(); track m.index) {
             <button
               type="button"
               class="tile card card-interactive"
@@ -75,17 +107,20 @@ type CategoryFilter = 'All' | FestivalCategory;
               [attr.aria-pressed]="selectedMonth() === m.index"
               (click)="toggleMonth(m.index)">
               <span class="tile-top">
-                <span class="tile-num">{{ m.index + 1 }}</span>
-                <span class="tile-ritu">{{ m.rituHindi }}</span>
+                <span class="tile-num">{{ i18n.num(m.index + 1) }}</span>
+                <span class="tile-ritu">{{ i18n.isHindi() ? m.rituHindi : m.ritu }}</span>
               </span>
-              <span class="tile-hi" lang="hi">{{ m.nameHindi }}</span>
-              <span class="tile-en">{{ m.nameEnglish }}</span>
+              @if (i18n.isHindi()) {
+                <span class="tile-hi">{{ m.nameHindi }}</span>
+              } @else {
+                <span class="tile-hi">{{ m.nameEnglish }}</span>
+              }
               <span class="tile-span"><app-icon name="calendar" [size]="13" /> {{ m.gregorianSpan }}</span>
               <span class="chips">
                 @for (f of m.festivals; track f.slug) {
-                  <span class="chip">{{ f.nameEnglish }}</span>
+                  <span class="chip">{{ i18n.isHindi() ? f.nameHindi : f.nameEnglish }}</span>
                 } @empty {
-                  <span class="chip chip-muted">Ekadashis &amp; Purnima</span>
+                  <span class="chip chip-muted">{{ i18n.t('festivals.ekaPurnima') }}</span>
                 }
               </span>
             </button>
@@ -93,15 +128,15 @@ type CategoryFilter = 'All' | FestivalCategory;
         </div>
 
         <div class="filters">
-          <div class="pill-bar" role="group" aria-label="Filter by month">
+          <div class="pill-bar" role="group" [attr.aria-label]="i18n.t('festivals.filterMonth')">
             <button type="button" class="pill-btn" [class.active]="selectedMonth() === null" [attr.aria-pressed]="selectedMonth() === null" (click)="selectedMonth.set(null)">
-              All months
+              {{ i18n.t('festivals.allMonths') }}
             </button>
             @if (selectedMonth() !== null) {
-              <span class="badge">{{ months[selectedMonth()!].nameEnglish }}</span>
+              <span class="badge">{{ monthName(selectedMonth()!) }}</span>
             }
           </div>
-          <div class="pill-bar" role="group" aria-label="Filter by type">
+          <div class="pill-bar" role="group" [attr.aria-label]="i18n.t('festivals.filterType')">
             @for (c of categoryFilters; track c) {
               <button
                 type="button"
@@ -109,7 +144,7 @@ type CategoryFilter = 'All' | FestivalCategory;
                 [class.active]="selectedCategory() === c"
                 [attr.aria-pressed]="selectedCategory() === c"
                 (click)="selectedCategory.set(c)">
-                {{ c }}
+                {{ i18n.t(categoryKeys[c]) }}
               </button>
             }
           </div>
@@ -117,29 +152,28 @@ type CategoryFilter = 'All' | FestivalCategory;
 
         @if (selectedMonth() !== null) {
           <p class="month-note">
-            <strong lang="hi">{{ months[selectedMonth()!].nameHindi }}</strong>
-            · {{ months[selectedMonth()!].ritu }} · {{ months[selectedMonth()!].note }}
+            <strong>{{ monthName(selectedMonth()!) }}</strong>
+            · {{ localMonths()[selectedMonth()!].ritu }} · {{ localMonths()[selectedMonth()!].note }}
           </p>
         }
-        <p class="count" aria-live="polite">Showing {{ filtered().length }} of {{ total }} festivals</p>
+        <p class="count" aria-live="polite">{{ i18n.tp('festivals.count', { n: i18n.num(filtered().length), total: i18n.num(total) }) }}</p>
 
         <div class="fest-list">
           @for (f of filtered(); track f.slug) {
             <article class="card fest" [id]="f.slug">
               <header class="fest-head">
                 <div>
-                  <h3>{{ f.nameEnglish }}</h3>
-                  <span class="fest-hi" lang="hi">{{ f.nameHindi }}</span>
+                  <h3>{{ i18n.isHindi() ? f.nameHindi : f.nameEnglish }}</h3>
                 </div>
-                <span class="badge">{{ f.category }}</span>
+                <span class="badge">{{ i18n.t(categoryKeys[f.category]) }}</span>
               </header>
               <dl class="facts">
-                <div><dt><app-icon name="moon" [size]="14" /> Tithi</dt><dd>{{ f.tithiRule }}</dd></div>
-                <div><dt><app-icon name="calendar" [size]="14" /> Usually</dt><dd>{{ f.usualWindow }}</dd></div>
+                <div><dt><app-icon name="moon" [size]="14" /> {{ i18n.t('festivals.tithi') }}</dt><dd>{{ f.tithiRule }}</dd></div>
+                <div><dt><app-icon name="calendar" [size]="14" /> {{ i18n.t('festivals.usually') }}</dt><dd>{{ f.usualWindow }}</dd></div>
               </dl>
-              <h4>What it celebrates</h4>
+              <h4>{{ i18n.t('festivals.celebrates') }}</h4>
               <p>{{ f.whatItCelebrates }}</p>
-              <h4>How families observe it</h4>
+              <h4>{{ i18n.t('festivals.observe') }}</h4>
               <p>{{ f.howFamiliesObserve }}</p>
               <p class="fast"><app-icon name="heart" [size]="14" /> {{ f.fastOrFeast }}</p>
               @if (f.regionalNote) {
@@ -149,8 +183,8 @@ type CategoryFilter = 'All' | FestivalCategory;
           } @empty {
             <div class="empty-state">
               <span class="empty-ico" aria-hidden="true"><app-icon name="calendar" [size]="22" /></span>
-              <p>No festivals of this type in this month. Try “All months” or another filter.</p>
-              <button type="button" class="btn btn-outline btn-sm" (click)="selectedMonth.set(null); selectedCategory.set(categoryFilters[0])">Show all festivals</button>
+              <p>{{ i18n.t('festivals.empty') }}</p>
+              <button type="button" class="btn btn-outline btn-sm" (click)="selectedMonth.set(null); selectedCategory.set(categoryFilters[0])">{{ i18n.t('festivals.showAll') }}</button>
             </div>
           }
         </div>
@@ -159,36 +193,35 @@ type CategoryFilter = 'All' | FestivalCategory;
 
     <section class="section">
       <div class="container">
-        <h2 id="ekadashi">The 24 Ekadashis</h2>
+        <h2 id="ekadashi">{{ i18n.t('festivals.ekaTitle') }}</h2>
         <div class="grid-2 eka">
           <div class="prose">
-            @for (para of ekadashiExplainer; track $index) {
+            @for (para of ekadashiExplainer(); track $index) {
               <p>{{ para }}</p>
             }
             <p>
-              In an Adhik Maas year the two extra Ekadashis are
+              {{ i18n.t('festivals.adhikIntro') }}
               @for (a of adhikEkadashis; track a.nameEnglish; let last = $last) {
-                <strong>{{ a.nameEnglish }}</strong> (<span lang="hi">{{ a.nameHindi }}</span>){{ last ? '.' : ' and ' }}
+                <strong>{{ i18n.isHindi() ? a.nameHindi : a.nameEnglish }}</strong>{{ last ? i18n.t('festivals.adhikEnd') : i18n.t('festivals.and') }}
               }
             </p>
           </div>
           <div class="table-wrap" style="overflow-x:auto">
             <table class="eka-table">
               <thead>
-                <tr><th>Ekadashi</th><th>हिंदी</th><th>Month</th><th>Paksha</th></tr>
+                <tr><th>{{ i18n.t('festivals.thEka') }}</th><th>{{ i18n.t('festivals.thMonth') }}</th><th>{{ i18n.t('festivals.thPaksha') }}</th></tr>
               </thead>
               <tbody>
                 @for (e of ekadashis; track e.nameEnglish) {
                   <tr>
-                    <td>{{ e.nameEnglish }}</td>
-                    <td lang="hi">{{ e.nameHindi }}</td>
-                    <td>{{ months[e.monthIndex].nameEnglish }}</td>
-                    <td>{{ e.paksha }}</td>
+                    <td>{{ i18n.isHindi() ? e.nameHindi : e.nameEnglish }}</td>
+                    <td>{{ monthName(e.monthIndex) }}</td>
+                    <td>{{ term(e.paksha) }}</td>
                   </tr>
                 }
               </tbody>
             </table>
-            <p class="table-note">Months use Purnimanta names; for Krishna paksha Ekadashis, Amanta calendars use the previous month’s name.</p>
+            <p class="table-note">{{ i18n.t('festivals.tableNote') }}</p>
           </div>
         </div>
       </div>
@@ -196,12 +229,12 @@ type CategoryFilter = 'All' | FestivalCategory;
 
     <section class="section-tight">
       <div class="container prose">
-        <h2>Words you will see in a Panchang</h2>
+        <h2>{{ i18n.t('festivals.wordsTitle') }}</h2>
         <div class="grid-2 terms">
-          <div class="card"><h3>Tithi</h3><p>A lunar day, the time the moon takes to move 12 degrees ahead of the sun. It rarely matches a 24-hour day, so a tithi can start in the afternoon and end the next morning.</p></div>
-          <div class="card"><h3>Paksha</h3><p>A fortnight of fifteen tithis. Shukla paksha is the bright half, when the moon grows towards Purnima; Krishna paksha is the dark half, when it shrinks towards Amavasya.</p></div>
-          <div class="card"><h3>Purnima &amp; Amavasya</h3><p>The full moon and the new moon. Many festivals and monthly fasts, such as Satyanarayan katha on Purnima and offerings to ancestors on Amavasya, are tied to these two days.</p></div>
-          <div class="card"><h3>Vrat &amp; Parana</h3><p>A vrat is a vow, usually a fast kept with a specific prayer. Parana is the proper breaking of that fast, often at a set time the next day.</p></div>
+          <div class="card"><h3>{{ i18n.t('festivals.tithi') }}</h3><p>{{ i18n.t('festivals.wTithi') }}</p></div>
+          <div class="card"><h3>{{ i18n.t('festivals.thPaksha') }}</h3><p>{{ i18n.t('festivals.wPaksha') }}</p></div>
+          <div class="card"><h3>{{ i18n.t('festivals.wPaTitle') }}</h3><p>{{ i18n.t('festivals.wPa') }}</p></div>
+          <div class="card"><h3>{{ i18n.t('festivals.wVratTitle') }}</h3><p>{{ i18n.t('festivals.wVrat') }}</p></div>
         </div>
       </div>
     </section>
@@ -210,16 +243,13 @@ type CategoryFilter = 'All' | FestivalCategory;
       <div class="container">
         <div class="cta card">
           <app-icon name="sparkles" [size]="28" />
-          <h2>Get this year’s exact dates for your city</h2>
-          <p>
-            Tithis, sunrise and moonrise change with location, so the exact festival day, puja muhurat and Ekadashi Parana time
-            can differ between Delhi, Mumbai and Chennai. The free Panchang app works them out for wherever you are.
-          </p>
+          <h2>{{ i18n.t('festivals.ctaTitle') }}</h2>
+          <p>{{ i18n.t('festivals.ctaText') }}</p>
           <div class="cta-actions">
             <a href="https://panchang.keshavsingh.in" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Open the Panchang <app-icon name="external" [size]="16" />
+              {{ i18n.t('festivals.openPanchang') }} <app-icon name="external" [size]="16" />
             </a>
-            <a routerLink="/panchang-guide" class="btn btn-outline">How to read a Panchang <app-icon name="arrow" [size]="16" /></a>
+            <a routerLink="/panchang-guide" class="btn btn-outline">{{ i18n.t('nav.panchangGuide') }} <app-icon name="arrow" [size]="16" /></a>
           </div>
         </div>
       </div>
@@ -289,19 +319,24 @@ type CategoryFilter = 'All' | FestivalCategory;
 })
 export class FestivalsPageComponent {
   private readonly seo = inject(SeoHubService);
+  readonly i18n = inject(I18nHubService);
+  readonly categoryKeys = FESTIVAL_CATEGORY_KEYS;
 
   readonly months = HINDU_MONTHS;
   readonly ekadashis = EKADASHIS;
-  readonly ekadashiExplainer = EKADASHI_EXPLAINER;
+  readonly ekadashiExplainer = computed(() => (this.i18n.isHindi() ? EKADASHI_EXPLAINER_HI : EKADASHI_EXPLAINER));
+  readonly localMonths = computed(() => HINDU_MONTHS.map((m, i) => localizeMonth(m, i, this.i18n.locale())));
   readonly adhikEkadashis = ADHIK_EKADASHIS;
   readonly total = FESTIVALS.length;
   readonly categoryFilters: readonly CategoryFilter[] = ['All', ...FESTIVAL_CATEGORIES];
 
-  readonly monthTiles = HINDU_MONTHS.map((m, index) => ({
-    ...m,
-    index,
-    festivals: FESTIVALS.filter((f) => f.monthIndex === index),
-  }));
+  readonly monthTiles = computed(() =>
+    this.localMonths().map((m, index) => ({
+      ...m,
+      index,
+      festivals: FESTIVALS.filter((f) => f.monthIndex === index),
+    })),
+  );
 
   readonly selectedMonth = signal<number | null>(null);
   readonly selectedCategory = signal<CategoryFilter>('All');
@@ -309,9 +344,10 @@ export class FestivalsPageComponent {
   readonly filtered = computed(() => {
     const month = this.selectedMonth();
     const cat = this.selectedCategory();
+    const locale = this.i18n.locale();
     return FESTIVALS.filter(
       (f) => (month === null || f.monthIndex === month) && (cat === 'All' || f.category === cat),
-    );
+    ).map((f) => localizeFestival(f, locale));
   });
 
   constructor() {
@@ -321,8 +357,18 @@ export class FestivalsPageComponent {
         'A month-by-month guide to Hindu festivals, vrats and all 24 Ekadashis: the tithi each falls on, its usual Gregorian window, what it celebrates and how families observe it.',
       path: '/festivals',
       ogType: 'article',
+      localized: () => ({ title: this.i18n.t('seo.festivals.title'), description: this.i18n.t('seo.festivals.description') }),
       crumbName: 'Festivals',
     });
+  }
+
+  monthName(index: number): string {
+    const m = HINDU_MONTHS[index];
+    return this.i18n.isHindi() ? m.nameHindi : m.nameEnglish;
+  }
+
+  term(name: string): string {
+    return panchangTerm(name, this.i18n.locale());
   }
 
   toggleMonth(index: number): void {

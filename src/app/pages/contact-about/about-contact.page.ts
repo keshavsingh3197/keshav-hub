@@ -5,27 +5,27 @@ import { EcosystemApiService } from '../../services/ecosystem-api.service';
 import { I18nHubService } from '../../services/i18n-hub.service';
 import { IconComponent, IconName } from '../../ui/icon.component';
 
-const ABOUT_FACTS: { icon: IconName; value: string; label: string }[] = [
-  { icon: 'heart', value: '7 apps', label: 'Built for families, students & creators' },
-  { icon: 'calculator', value: '4 free calculators', label: 'Creator earnings & Panchang helpers' },
-  { icon: 'youtube', value: '3 YouTube channels', label: 'Kathas, 3D comedy & behind-the-scenes' },
-  { icon: 'globe', value: 'English & Hindi', label: 'The site speaks both languages' },
+const ABOUT_FACTS: { icon: IconName; key: string; value: string; label: string }[] = [
+  { icon: 'heart', key: 'apps', value: '7 apps', label: 'Built for families, students & creators' },
+  { icon: 'calculator', key: 'tools', value: '4 free calculators', label: 'Creator earnings & Panchang helpers' },
+  { icon: 'youtube', key: 'channels', value: '3 YouTube channels', label: 'Kathas, 3D comedy & behind-the-scenes' },
+  { icon: 'globe', key: 'langs', value: 'English & Hindi', label: 'The site speaks both languages' },
 ];
 
-const ABOUT_APPS: { name: string; link: string; external: boolean; text: string }[] = [
-  { name: 'Hindu Panchang & Sanskriti Hub', link: 'https://panchang.keshavsingh.in', external: true, text: 'Daily Tithi, Nakshatra, Rahu Kaal, Shubh Muhurat and fasting dates for your own city.' },
-  { name: 'Ghar Ledger', link: 'https://ghar.keshavsingh.in', external: true, text: 'A calm, ad-free household book for milk, newspaper, water cans and maid attendance, so month-end settling is easy.' },
-  { name: 'FamSphere', link: '/apps/famsphere', external: false, text: 'An ad-free family companion for your phone: step counts, Image-to-PDF and private family sharing.' },
-  { name: 'Pratiyogita', link: 'https://pratiyogita.keshavsingh.in', external: true, text: 'Fair scoreboards for school olympiads, local sports tournaments and YouTube livestream quizzes.' },
-  { name: 'AnimStudio AI', link: 'https://studio.keshavsingh.in', external: true, text: 'A video studio for storytellers making katha reels and 3D comedy Shorts in Hindi and English.' },
-  { name: 'SocialPulse Analytics', link: 'https://social.keshavsingh.in', external: true, text: 'Helps independent creators understand why some videos take off, so they can make more of what works.' },
-  { name: 'Portfolio & CV', link: 'https://portfolio.keshavsingh.in', external: true, text: 'Keshav’s professional profile, projects and resume.' },
+const ABOUT_APPS: { key: string; name: string; link: string; external: boolean; text: string }[] = [
+  { key: 'panchang', name: 'Hindu Panchang & Sanskriti Hub', link: 'https://panchang.keshavsingh.in', external: true, text: 'Daily Tithi, Nakshatra, Rahu Kaal, Shubh Muhurat and fasting dates for your own city.' },
+  { key: 'ghar', name: 'Ghar Ledger', link: 'https://ghar.keshavsingh.in', external: true, text: 'A calm, ad-free household book for milk, newspaper, water cans and maid attendance, so month-end settling is easy.' },
+  { key: 'famsphere', name: 'FamSphere', link: '/apps/famsphere', external: false, text: 'An ad-free family companion for your phone: step counts, Image-to-PDF and private family sharing.' },
+  { key: 'pratiyogita', name: 'Pratiyogita', link: 'https://pratiyogita.keshavsingh.in', external: true, text: 'Fair scoreboards for school olympiads, local sports tournaments and YouTube livestream quizzes.' },
+  { key: 'studio', name: 'AnimStudio AI', link: 'https://studio.keshavsingh.in', external: true, text: 'A video studio for storytellers making katha reels and 3D comedy Shorts in Hindi and English.' },
+  { key: 'social', name: 'SocialPulse Analytics', link: 'https://social.keshavsingh.in', external: true, text: 'Helps independent creators understand why some videos take off, so they can make more of what works.' },
+  { key: 'portfolio', name: 'Portfolio & CV', link: 'https://portfolio.keshavsingh.in', external: true, text: 'Keshav’s professional profile, projects and resume.' },
 ];
 
-const ABOUT_CHANNELS: { name: string; handle: string; url: string; text: string }[] = [
-  { name: 'Omkar Shiv Bhakti', handle: '@OmkarShivBhakti', url: 'https://www.youtube.com/@OmkarShivBhakti', text: 'Pauranik kathas, daily Panchang explainers, Aaj Ka Itihaas and 3D devotional stories for families.' },
-  { name: 'KESHAV-ANIM-FF', handle: '@KESHAV-ANIM-FF', url: 'https://www.youtube.com/@KESHAV-ANIM-FF', text: 'Original 3D animated comedy Shorts and character skits.' },
-  { name: 'Keshav Singh World', handle: '@keshavsinghworld', url: 'https://www.youtube.com/@keshavsinghworld', text: 'Product launches and behind-the-scenes looks at how the apps get built.' },
+const ABOUT_CHANNELS: { key: string; name: string; handle: string; url: string; text: string }[] = [
+  { key: 'omkar', name: 'Omkar Shiv Bhakti', handle: '@OmkarShivBhakti', url: 'https://www.youtube.com/@OmkarShivBhakti', text: 'Pauranik kathas, daily Panchang explainers, Aaj Ka Itihaas and 3D devotional stories for families.' },
+  { key: 'anim', name: 'KESHAV-ANIM-FF', handle: '@KESHAV-ANIM-FF', url: 'https://www.youtube.com/@KESHAV-ANIM-FF', text: 'Original 3D animated comedy Shorts and character skits.' },
+  { key: 'world', name: 'Keshav Singh World', handle: '@keshavsinghworld', url: 'https://www.youtube.com/@keshavsinghworld', text: 'Product launches and behind-the-scenes looks at how the apps get built.' },
 ];
 
 @Component({
@@ -35,79 +35,70 @@ const ABOUT_CHANNELS: { name: string; handle: string; url: string; text: string 
   template: `
     <section class="page-header">
       <div class="container about-head">
-        <img src="assets/k.png" width="88" height="88" alt="keshavsingh.in logo" class="about-avatar" />
+        <img src="assets/k.png" width="88" height="88" [alt]="i18n.t('about.logoAlt')" class="about-avatar" />
         <div>
           <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('nav.about') }}</span></nav>
           <h1>{{ i18n.t('pages.aboutTitle') }}</h1>
-          <p class="lead">Hi, I’m Keshav Singh — a software architect and digital creator who builds free, simple apps for families, students, schools and Indian creators.</p>
+          <p class="lead">{{ i18n.t('about.lead') }}</p>
         </div>
       </div>
     </section>
 
-    <section class="container facts" aria-label="Quick facts">
-      @for (f of facts; track f.label) {
+    <section class="container facts" [attr.aria-label]="i18n.t('about.factsLabel')">
+      @for (f of facts; track f.key) {
         <div class="fact">
           <span class="icon-chip sm fact-chip"><app-icon [name]="f.icon" [size]="17" /></span>
-          <div><strong>{{ f.value }}</strong><span>{{ f.label }}</span></div>
+          <div><strong>{{ i18n.t('about.facts.' + f.key + '.value') }}</strong><span>{{ i18n.t('about.facts.' + f.key + '.label') }}</span></div>
         </div>
       }
     </section>
 
     <section class="section">
       <div class="container prose">
-        <h2>Who I am</h2>
-        <p>
-          I studied Computer Science (B.Tech, Jaipur Engineering College &amp; Research Centre) and work as a software architect.
-          Outside my day job, keshavsingh.in is my personal home on the web: the place where I share the apps I build, my YouTube channels, and a way to reach me.
-        </p>
+        <h2>{{ i18n.t('about.whoTitle') }}</h2>
+        <p>{{ i18n.t('about.who') }}</p>
         <!-- TODO(Keshav): add a short personal note in your own words (where you grew up / live now, family, what you enjoy outside work) and, if you like, a real photo instead of the logo. -->
 
-        <h2>Why I build these apps</h2>
-        <p>
-          I build for my family, my community and fellow Indian creators. Each app is built around a small, everyday need — checking the day’s Tithi and Rahu Kaal before a puja,
-          settling the milk and newspaper bills at month-end without a paper diary, running a fair quiz or school competition, or helping a creator
-          understand their channel. I build each app to solve that one need simply, keep it free to use, and keep private family data away from ads.
-        </p>
+        <h2>{{ i18n.t('about.whyTitle') }}</h2>
+        <p>{{ i18n.t('about.why') }}</p>
         <!-- TODO(Keshav): add the real story behind one or two apps (for example, who at home first asked for Ghar Ledger or the Panchang). -->
 
-        <h2>What each app helps you do</h2>
+        <h2>{{ i18n.t('about.appsTitle') }}</h2>
         <ul>
-          @for (a of apps; track a.name) {
+          @for (a of apps; track a.key) {
             <li>
               @if (a.external) {
-                <a [href]="a.link" target="_blank" rel="noopener noreferrer"><strong>{{ a.name }}</strong></a>
+                <a [href]="a.link" target="_blank" rel="noopener noreferrer"><strong>{{ i18n.t('about.apps.' + a.key + '.name') }}</strong></a>
               } @else {
-                <a [routerLink]="a.link"><strong>{{ a.name }}</strong></a>
+                <a [routerLink]="a.link"><strong>{{ i18n.t('about.apps.' + a.key + '.name') }}</strong></a>
               }
-              — {{ a.text }}
+              — {{ i18n.t('about.apps.' + a.key + '.text') }}
             </li>
           }
         </ul>
         <p>
-          There are also four <a routerLink="/tools">free calculators</a> that run right in your browser: a YouTube earnings estimator, a Shorts pacing planner,
-          a Vikram Samvat &amp; Rahu Kaal calculator, and a Tithi &amp; Nakshatra explorer.
+          {{ i18n.t('about.calc1') }} <a routerLink="/tools">{{ i18n.t('about.calcLink') }}</a> {{ i18n.t('about.calc2') }}
         </p>
 
-        <h2>My YouTube channels</h2>
+        <h2>{{ i18n.t('about.channelsTitle') }}</h2>
         <ul>
           @for (c of channels; track c.handle) {
-            <li><a [href]="c.url" target="_blank" rel="noopener noreferrer"><strong>{{ c.name }}</strong> ({{ c.handle }})</a> — {{ c.text }}</li>
+            <li><a [href]="c.url" target="_blank" rel="noopener noreferrer"><strong>{{ c.name }}</strong> ({{ c.handle }})</a> — {{ i18n.t('about.channels.' + c.key) }}</li>
           }
         </ul>
 
-        <h2>Say hello</h2>
+        <h2>{{ i18n.t('about.helloTitle') }}</h2>
         <p>
-          Whether you have a question about an app, an idea for a new feature, found something that isn’t working, or want to collaborate on a
-          competition or video, write to me through the <a routerLink="/contact">contact page</a> or at
-          <a href="mailto:keshavsingh4522@gmail.com">keshavsingh4522&#64;gmail.com</a>. You can also find me on
-          <a href="https://www.linkedin.com/in/keshavsingh3197/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+          {{ i18n.t('about.hello1') }} <a routerLink="/contact">{{ i18n.t('about.helloContact') }}</a> {{ i18n.t('about.hello2') }}
+          <a href="mailto:keshavsingh4522@gmail.com">keshavsingh4522&#64;gmail.com</a>{{ i18n.t('about.hello3') }}
+          <a href="https://www.linkedin.com/in/keshavsingh3197/" target="_blank" rel="noopener noreferrer">LinkedIn</a>{{ i18n.t('about.hello4') }}
         </p>
 
         <div class="cta-row about-cta">
-          <a routerLink="/apps" class="btn btn-primary btn-sm">Explore the Apps</a>
-          <a routerLink="/tools" class="btn btn-outline btn-sm">Try the Free Calculators</a>
-          <a routerLink="/contact" class="btn btn-outline btn-sm">Contact Keshav</a>
-          <a href="https://portfolio.keshavsingh.in" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Portfolio &amp; CV <app-icon name="external" [size]="14" /></a>
+          <a routerLink="/apps" class="btn btn-primary btn-sm">{{ i18n.t('about.ctaApps') }}</a>
+          <a routerLink="/tools" class="btn btn-outline btn-sm">{{ i18n.t('about.ctaTools') }}</a>
+          <a routerLink="/contact" class="btn btn-outline btn-sm">{{ i18n.t('about.ctaContact') }}</a>
+          <a href="https://portfolio.keshavsingh.in" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">{{ i18n.t('footer.portfolio') }} <app-icon name="external" [size]="14" /></a>
         </div>
       </div>
     </section>
@@ -140,8 +131,8 @@ const CONTACT_TOPICS: { id: string; icon: IconName; subject: string }[] = [
   { id: 'privacy', icon: 'shield', subject: 'Privacy / Data Deletion Request' },
 ];
 
-const CONTACT_CHANNELS: { icon: IconName; label: string; value: string; url: string }[] = [
-  { icon: 'mail', label: 'Email', value: 'keshavsingh4522@gmail.com', url: 'mailto:keshavsingh4522@gmail.com' },
+const CONTACT_CHANNELS: { icon: IconName; label: string; labelKey?: string; value: string; url: string }[] = [
+  { icon: 'mail', label: 'Email', labelKey: 'shell.email', value: 'keshavsingh4522@gmail.com', url: 'mailto:keshavsingh4522@gmail.com' },
   { icon: 'linkedin', label: 'LinkedIn', value: 'in/keshavsingh3197', url: 'https://www.linkedin.com/in/keshavsingh3197/' },
   { icon: 'github', label: 'GitHub', value: 'keshavsingh3197', url: 'https://github.com/keshavsingh3197' },
   { icon: 'youtube', label: 'YouTube', value: '@keshavsinghworld', url: 'https://www.youtube.com/@keshavsinghworld' },
@@ -211,7 +202,7 @@ export function isValidContact(name: string, email: string, message: string): bo
               [attr.aria-invalid]="attempted() && !messageOk()" aria-describedby="c-msg-count"
               [ngModel]="message()" (ngModelChange)="message.set($event)"></textarea>
             <small id="c-msg-count" class="counter" [class.near]="message().length > limits.messageMax * 0.9"
-              [class.short]="attempted() && !messageOk()">{{ message().length }} / {{ limits.messageMax }}</small>
+              [class.short]="attempted() && !messageOk()">{{ i18n.num(message().length) }} / {{ i18n.num(limits.messageMax) }}</small>
           </div>
 
           <button type="submit" class="btn btn-primary send" [disabled]="submitting()" [attr.aria-busy]="submitting()">
@@ -236,7 +227,7 @@ export function isValidContact(name: string, email: string, message: string): bo
             @for (c of channels; track c.url) {
               <a [href]="c.url" class="card card-interactive channel" [attr.target]="c.url.startsWith('http') ? '_blank' : null" rel="noopener noreferrer">
                 <span class="icon-chip sm ch-chip"><app-icon [name]="c.icon" [size]="17" /></span>
-                <span><strong>{{ c.label }}</strong><small>{{ c.value }}</small></span>
+                <span><strong>{{ c.labelKey ? i18n.t(c.labelKey) : c.label }}</strong><small>{{ c.value }}</small></span>
               </a>
             }
           </div>

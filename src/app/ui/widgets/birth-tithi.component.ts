@@ -1,5 +1,6 @@
 import { Component, ElementRef, OnInit, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { monthTerm, panchangTerm, rashiTerm } from '../../data/panchang-terms';
 import { I18nHubService } from '../../services/i18n-hub.service';
 import { DEFAULT_CITIES, LivePanchang, PanchangCity, PanchangLiveService } from '../../services/panchang-live.service';
 import { IconComponent } from '../icon.component';
@@ -11,41 +12,41 @@ import { IconComponent } from '../icon.component';
   template: `
     <div class="card widget">
       <span class="icon-chip" style="background: linear-gradient(135deg, #ea580c, #db2777)"><app-icon name="calendar" [size]="22" /></span>
-      <h3>Which tithi were you born on?</h3>
-      <p class="muted">Enter a birthday (yours, or a family member's) and see the Hindu calendar date for it.</p>
+      <h3>{{ i18n.t('birthTithi.title') }}</h3>
+      <p class="muted">{{ i18n.t('birthTithi.sub') }}</p>
       <form class="row" (ngSubmit)="find()" novalidate [attr.aria-busy]="loading()">
         <label class="grow">
-          <span class="lbl">Date of birth</span>
+          <span class="lbl">{{ i18n.t('birthTithi.dob') }}</span>
           <input #dobInput class="input" type="date" name="dob" min="1900-01-01" max="2100-12-31" required
             [attr.aria-invalid]="dateError() ? 'true' : null" [attr.aria-describedby]="dateError() ? 'birth-tithi-dob-err' : null"
             [ngModel]="dob()" (ngModelChange)="onDob($event)" />
         </label>
         <label class="grow">
-          <span class="lbl">Born in</span>
+          <span class="lbl">{{ i18n.t('birthTithi.bornIn') }}</span>
           <select class="select" name="city" [ngModel]="city()" (ngModelChange)="city.set($event)">
-            @for (c of cities(); track c.id) { <option [value]="c.name">{{ c.name }}</option> }
+            @for (c of cities(); track c.id) { <option [value]="c.name">{{ i18n.isHindi() && c.labelHindi ? c.labelHindi : c.name }}</option> }
           </select>
         </label>
         <button class="btn btn-primary" type="submit" [disabled]="loading()">
-          @if (loading()) { <span class="spinner" aria-hidden="true"></span> Finding… } @else { Find my tithi }
+          @if (loading()) { <span class="spinner" aria-hidden="true"></span> {{ i18n.t('birthTithi.finding') }} } @else { {{ i18n.t('birthTithi.find') }} }
         </button>
       </form>
       @if (dateError()) {
-        <p class="field-error" id="birth-tithi-dob-err" role="alert">{{ dateError() }}</p>
+        <p class="field-error" id="birth-tithi-dob-err" role="alert">{{ i18n.t(dateError()) }}</p>
       }
       @if (error()) {
         <div class="callout callout-danger err-box" role="alert">
-          <span>{{ error() }}</span>
+          <span>{{ i18n.t(error()) }}</span>
           <button type="button" class="btn btn-outline btn-sm" (click)="find()" [disabled]="loading()">{{ i18n.t('ui.retry') }}</button>
         </div>
       }
       <div aria-live="polite" class="live">
         @if (result(); as r) {
           <div class="result">
-            <p class="big">{{ r.tithi }}</p>
-            <p>{{ r.paksha }}, {{ r.monthPurnimanta }} month · Vikram Samvat {{ r.vikramSamvat }}</p>
-            <p class="muted">Nakshatra at sunrise: <strong>{{ r.nakshatra }}</strong> · Moon sign: <strong>{{ r.moonSign }}</strong></p>
-            <p class="muted small">Calculated at sunrise in {{ r.location }}, the traditional way. Your Hindu birthday falls on this tithi each year.</p>
+            <p class="big">{{ term(r.tithi) }}</p>
+            <p>{{ i18n.tp('birthTithi.line', { paksha: term(r.paksha), month: month(r.monthPurnimanta), vs: samvat(r.vikramSamvat) }) }}</p>
+            <p class="muted">{{ i18n.t('birthTithi.nak') }} <strong>{{ term(r.nakshatra) }}</strong> · {{ i18n.t('birthTithi.moonSign') }} <strong>{{ rashi(r.moonSign) }}</strong></p>
+            <p class="muted small">{{ i18n.tp('birthTithi.note', { place: placeLabel(r.location) }) }}</p>
           </div>
         }
       </div>
@@ -80,6 +81,27 @@ export class BirthTithiComponent implements OnInit {
   readonly i18n = inject(I18nHubService);
   private readonly dobInput = viewChild<ElementRef<HTMLInputElement>>('dobInput');
 
+  term(name: string): string {
+    return panchangTerm(name, this.i18n.locale());
+  }
+
+  month(name: string): string {
+    return monthTerm(name, this.i18n.locale());
+  }
+
+  rashi(name: string): string {
+    return rashiTerm(name, this.i18n.locale());
+  }
+
+  samvat(value: string): string {
+    return this.i18n.isHindi() ? (value ?? '').split('(')[0].trim() : value;
+  }
+
+  placeLabel(name: string): string {
+    if (!this.i18n.isHindi()) return name;
+    return this.cities().find((c) => c.name === name)?.labelHindi || name;
+  }
+
   onDob(value: string): void {
     this.dob.set(value);
     if (this.dateError() && this.api.isValidDate(value)) this.dateError.set('');
@@ -96,7 +118,7 @@ export class BirthTithiComponent implements OnInit {
     const date = this.dob();
     if (!this.api.isValidDate(date)) {
       this.error.set('');
-      this.dateError.set('Please pick a date between 1900 and 2100.');
+      this.dateError.set('birthTithi.dateRange');
       this.dobInput()?.nativeElement.focus();
       return;
     }
@@ -107,7 +129,7 @@ export class BirthTithiComponent implements OnInit {
     this.api.daily(this.city(), date).subscribe((p) => {
       this.loading.set(false);
       this.result.set(p);
-      if (!p) this.error.set("Couldn't reach the Panchang server. Please try again in a moment.");
+      if (!p) this.error.set('birthTithi.serverError');
     });
   }
 }
