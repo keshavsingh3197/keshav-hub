@@ -5,6 +5,7 @@ import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterLinkActive, Ro
 import { filter, map, mergeMap } from 'rxjs/operators';
 import { ECOSYSTEM_APPS } from './data/apps.catalog';
 import { CREATOR_CHANNELS, HUB_TOOLS } from './data/creators-plans.catalog';
+import { localizeChannel } from './data/creators-plans.catalog.hi';
 import { APP_VISUALS, CHANNEL_VISUALS, TOOL_VISUALS, VisualIdentity, gradientOf, visualOf } from './data/visuals';
 import { ConsentChoice, ConsentService } from './services/consent.service';
 import { EcosystemApiService } from './services/ecosystem-api.service';
@@ -22,6 +23,13 @@ interface SearchEntry {
 
 const THEME_KEY = 'ks_hub_theme';
 
+/** Key under `seo.` in the translation bundles for a route path (`''` is home, `**` is the 404 page). */
+export function seoKeyOf(path: string | undefined): string {
+  if (!path) return 'home';
+  if (path === '**') return '404';
+  return path;
+}
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -36,7 +44,7 @@ const THEME_KEY = 'ks_hub_theme';
     <div class="app-shell">
       <header class="site-header" [class.scrolled]="scrolled()">
         <div class="container header-inner">
-          <a routerLink="/" class="brand" aria-label="keshavsingh.in home" (click)="closeNav()">
+          <a routerLink="/" class="brand" [attr.aria-label]="i18n.t('shell.homeLink')" (click)="closeNav()">
             <img src="assets/k.png" width="36" height="36" alt="" class="brand-mark" />
             <span class="brand-text">
               <strong>keshavsingh<span class="tld">.in</span></strong>
@@ -44,7 +52,7 @@ const THEME_KEY = 'ks_hub_theme';
             </span>
           </a>
 
-          <nav id="primary-nav" class="main-nav" [class.open]="mobileMenuOpen()" aria-label="Primary">
+          <nav id="primary-nav" class="main-nav" [class.open]="mobileMenuOpen()" [attr.aria-label]="i18n.t('shell.primaryNav')">
             @for (link of navLinks; track link.route) {
               <a [routerLink]="link.route" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeNav()">
                 <app-icon [name]="link.icon" [size]="17" class="nav-ico" />
@@ -64,11 +72,11 @@ const THEME_KEY = 'ks_hub_theme';
               <kbd>Ctrl K</kbd>
             </button>
             <button type="button" class="lang-switch" (click)="i18n.toggleLocale()"
-              [attr.aria-label]="i18n.locale() === 'en' ? 'Switch language to Hindi' : 'Switch language to English'">
-              {{ i18n.locale() === 'en' ? 'हि' : 'EN' }}
+              [attr.aria-label]="i18n.t('shell.switchLang')" [attr.title]="i18n.t('shell.switchLang')">
+              <span [attr.lang]="i18n.locale() === 'en' ? 'hi' : 'en'">{{ i18n.locale() === 'en' ? 'हि' : 'EN' }}</span>
             </button>
             <button type="button" class="icon-btn" (click)="toggleTheme()"
-              [attr.aria-label]="theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'">
+              [attr.aria-label]="i18n.t(theme() === 'dark' ? 'shell.lightTheme' : 'shell.darkTheme')">
               <app-icon [name]="theme() === 'dark' ? 'sun' : 'moon'" [size]="18" />
             </button>
             <a routerLink="/contact" class="btn btn-primary btn-sm contact-cta">{{ i18n.t('nav.contact') }}</a>
@@ -87,21 +95,21 @@ const THEME_KEY = 'ks_hub_theme';
       <footer class="site-footer">
         <div class="container footer-grid">
           <div class="footer-about">
-            <a routerLink="/" class="brand" aria-label="keshavsingh.in home">
+            <a routerLink="/" class="brand" [attr.aria-label]="i18n.t('shell.homeLink')">
               <img src="assets/k.png" width="32" height="32" alt="" class="brand-mark" loading="lazy" />
               <strong>keshavsingh<span class="tld">.in</span></strong>
             </a>
             <p>{{ i18n.t('footer.desc') }}</p>
             <div class="socials">
               @for (s of socials; track s.url) {
-                <a [href]="s.url" target="_blank" rel="noopener noreferrer" class="icon-btn" [attr.aria-label]="s.label">
+                <a [href]="s.url" target="_blank" rel="noopener noreferrer" class="icon-btn" [attr.aria-label]="s.labelKey ? i18n.t(s.labelKey) : s.label">
                   <app-icon [name]="s.icon" [size]="18" />
                 </a>
               }
             </div>
           </div>
 
-          <nav aria-label="Explore">
+          <nav [attr.aria-label]="i18n.t('footer.explore')">
             <h3>{{ i18n.t('footer.explore') }}</h3>
             <ul>
               <li><a routerLink="/apps">{{ i18n.t('nav.apps') }}</a></li>
@@ -111,20 +119,20 @@ const THEME_KEY = 'ks_hub_theme';
               <li><a routerLink="/panchang-guide">{{ i18n.t('nav.panchangGuide') }}</a></li>
               <li><a routerLink="/plans">{{ i18n.t('nav.plans') }}</a></li>
               <li><a routerLink="/roadmap">{{ i18n.t('nav.roadmap') }}</a></li>
-              <li><a routerLink="/status">System Status</a></li>
+              <li><a routerLink="/status">{{ i18n.t('footer.status') }}</a></li>
             </ul>
           </nav>
 
-          <nav aria-label="Ecosystem websites">
+          <nav [attr.aria-label]="i18n.t('footer.websites')">
             <h3>{{ i18n.t('footer.websites') }}</h3>
             <ul>
               @for (site of footerSites; track site.url) {
-                <li><a [href]="site.url" target="_blank" rel="noopener noreferrer">{{ site.name }}</a></li>
+                <li><a [href]="site.url" target="_blank" rel="noopener noreferrer">{{ i18n.t('items.apps.' + site.slug + '.name', site.name) }}</a></li>
               }
             </ul>
           </nav>
 
-          <nav aria-label="Trust and legal">
+          <nav [attr.aria-label]="i18n.t('footer.trust')">
             <h3>{{ i18n.t('footer.trust') }}</h3>
             <ul>
               <li><a routerLink="/about">{{ i18n.t('nav.about') }}</a></li>
@@ -140,7 +148,7 @@ const THEME_KEY = 'ks_hub_theme';
         </div>
 
         <div class="container footer-bottom">
-          <span>&copy; {{ currentYear }} Keshav Singh &middot; {{ i18n.t('footer.madeIn') }}</span>
+          <span>&copy; {{ currentYear }} {{ i18n.t('shell.owner') }} &middot; {{ i18n.t('footer.madeIn') }}</span>
           <span class="footer-links">
             <a routerLink="/sitemap">{{ i18n.t('footer.sitemap') }}</a>
             <button type="button" class="link-btn" (click)="consent.reopen()">{{ i18n.t('footer.cookieSettings') }}</button>
@@ -309,14 +317,14 @@ export class AppComponent implements OnInit {
     { route: '/about', key: 'nav.about', icon: 'user' },
   ];
 
-  readonly socials: { url: string; label: string; icon: IconName }[] = [
+  readonly socials: { url: string; label: string; labelKey?: string; icon: IconName }[] = [
     { url: 'https://www.youtube.com/@keshavsinghworld', label: 'YouTube', icon: 'youtube' },
     { url: 'https://github.com/keshavsingh3197', label: 'GitHub', icon: 'github' },
     { url: 'https://www.linkedin.com/in/keshavsingh3197/', label: 'LinkedIn', icon: 'linkedin' },
-    { url: 'mailto:keshavsingh4522@gmail.com', label: 'Email', icon: 'mail' },
+    { url: 'mailto:keshavsingh4522@gmail.com', label: 'Email', labelKey: 'shell.email', icon: 'mail' },
   ];
 
-  readonly footerSites = ECOSYSTEM_APPS.filter((a) => a.url.startsWith('http')).map((a) => ({ name: a.name, url: a.url }));
+  readonly footerSites = ECOSYSTEM_APPS.filter((a) => a.url.startsWith('http')).map((a) => ({ slug: a.slug, name: a.name, url: a.url }));
 
   private readonly searchIndex = computed<SearchEntry[]>(() => [
     ...HUB_TOOLS.map((t) => ({
@@ -336,18 +344,18 @@ export class AppComponent implements OnInit {
     {
       kind: this.i18n.t('nav.festivals'),
       title: this.i18n.t('nav.festivals'),
-      desc: 'Hindu festivals month by month: tithi, meaning, traditions and all 24 Ekadashis.',
+      desc: this.i18n.t('shell.searchFestivalsDesc'),
       route: '/festivals',
       visual: { icon: 'calendar', from: '#7c3aed', to: '#2563eb' },
     },
     {
       kind: this.i18n.t('nav.panchangGuide'),
       title: this.i18n.t('nav.panchangGuide'),
-      desc: 'Tithi, nakshatra, yoga, karana, Rahu Kaal and Choghadiya explained simply.',
+      desc: this.i18n.t('shell.searchGuideDesc'),
       route: '/panchang-guide',
       visual: { icon: 'moon', from: '#ea580c', to: '#db2777' },
     },
-    ...CREATOR_CHANNELS.map((c) => ({
+    ...CREATOR_CHANNELS.map((ch) => localizeChannel(ch, this.i18n.locale())).map((c) => ({
       kind: this.i18n.t('nav.creators'),
       title: `${c.name} (${c.handle})`,
       desc: c.tagline,
@@ -382,9 +390,9 @@ export class AppComponent implements OnInit {
           while (r.firstChild) r = r.firstChild;
           return { url: ev.urlAfterRedirects, route: r };
         }),
-        mergeMap(({ url, route }) => route.data.pipe(map((data) => ({ url, data })))),
+        mergeMap(({ url, route }) => route.data.pipe(map((data) => ({ url, data, key: seoKeyOf(route.routeConfig?.path) })))),
       )
-      .subscribe(({ url, data }) => {
+      .subscribe(({ url, data, key }) => {
         const path = url.split(/[?#]/)[0];
         if (data['title'] && data['description']) {
           this.seo.update({
@@ -393,6 +401,10 @@ export class AppComponent implements OnInit {
             path,
             canonicalPath: data['canonicalPath'] as string | undefined,
             noindex: data['noindex'] === true,
+            localized: () => ({
+              title: this.i18n.t(`seo.${key}.title`, data['title'] as string),
+              description: this.i18n.t(`seo.${key}.description`, data['description'] as string),
+            }),
           });
         }
         this.mobileMenuOpen.set(false);

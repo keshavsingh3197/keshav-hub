@@ -1,6 +1,7 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ECOSYSTEM_APPS } from '../../data/apps.catalog';
+import { AUDIENCE_KEYS, localizeApp } from '../../data/apps.catalog.hi';
 import { I18nHubService } from '../../services/i18n-hub.service';
 import { SeoHubService } from '../../services/seo-hub.service';
 import { appSchema } from '../../services/structured-data';
@@ -17,7 +18,7 @@ import { IconComponent } from '../../ui/icon.component';
           <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')">
             <a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <a routerLink="/apps">{{ i18n.t('nav.apps') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('items.apps.' + item.slug + '.name', item.name) }}</span>
           </nav>
-          <span class="eyebrow">For {{ item.audience }}</span>
+          <span class="eyebrow">{{ i18n.tp('appDetail.forAudience', { audience: i18n.t(audienceKeys[item.audience]) }) }}</span>
           <h1>{{ i18n.t('items.apps.' + item.slug + '.name', item.name) }}</h1>
           <p class="lead">{{ i18n.t('items.apps.' + item.slug + '.shortTagline', item.shortTagline) }}</p>
           <div class="header-actions">
@@ -25,7 +26,7 @@ import { IconComponent } from '../../ui/icon.component';
               <a [href]="item.url" target="_blank" rel="noopener noreferrer" class="btn btn-primary">{{ item.ctaLabel }} <app-icon name="external" [size]="15" /><span class="visually-hidden">{{ i18n.t('ui.opensNewTab') }}</span></a>
             }
             @if (item.relatedToolSlug) {
-              <a [routerLink]="['/tools', item.relatedToolSlug]" class="btn btn-outline"><app-icon name="calculator" [size]="16" /> Try the free calculator</a>
+              <a [routerLink]="['/tools', item.relatedToolSlug]" class="btn btn-outline"><app-icon name="calculator" [size]="16" /> {{ i18n.t('appDetail.tryCalculator') }}</a>
             }
           </div>
         </div>
@@ -34,25 +35,25 @@ import { IconComponent } from '../../ui/icon.component';
       <section class="section">
         <div class="container prose">
           <div class="highlights">
-            @for (h of item.highlights; track h) {
+            @for (h of item.highlights; track $index) {
               <div class="card highlight"><span class="tick" aria-hidden="true">&#10003;</span> {{ h }}</div>
             }
           </div>
 
-          <h2>What it is</h2>
+          <h2>{{ i18n.t('appDetail.whatItIs') }}</h2>
           <p>{{ item.summary }}</p>
-          <p><strong>Who it's for:</strong> {{ item.whoItIsFor }}</p>
+          <p><strong>{{ i18n.t('appDetail.whoFor') }}</strong> {{ item.whoItIsFor }}</p>
 
-          <h2>What you can do</h2>
+          <h2>{{ i18n.t('appDetail.whatYouCanDo') }}</h2>
           <ul class="tick-list caps">
-            @for (cap of item.capabilities; track cap) {
+            @for (cap of item.capabilities; track $index) {
               <li>{{ cap }}</li>
             }
           </ul>
 
-          <h2>How it works</h2>
+          <h2>{{ i18n.t('appDetail.howItWorks') }}</h2>
           <ol class="grid-3 steps">
-            @for (wf of item.workflows; track wf.title; let i = $index) {
+            @for (wf of item.workflows; track $index; let i = $index) {
               <li class="card step">
                 <span class="step-num" aria-hidden="true">{{ i + 1 }}</span>
                 <h3>{{ wf.title }}</h3>
@@ -61,11 +62,11 @@ import { IconComponent } from '../../ui/icon.component';
             }
           </ol>
 
-          <h2>Your privacy</h2>
+          <h2>{{ i18n.t('appDetail.privacy') }}</h2>
           <div class="callout privacy"><span class="icon-chip sm privacy-chip" aria-hidden="true"><app-icon name="shield" [size]="18" /></span><p>{{ item.privacyAndTrust }}</p></div>
 
-          <h2>Questions people ask</h2>
-          @for (faq of item.faqs; track faq.question) {
+          <h2>{{ i18n.t('appDetail.faqs') }}</h2>
+          @for (faq of item.faqs; track $index) {
             <div class="card faq-card">
               <h3>{{ faq.question }}</h3>
               <p>{{ faq.answer }}</p>
@@ -76,7 +77,7 @@ import { IconComponent } from '../../ui/icon.component';
             @if (item.url.startsWith('http')) {
               <a [href]="item.url" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">{{ item.ctaLabel }} <app-icon name="external" [size]="14" /><span class="visually-hidden">{{ i18n.t('ui.opensNewTab') }}</span></a>
             }
-            <a routerLink="/apps" class="btn btn-outline btn-sm">See all my apps</a>
+            <a routerLink="/apps" class="btn btn-outline btn-sm">{{ i18n.t('appDetail.seeAll') }}</a>
           </div>
         </div>
       </section>
@@ -85,14 +86,14 @@ import { IconComponent } from '../../ui/icon.component';
         <div class="container">
           <div class="empty-state">
             <span class="empty-ico" aria-hidden="true"><app-icon name="search" [size]="26" /></span>
-            <h1 class="nf-title">App not found</h1>
+            <h1 class="nf-title">{{ i18n.t('appDetail.notFound') }}</h1>
             <p>{{ i18n.t('ui.appNotFound') }}</p>
             <ul class="nf-list">
               @for (a of allApps; track a.slug) {
                 <li><a [routerLink]="['/apps', a.slug]">{{ i18n.t('items.apps.' + a.slug + '.name', a.name) }}</a></li>
               }
             </ul>
-            <a routerLink="/apps" class="btn btn-primary">See all apps</a>
+            <a routerLink="/apps" class="btn btn-primary">{{ i18n.t('sections.compareApps') }}</a>
           </div>
         </div>
       </section>
@@ -126,18 +127,28 @@ export class AppDetailPageComponent implements OnInit {
   readonly i18n = inject(I18nHubService);
   readonly currentSlug = signal('');
   readonly allApps = ECOSYSTEM_APPS;
+  readonly audienceKeys = AUDIENCE_KEYS;
 
   readonly app = computed(() => {
     const slug = this.currentSlug();
-    return ECOSYSTEM_APPS.find((a) => a.slug === slug) ?? null;
+    const found = ECOSYSTEM_APPS.find((a) => a.slug === slug);
+    return found ? localizeApp(found, this.i18n.locale()) : null;
   });
 
   ngOnInit(): void {
     this.route.paramMap.subscribe((params) => {
       this.currentSlug.set(params.get('slug') ?? '');
-      const item = this.app();
+      const item = ECOSYSTEM_APPS.find((a) => a.slug === this.currentSlug());
       if (item) {
         this.seo.update({
+          localized: () => {
+            if (!this.i18n.isHindi()) return { title: `${item.name} — ${item.badge} | keshavsingh.in`, description: item.shortTagline };
+            const k = `items.apps.${item.slug}`;
+            return {
+              title: `${this.i18n.t(k + '.name', item.name)} — ${this.i18n.t(k + '.badge', item.badge)} | keshavsingh.in`,
+              description: this.i18n.t(k + '.shortTagline', item.shortTagline),
+            };
+          },
           title: `${item.name} — ${item.badge} | keshavsingh.in`,
           description: item.shortTagline,
           path: `/apps/${item.slug}`,

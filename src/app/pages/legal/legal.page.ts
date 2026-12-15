@@ -8,22 +8,22 @@ import { IconComponent, IconName } from '../../ui/icon.component';
 
 interface GlanceItem {
   icon: IconName;
-  title: string;
-  text: string;
+  /** Translation key prefix: `<key>.title` and `<key>.text`. */
+  key: string;
 }
 
 const PRIVACY_GLANCE: GlanceItem[] = [
-  { icon: 'shield', title: 'Never sold', text: 'Your personal data is never sold or rented.' },
-  { icon: 'cookie', title: 'Opt-in analytics', text: 'Visits are counted only after you accept.' },
-  { icon: 'lock', title: 'Encrypted', text: 'HTTPS in transit, encrypted at rest.' },
-  { icon: 'file', title: 'Delete anytime', text: 'Ask once and we erase it.' },
+  { icon: 'shield', key: 'legal.glance.sold' },
+  { icon: 'cookie', key: 'legal.glance.optIn' },
+  { icon: 'lock', key: 'legal.glance.encrypted' },
+  { icon: 'file', key: 'legal.glance.delete' },
 ];
 
 const SECURITY_GLANCE: GlanceItem[] = [
-  { icon: 'lock', title: 'TLS everywhere', text: 'HTTPS only, TLS 1.2+ on every subdomain.' },
-  { icon: 'user', title: 'Passkeys & SSO', text: 'FIDO2 passkeys, one central identity server.' },
-  { icon: 'shield', title: 'HttpOnly sessions', text: 'Refresh tokens never reachable by scripts.' },
-  { icon: 'server', title: 'Least data', text: 'Encrypted at rest, minimal retention.' },
+  { icon: 'lock', key: 'legal.glance.tls' },
+  { icon: 'user', key: 'legal.glance.passkeys' },
+  { icon: 'shield', key: 'legal.glance.httpOnly' },
+  { icon: 'server', key: 'legal.glance.least' },
 ];
 
 @Component({
@@ -32,10 +32,10 @@ const SECURITY_GLANCE: GlanceItem[] = [
   imports: [IconComponent],
   template: `
     <div class="glance">
-      @for (g of items(); track g.title) {
+      @for (g of items(); track g.key) {
         <div class="glance-item">
           <span class="icon-chip sm glance-chip"><app-icon [name]="g.icon" [size]="18" /></span>
-          <div><strong>{{ g.title }}</strong><span>{{ g.text }}</span></div>
+          <div><strong>{{ i18n.t(g.key + '.title') }}</strong><span>{{ i18n.t(g.key + '.text') }}</span></div>
         </div>
       }
     </div>
@@ -43,6 +43,7 @@ const SECURITY_GLANCE: GlanceItem[] = [
   styles: `.glance-chip { background: linear-gradient(135deg, #059669, #0d9488); }`,
 })
 export class GlanceComponent {
+  readonly i18n = inject(I18nHubService);
   readonly items = input<GlanceItem[]>([]);
 }
 
@@ -53,16 +54,57 @@ export class GlanceComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Privacy Policy</span></nav>
-        <span class="eyebrow">Legal &amp; Compliance</span>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('footer.privacy') }}</span></nav>
+        <span class="eyebrow">{{ i18n.t('legal.eyebrow') }}</span>
         <h1>{{ i18n.t('pages.privacyTitle') }}</h1>
-        <p class="lead">Last updated: 21 November 2026 &middot; Applies to keshavsingh.in and connected ecosystem services.</p>
+        <p class="lead">{{ i18n.t('legal.privacyLead') }}</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container prose">
         <app-glance [items]="glance" />
+@if (i18n.isHindi()) {
+        <p class="callout">{{ i18n.t('legal.hiNote') }}</p>
+        <h2>0. आपकी पसंद, एक नज़र में</h2>
+        <p>
+          विज़िट की गिनती तभी भेजी जाती है जब आप कुकी बैनर में <strong>सभी स्वीकारें</strong> चुनते हैं। <strong>केवल ज़रूरी</strong> चुनने पर विज़िट गिनती बंद हो जाती है और Google AdSense से गैर-व्यक्तिगत विज्ञापन माँगे जाते हैं। आप इसे कभी भी फ़ुटर में <em>कुकी सेटिंग</em> से या <a routerLink="/cookie-policy">कुकी नीति</a> पेज पर बदल सकते हैं।
+        </p>
+        <h2>1. परिचय और दायरा</h2>
+        <p>
+          आपकी गोपनीयता मायने रखती है। यह वेबसाइट (<code>https://keshavsingh.in</code>) केवल उतना ही डेटा लेती है जितना इंटरैक्टिव कैलकुलेटर चलाने, माँगे गए पेज भरोसेमंद ढंग से दिखाने, पेज ट्रैफ़िक की कुल गिनती करने, और संपर्क पेज से अपनी इच्छा से भेजे गए संदेशों का जवाब देने के लिए ज़रूरी है।
+        </p>
+
+        <h2>2. कौन-सी जानकारी ली जाती है</h2>
+        <ul>
+          <li><strong>उपयोग और विज़िट डेटा:</strong> पेज व्यू के कुल रास्ते, ब्राउज़र की भाषा और रेफ़रर हेडर, जिनका उपयोग केवल सेवाओं को ठीक से चलाए रखने के लिए होता है।</li>
+          <li><strong>अपनी इच्छा से भेजे गए संपर्क संदेश:</strong> संपर्क फ़ॉर्म भेजने पर नाम, ईमेल पता, चुना गया विषय और संदेश, जो एडमिन स्टोरेज में एन्क्रिप्ट करके रखे जाते हैं।</li>
+          <li><strong>सेंट्रल SSO खाते (वैकल्पिक):</strong> केवल वे विज़िटर जो <code>admin.keshavsingh.in</code> से साइन-इन वाले क्रिएटर वर्कस्पेस चुनते हैं, उनके पास <code>.keshavsingh.in</code> तक सीमित सेशन टोकन होते हैं।</li>
+        </ul>
+
+        <h2>3. Google AdSense और तृतीय-पक्ष विज्ञापन कुकीज़</h2>
+        <p>
+          Google, एक तृतीय-पक्ष विक्रेता के रूप में, <code>keshavsingh.in</code> पर विज्ञापन दिखाने के लिए कुकीज़ का उपयोग करता है। विज्ञापन कुकीज़ की मदद से Google और उसके साझेदार इस साइट और/या इंटरनेट की दूसरी वेबसाइटों पर आपकी विज़िट के आधार पर विज्ञापन दिखा सकते हैं।
+        </p>
+        <ul>
+          <li>विज़िटर <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google विज्ञापन सेटिंग</a> पर जाकर व्यक्तिगत विज्ञापन बंद कर सकते हैं।</li>
+          <li>या फिर विज़िटर <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info</a> पर जाकर तृतीय-पक्ष विक्रेताओं की व्यक्तिगत विज्ञापन कुकीज़ बंद कर सकते हैं, या हमारे <a routerLink="/cookie-policy">कुकी नीति</a> पेज पर अपनी प्राथमिकता बदल सकते हैं।</li>
+        </ul>
+
+        <h2>4. मोबाइल ऐप (FamSphere — in.keshavsingh.famsphere)</h2>
+        <p>अगर आप हमारे मोबाइल ऐप, जैसे <strong>FamSphere</strong>, का उपयोग करते हैं, तो हम आपकी स्पष्ट फ़ोन अनुमति मिलने पर ही नीचे दिए डेटा तक पहुँच माँग सकते हैं:</p>
+        <ul>
+          <li><strong>स्वास्थ्य और फ़िटनेस डेटा:</strong> क़दम गिनने जैसे गतिविधि सेंसर, जिनसे फ़िटनेस, दूरी और कैलोरी का अनुमान लगता है; यह डेटा फ़ोन पर रहता है या आपके परिवार के दायरे में सुरक्षित रूप से सिंक होता है।</li>
+          <li><strong>फ़ाइलें और मीडिया:</strong> तस्वीर से PDF बनाने या प्रोफ़ाइल फ़ोटो जैसी सुविधाओं के लिए चुनी गई तस्वीरें या दस्तावेज़।</li>
+          <li><strong>संपर्क और लोकेशन:</strong> वैकल्पिक पारिवारिक संपर्क सूची और परिवार के निजी दायरे में अपनी जगह साझा करना, केवल तब जब आप ख़ुद इसे चालू करें।</li>
+        </ul>
+
+        <h2>5. डेटा कितने समय तक रहता है, हटाना और संपर्क</h2>
+        <p>
+          आप हमारे फ़ॉर्म से भेजे किसी भी संदेश को हटाने का अनुरोध कर सकते हैं या कभी भी अपनी सहमति सेटिंग देख सकते हैं; इसके लिए
+          <a href="mailto:keshavsingh4522@gmail.com">keshavsingh4522&#64;gmail.com</a> पर लिखें या <a routerLink="/contact">संपर्क पेज</a> पर जाएँ।
+        </p>
+        } @else {
         <h2>0. Your Choices at a Glance</h2>
         <p>
           Visit telemetry is sent only after you choose <strong>Accept all</strong> in the cookie banner. Choosing <strong>Essential only</strong> stops visit counting and asks Google AdSense for non-personalised ads. You can change this anytime from <em>Cookie settings</em> in the footer or on the <a routerLink="/cookie-policy">Cookie Policy</a> page.
@@ -101,6 +143,7 @@ export class GlanceComponent {
           You may request deletion of any message submitted via our forms or review your consent settings at any time by writing to
           <a href="mailto:keshavsingh4522@gmail.com">keshavsingh4522&#64;gmail.com</a> or visiting the <a routerLink="/contact">Contact page</a>.
         </p>
+        }
       </div>
     </section>
   `,
@@ -118,9 +161,9 @@ export class PrivacyPolicyPageComponent {
     <section class="page-header">
       <div class="container">
         <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('nav.security') }}</span></nav>
-        <span class="eyebrow">Trust &amp; Safety</span>
+        <span class="eyebrow">{{ i18n.t('legal.trustEyebrow') }}</span>
         <h1>{{ i18n.t('pages.securityTitle') }}</h1>
-        <p class="lead">How keshavsingh.in protects your account and data — and how to report a vulnerability.</p>
+        <p class="lead">{{ i18n.t('legal.securityLead') }}</p>
       </div>
     </section>
 
@@ -128,6 +171,39 @@ export class PrivacyPolicyPageComponent {
       <div class="container prose">
         <app-glance [items]="glance" />
 
+@if (i18n.isHindi()) {
+        <h2>हम आपकी सुरक्षा कैसे करते हैं</h2>
+        <ul>
+          <li><strong>एक ही पहचान सर्वर।</strong> हर ऐप के लिए साइन-इन केवल <code>id.keshavsingh.in</code> पर OAuth2 JWT और FIDO2 पासकी से होता है। ऐप्स आपका पासवर्ड कभी नहीं देखते।</li>
+          <li><strong>कम समय वाले टोकन।</strong> एक्सेस टोकन केवल मेमोरी में रहते हैं; बदलता रहने वाला रिफ़्रेश टोकन एक <code>HttpOnly</code>, <code>Secure</code> कुकी है, जिसे पेज की स्क्रिप्ट नहीं पढ़ सकतीं।</li>
+          <li><strong>एन्क्रिप्शन।</strong> सारा ट्रैफ़िक HTTPS (TLS 1.2+) पर चलता है। संपर्क संदेश और खाते के रिकॉर्ड एन्क्रिप्ट करके रखे जाते हैं।</li>
+          <li><strong>कम से कम डेटा।</strong> इस साइट के लिए किसी खाते की ज़रूरत नहीं है। कैलकुलेटर पूरी तरह आपके ब्राउज़र में चलते हैं।</li>
+        </ul>
+
+        <h2>सुरक्षा कमज़ोरी की रिपोर्ट करें</h2>
+        <p>
+          किसी <code>*.keshavsingh.in</code> साइट या ऐप में कोई सुरक्षा समस्या मिली? कृपया
+          <a href="mailto:keshavsingh4522@gmail.com?subject=Security%20report">keshavsingh4522&#64;gmail.com</a>
+          पर <em>“Security report”</em> विषय के साथ ईमेल करें, जिसमें समस्या दोहराने के चरण और प्रभावित URL हों। मशीन से पढ़ने योग्य जानकारी
+          <a href="/.well-known/security.txt">/.well-known/security.txt</a> में है।
+        </p>
+        <h3>हमारा वादा</h3>
+        <ul>
+          <li>हम रिपोर्ट मिलने की पुष्टि करते हैं और समस्या ठीक होने तक आपको जानकारी देते रहते हैं।</li>
+          <li>इस नीति का पालन करने वाले नेकनीयत शोध के ख़िलाफ़ हम कोई कार्रवाई नहीं करेंगे।</li>
+          <li>आपकी अनुमति से, सुधार जारी होने के बाद हम आपको श्रेय देते हैं।</li>
+        </ul>
+        <h3>कृपया ऐसा न करें</h3>
+        <ul>
+          <li>दूसरों का डेटा देखना, बदलना या हटाना — अपने ख़ुद के परीक्षण खाते इस्तेमाल करें।</li>
+          <li>डिनायल-ऑफ़-सर्विस, स्पैम या सोशल-इंजीनियरिंग परीक्षण।</li>
+          <li>समस्या ठीक होने से पहले उसे सार्वजनिक करना।</li>
+        </ul>
+
+        <div class="callout">
+          गोपनीयता से जुड़ा अनुरोध है? <a routerLink="/privacy-policy">गोपनीयता नीति</a> देखें या <a routerLink="/data-deletion">अपना डेटा हटाएँ</a>।
+        </div>
+        } @else {
         <h2>How We Protect You</h2>
         <ul>
           <li><strong>One identity server.</strong> Sign-in for every app happens only at <code>id.keshavsingh.in</code> using OAuth2 JWTs and FIDO2 passkeys. Apps never see your password.</li>
@@ -159,6 +235,7 @@ export class PrivacyPolicyPageComponent {
         <div class="callout">
           Privacy request instead? See the <a routerLink="/privacy-policy">Privacy Policy</a> or <a routerLink="/data-deletion">delete your data</a>.
         </div>
+        }
       </div>
     </section>
   `,
@@ -175,15 +252,27 @@ export class SecurityPageComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Terms &amp; Conditions</span></nav>
-        <span class="eyebrow">Legal &amp; Compliance</span>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('pages.termsTitle') }}</span></nav>
+        <span class="eyebrow">{{ i18n.t('legal.eyebrow') }}</span>
         <h1>{{ i18n.t('pages.termsTitle') }}</h1>
-        <p class="lead">Guidelines governing fair use of keshavsingh.in calculators, app pages, and connected web applications.</p>
+        <p class="lead">{{ i18n.t('legal.termsLead') }}</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container prose">
+@if (i18n.isHindi()) {
+        <p class="callout">{{ i18n.t('legal.hiNote') }}</p>
+        <h2>1. स्वीकार्य उपयोग</h2>
+        <p>keshavsingh.in के इंटरैक्टिव कैलकुलेटर, ऐप पेज और क्रिएटर सामग्री जानकारी, शिक्षा और कामकाज में सुविधा के लिए हैं। स्वचालित स्क्रैपिंग, ट्रैफ़िक का दुरुपयोग, या साइन-इन वाले SSO एंडपॉइंट को टटोलना मना है।</p>
+        <h2>2. बौद्धिक संपदा</h2>
+        <p>मौलिक लिखित सामग्री, पेज का डिज़ाइन, 3D एनिमेशन सीरीज़ और प्लेटफ़ॉर्म की ब्रांडिंग केशव सिंह की है, जब तक कि वह GitHub पर MIT जैसे किसी ओपन-सोर्स लाइसेंस के तहत साफ़ तौर पर न दी गई हो।</p>
+        <h2>3. दूसरे सबडोमेन और तृतीय-पक्ष लिंक</h2>
+        <p>साथी प्लेटफ़ॉर्म (जैसे studio, panchang, pratiyogita, portfolio) के लिंक साझा सुरक्षा नियमों के अधीन रहते हैं; बाहरी तृतीय-पक्ष प्लेटफ़ॉर्म (जैसे YouTube या GitHub) अपनी-अपनी सेवा शर्तों का पालन करते हैं।</p>
+        <h2>4. कोई गारंटी नहीं</h2>
+        <p>सभी कैलकुलेटर और ऐप की जानकारी "जैसी है वैसी" दी जाती है, किसी ख़ास कमाई, परीक्षा परिणाम या लगातार उपलब्धता की कोई गारंटी के बिना।</p>
+        <p>अनुमति या लाइसेंस से जुड़े सवालों के लिए <a routerLink="/contact">हमसे संपर्क करें</a>।</p>
+        } @else {
         <h2>1. Acceptable Use</h2>
         <p>Interactive calculators, app pages, and creator showcases on keshavsingh.in are provided for informational, educational, and productivity use. Automated scraping, abusive traffic bursts, or probing authenticated SSO endpoints is prohibited.</p>
         <h2>2. Intellectual Property</h2>
@@ -193,6 +282,7 @@ export class SecurityPageComponent {
         <h2>4. No Warranty</h2>
         <p>All calculators and app information are supplied "as is" without express or implied guarantees of specific revenue, exam outcomes, or uptime.</p>
         <p><a routerLink="/contact">Contact us</a> with questions regarding permissions or licensing.</p>
+        }
       </div>
     </section>
   `,
@@ -208,18 +298,35 @@ export class TermsPageComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Cookie Policy</span></nav>
-        <span class="eyebrow">Legal &amp; Compliance</span>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('footer.cookies') }}</span></nav>
+        <span class="eyebrow">{{ i18n.t('legal.eyebrow') }}</span>
         <h1>{{ i18n.t('pages.cookiesTitle') }}</h1>
-        <p class="lead">Transparent explanation of strictly functional preferences, analytics, and Google AdSense cookies.</p>
+        <p class="lead">{{ i18n.t('legal.cookiesLead') }}</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container prose">
+@if (i18n.isHindi()) {
+        <h2>किस तरह की कुकीज़/स्टोरेज</h2>
+        <ul>
+          <li><strong>ज़रूरी प्राथमिकताएँ:</strong> लाइट/डार्क थीम (<code>ks_hub_theme</code>), आपकी कुकी सहमति (<code>ks_hub_consent</code>) और भाषा की पसंद (<code>ks_lang</code>, <code>ks_hub_lang</code>) ब्राउज़र में सहेजी जाती है।</li>
+          <li><strong>विज़िट गिनती (आपकी सहमति पर):</strong> हल्के विज़िट काउंटर (पेज का रास्ता और रेफ़रर, कोई पहचान नहीं), जो केवल <em>सभी स्वीकारें</em> चुनने के बाद भेजे जाते हैं।</li>
+          <li><strong>विज्ञापन (Google AdSense):</strong> सहमति लागू होने पर संदर्भ आधारित या व्यक्तिगत विज्ञापन सुरक्षित रूप से दिखाने के लिए Google द्वारा उपयोग की जाने वाली कुकीज़।</li>
+        </ul>
+
+        <div class="card">
+          <h3>अपनी प्राथमिकता बदलें</h3>
+          <p>अभी सहेजी गई सहमति: <strong>{{ currentConsent() }}</strong></p>
+          <div class="pill-bar">
+            <button type="button" class="btn btn-primary btn-sm" (click)="setConsent('accepted')">{{ i18n.t('consent.accept') }}</button>
+            <button type="button" class="btn btn-outline btn-sm" (click)="setConsent('essential')">{{ i18n.t('consent.essential') }}</button>
+          </div>
+        </div>
+        } @else {
         <h2>Categories Used</h2>
         <ul>
-          <li><strong>Essential Preferences:</strong> Stores light/dark theme choice (<code>ks_hub_theme</code>) and your cookie consent choice (<code>ks_hub_consent</code>) locally in browser storage.</li>
+          <li><strong>Essential Preferences:</strong> Stores light/dark theme choice (<code>ks_hub_theme</code>), your cookie consent choice (<code>ks_hub_consent</code>) and your language choice (<code>ks_lang</code>, <code>ks_hub_lang</code>) in your browser.</li>
           <li><strong>Analytics Telemetry (opt-in):</strong> Lightweight visit counters (page path and referrer, no identifiers) sent only after you choose <em>Accept all</em>.</li>
           <li><strong>Advertising (Google AdSense):</strong> Cookies used by Google to serve contextual or personalized ads safely when consent applies.</li>
         </ul>
@@ -232,6 +339,7 @@ export class TermsPageComponent {
             <button type="button" class="btn btn-outline btn-sm" (click)="setConsent('essential')">Essential Only</button>
           </div>
         </div>
+        }
       </div>
     </section>
   `,
@@ -241,7 +349,7 @@ export class CookiePolicyPageComponent {
   private readonly consent = inject(ConsentService);
   readonly currentConsent = computed(() => {
     const c = this.consent.choice();
-    return c === 'accepted' ? 'Accepted (analytics + personalised ads)' : c === 'essential' ? 'Essential only' : 'Not set yet';
+    return this.i18n.t(c === 'accepted' ? 'legal.consentAccepted' : c === 'essential' ? 'legal.consentEssential' : 'legal.consentUnset');
   });
 
   setConsent(val: ConsentChoice): void {
@@ -256,21 +364,30 @@ export class CookiePolicyPageComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">Home</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Disclaimer</span></nav>
-        <span class="eyebrow">Legal &amp; Compliance</span>
-        <h1>General &amp; Calculator Disclaimer</h1>
-        <p class="lead">Important scope disclosures for creator earnings estimates and calendar calculations.</p>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('footer.disclaimer') }}</span></nav>
+        <span class="eyebrow">{{ i18n.t('legal.eyebrow') }}</span>
+        <h1>{{ i18n.t('legal.disclaimerTitle') }}</h1>
+        <p class="lead">{{ i18n.t('legal.disclaimerLead') }}</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container prose">
+@if (i18n.isHindi()) {
+        <h2>क्रिएटर कमाई के अनुमान</h2>
+        <p>YouTube कमाई अनुमानक और शॉर्ट्स पेसिंग प्लानर के नतीजे केवल योजना बनाने के लिए गणितीय अनुमान हैं। असली विज्ञापन भुगतान दर्शकों के क्षेत्र, मौसमी विज्ञापन बजट और प्लेटफ़ॉर्म की नीतियों के अनुसार बदलते रहते हैं।</p>
+        <h2>वैदिक कैलेंडर और खगोलीय सूचना</h2>
+        <p>वैदिक मुहूर्त और काल का समय सटीक भौगोलिक स्थिति और अवलोकन की परंपराओं पर बहुत निर्भर करता है। धार्मिक अनुष्ठानों के लिए <a href="https://panchang.keshavsingh.in" target="_blank" rel="noopener noreferrer">panchang.keshavsingh.in</a> पर स्थानीय गणना देखें और अपने क्षेत्र के पंडित जी से सलाह लें।</p>
+        <h2>बाहरी लिंक की नीति</h2>
+        <p>keshavsingh.in और हमारे YouTube विवरणों में साझा हर बाहरी लिंक जाँचा जाता है, ताकि उसमें कोई मैलवेयर, धोखे वाला रीडायरेक्ट या बिना अनुमति कॉपीराइट सामग्री न हो।</p>
+        } @else {
         <h2>Creator Revenue Estimates</h2>
         <p>Outputs from the YouTube Earnings Estimator and Shorts Pacing Planner are mathematical simulations for planning only. Real-world ad payouts fluctuate based on audience geography, seasonal advertiser budgets, and platform policies.</p>
         <h2>Vedic Calendar &amp; Astronomical Notice</h2>
         <p>Vedic Muhurat and Kaal windows depend closely on exact geographic coordinates and observational traditions. Consult local planetary longitude views on <a href="https://panchang.keshavsingh.in" target="_blank" rel="noopener noreferrer">panchang.keshavsingh.in</a> and regional priests for religious ceremonies.</p>
         <h2>External Links Policy Compliance</h2>
         <p>Every outbound link shared inside keshavsingh.in and our companion YouTube descriptions is reviewed to ensure no malware, deceptive redirects, or unauthorized copyright distribution exist.</p>
+        }
       </div>
     </section>
   `,
@@ -286,61 +403,61 @@ export class DisclaimerPageComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Sitemap</span></nav>
-        <span class="eyebrow">Directory</span>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('footer.sitemap') }}</span></nav>
+        <span class="eyebrow">{{ i18n.t('legal.dirEyebrow') }}</span>
         <h1>{{ i18n.t('pages.sitemapTitle') }}</h1>
-        <p class="lead">Every public calculator, app page, and policy route hosted on keshavsingh.in.</p>
+        <p class="lead">{{ i18n.t('legal.sitemapLead') }}</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container grid-2">
         <div class="card">
-          <h2>Primary Hub Sections</h2>
+          <h2>{{ i18n.t('legal.smPrimary') }}</h2>
           <ul>
-            <li><a routerLink="/">Home Overview</a></li>
-            <li><a routerLink="/apps">All 7 Apps</a></li>
-            <li><a routerLink="/tools">Interactive Tools Hub</a></li>
-            <li><a routerLink="/creators">Creator Channels &amp; Video Series</a></li>
-            <li><a routerLink="/plans">Plans &amp; Membership Tiers</a></li>
-            <li><a routerLink="/roadmap">2026–2027 Public Roadmap</a></li>
-            <li><a routerLink="/interact">How to Interact</a></li>
-            <li><a routerLink="/about">About Keshav</a></li>
-            <li><a routerLink="/contact">Contact Support</a></li>
+            <li><a routerLink="/">{{ i18n.t('legal.smHome') }}</a></li>
+            <li><a routerLink="/apps">{{ i18n.t('legal.smApps') }}</a></li>
+            <li><a routerLink="/tools">{{ i18n.t('legal.smTools') }}</a></li>
+            <li><a routerLink="/creators">{{ i18n.t('legal.smCreators') }}</a></li>
+            <li><a routerLink="/plans">{{ i18n.t('legal.smPlans') }}</a></li>
+            <li><a routerLink="/roadmap">{{ i18n.t('legal.smRoadmap') }}</a></li>
+            <li><a routerLink="/interact">{{ i18n.t('sections.howToInteract') }}</a></li>
+            <li><a routerLink="/about">{{ i18n.t('legal.smAbout') }}</a></li>
+            <li><a routerLink="/contact">{{ i18n.t('statusPage.support') }}</a></li>
           </ul>
 
-          <h2>Legal &amp; Compliance</h2>
+          <h2>{{ i18n.t('legal.eyebrow') }}</h2>
           <ul>
-            <li><a routerLink="/privacy-policy">Privacy Policy (AdSense + FamSphere)</a></li>
-            <li><a routerLink="/terms">Terms &amp; Conditions</a></li>
-            <li><a routerLink="/cookie-policy">Cookie Policy</a></li>
-            <li><a routerLink="/disclaimer">Disclaimer</a></li>
-            <li><a routerLink="/security">Security &amp; Responsible Disclosure</a></li>
-            <li><a routerLink="/data-deletion">Account &amp; Data Deletion</a></li>
+            <li><a routerLink="/privacy-policy">{{ i18n.t('legal.smPrivacy') }}</a></li>
+            <li><a routerLink="/terms">{{ i18n.t('pages.termsTitle') }}</a></li>
+            <li><a routerLink="/cookie-policy">{{ i18n.t('footer.cookies') }}</a></li>
+            <li><a routerLink="/disclaimer">{{ i18n.t('footer.disclaimer') }}</a></li>
+            <li><a routerLink="/security">{{ i18n.t('legal.smSecurity') }}</a></li>
+            <li><a routerLink="/data-deletion">{{ i18n.t('legal.smDeletion') }}</a></li>
           </ul>
         </div>
 
         <div class="card">
-          <h2>Interactive Calculators</h2>
+          <h2>{{ i18n.t('legal.smCalcs') }}</h2>
           <ul>
             @for (t of tools; track t.slug) {
-              <li><a [routerLink]="['/tools', t.slug]">{{ t.title }}</a></li>
+              <li><a [routerLink]="['/tools', t.slug]">{{ i18n.t('items.tools.' + t.slug + '.title', t.title) }}</a></li>
             }
           </ul>
 
-          <h2>Apps</h2>
+          <h2>{{ i18n.t('nav.apps') }}</h2>
           <ul>
             @for (a of apps; track a.slug) {
-              <li><a [routerLink]="['/apps', a.slug]">{{ a.name }}</a></li>
+              <li><a [routerLink]="['/apps', a.slug]">{{ i18n.t('items.apps.' + a.slug + '.name', a.name) }}</a></li>
             }
           </ul>
 
-          <h2>Legacy &amp; Convenience Shortcuts</h2>
+          <h2>{{ i18n.t('legal.smLegacy') }}</h2>
           <ul>
-            <li><a routerLink="/privacy">/privacy</a> (FamSphere Google Play URL &rarr; Privacy Policy)</li>
-            <li><a routerLink="/resume">/resume</a> (Portfolio CV bridge &rarr; portfolio.keshavsingh.in)</li>
-            <li><a routerLink="/data-deletion">/data-deletion</a> (Account &amp; Data Deletion Instructions)</li>
-            <li><a routerLink="/robots">/robots</a> (Crawler Directives Overview)</li>
+            <li><a routerLink="/privacy">/privacy</a> ({{ i18n.t('legal.smL1') }})</li>
+            <li><a routerLink="/resume">/resume</a> ({{ i18n.t('legal.smL2') }})</li>
+            <li><a routerLink="/data-deletion">/data-deletion</a> ({{ i18n.t('legal.deletionTitle') }})</li>
+            <li><a routerLink="/robots">/robots</a> ({{ i18n.t('legal.smL4') }})</li>
           </ul>
         </div>
       </div>
@@ -360,10 +477,10 @@ export class SitemapPageComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Robots Directives</span></nav>
-        <span class="eyebrow">Crawler Access</span>
-        <h1>Robots.txt Directives</h1>
-        <p class="lead">Human-readable overview of crawler permissions matching /robots.txt for keshavsingh.in.</p>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('legal.robotsCrumb') }}</span></nav>
+        <span class="eyebrow">{{ i18n.t('legal.robotsEyebrow') }}</span>
+        <h1>{{ i18n.t('legal.robotsTitle') }}</h1>
+        <p class="lead">{{ i18n.t('legal.robotsLead') }}</p>
       </div>
     </section>
     <section class="section">
@@ -372,7 +489,7 @@ export class SitemapPageComponent {
 Allow: /
 
 Sitemap: https://keshavsingh.in/sitemap.xml</pre>
-        <p>All public calculators, app pages, and policy documents are open to search indexing. See the full <a routerLink="/sitemap">HTML Sitemap</a> or raw <a href="/sitemap.xml">sitemap.xml</a>.</p>
+        <p>{{ i18n.t('legal.robots1') }} <a routerLink="/sitemap">{{ i18n.t('legal.robotsHtml') }}</a> {{ i18n.t('legal.robots2') }} <a href="/sitemap.xml">sitemap.xml</a>.</p>
       </div>
     </section>
   `,
@@ -388,18 +505,25 @@ export class RobotsPageComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <a routerLink="/privacy-policy">Privacy</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Data Deletion</span></nav>
-        <span class="eyebrow">Privacy Rights</span>
-        <h1>Account &amp; Data Deletion Instructions</h1>
-        <p class="lead">How to delete Central SSO profile records, FamSphere mobile data, or submitted Contact messages.</p>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <a routerLink="/privacy-policy">{{ i18n.t('legal.privacyCrumb') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('footer.dataDeletion') }}</span></nav>
+        <span class="eyebrow">{{ i18n.t('legal.rightsEyebrow') }}</span>
+        <h1>{{ i18n.t('legal.deletionTitle') }}</h1>
+        <p class="lead">{{ i18n.t('legal.deletionLead') }}</p>
       </div>
     </section>
     <section class="section">
       <div class="container prose">
+@if (i18n.isHindi()) {
+        <h2>1. इकोसिस्टम खाते (id.keshavsingh.in / admin.keshavsingh.in)</h2>
+        <p>साइन-इन किए उपयोगकर्ता जुड़े हुए सेशन देख सकते हैं, पासकी हटा सकते हैं, AnimStudio सेटिंग में YouTube OAuth टोकन हटा सकते हैं, या केंद्रीय एडमिन डैशबोर्ड से सीधे खाता हटाने का अनुरोध भेज सकते हैं।</p>
+        <h2>2. FamSphere मोबाइल ऐप और संपर्क संदेश</h2>
+        <p>FamSphere अनइंस्टॉल करते ही फ़ोन पर सहेजा डेटा तुरंत हट जाता है। हमारे सर्वर पर एन्क्रिप्ट करके रखे परिवार के रिकॉर्ड या संपर्क फ़ॉर्म के संदेश हटवाने के लिए <a href="mailto:keshavsingh4522@gmail.com">keshavsingh4522&#64;gmail.com</a> पर लिखें, या हमारे <a routerLink="/contact">संपर्क फ़ॉर्म</a> में "गोपनीयता अनुरोध" विषय चुनें।</p>
+        } @else {
         <h2>1. Ecosystem Accounts (id.keshavsingh.in / admin.keshavsingh.in)</h2>
         <p>Authenticated users can review connected sessions, revoke passkeys, disconnect YouTube OAuth tokens inside AnimStudio Settings, or submit an account deletion ticket directly in the central Admin dashboard.</p>
         <h2>2. FamSphere Mobile App &amp; Contact Messages</h2>
         <p>Uninstalling FamSphere removes local on-device caches immediately. To purge any stored family circle records or contact form inquiries encrypted on our server, write to <a href="mailto:keshavsingh4522@gmail.com">keshavsingh4522&#64;gmail.com</a> or use our <a routerLink="/contact">Contact Form</a> selecting "Privacy / Data Deletion Request".</p>
+        }
       </div>
     </section>
   `,
@@ -415,20 +539,20 @@ export class DataDeletionPageComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Resume</span></nav>
-        <span class="eyebrow">Dedicated Portfolio Subdomain</span>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('legal.resumeCrumb') }}</span></nav>
+        <span class="eyebrow">{{ i18n.t('legal.resumeEyebrow') }}</span>
         <h1>{{ i18n.t('pages.resumeTitle') }}</h1>
-        <p class="lead">Keshav’s career timeline, skills, projects, and printable PDF CV now live on portfolio.keshavsingh.in.</p>
+        <p class="lead">{{ i18n.t('legal.resumeLead') }}</p>
       </div>
     </section>
     <section class="section">
       <div class="container prose card">
-        <h2>Why This Moved to portfolio.keshavsingh.in</h2>
-        <p>We separated Keshav Singh’s personal hiring CV from the main keshavsingh.in domain so recruiters enjoy a focused distraction-free experience while keshavsingh.in stays focused on Keshav and the apps he builds for families, students, schools, and creators.</p>
+        <h2>{{ i18n.t('legal.resumeWhy') }}</h2>
+        <p>{{ i18n.t('legal.resumeText') }}</p>
         <div class="pill-bar" style="margin-top: 1rem;">
-          <a href="https://portfolio.keshavsingh.in/resume" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Full Resume &amp; PDF CV &#8599;</a>
-          <a href="https://portfolio.keshavsingh.in" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open portfolio.keshavsingh.in &#8599;</a>
-          <a routerLink="/" class="btn btn-outline">Explore Ecosystem Hub</a>
+          <a href="https://portfolio.keshavsingh.in/resume" target="_blank" rel="noopener noreferrer" class="btn btn-primary">{{ i18n.t('legal.resumeBtn1') }}</a>
+          <a href="https://portfolio.keshavsingh.in" target="_blank" rel="noopener noreferrer" class="btn btn-outline">{{ i18n.t('legal.resumeBtn2') }}</a>
+          <a routerLink="/" class="btn btn-outline">{{ i18n.t('legal.resumeBtn3') }}</a>
         </div>
       </div>
     </section>
@@ -446,13 +570,13 @@ export class ResumeBridgePageComponent {
     <section class="section">
       <div class="container nf">
         <span class="nf-code gradient-text">404</span>
-        <h1>This page wandered off</h1>
-        <p class="lead">Try one of these instead — or press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search.</p>
+        <h1>{{ i18n.t('legal.nfTitle') }}</h1>
+        <p class="lead">{{ i18n.t('legal.nf1') }} <kbd>Ctrl</kbd> + <kbd>K</kbd> {{ i18n.t('legal.nf2') }}</p>
         <div class="cta-row nf-actions">
-          <a routerLink="/" class="btn btn-primary"><app-icon name="arrow" [size]="16" /> Home</a>
-          <a routerLink="/apps" class="btn btn-outline"><app-icon name="sparkles" [size]="16" /> Apps</a>
-          <a routerLink="/tools" class="btn btn-outline"><app-icon name="calculator" [size]="16" /> Tools</a>
-          <a routerLink="/sitemap" class="btn btn-outline"><app-icon name="globe" [size]="16" /> Sitemap</a>
+          <a routerLink="/" class="btn btn-primary"><app-icon name="arrow" [size]="16" /> {{ i18n.t('nav.home') }}</a>
+          <a routerLink="/apps" class="btn btn-outline"><app-icon name="sparkles" [size]="16" /> {{ i18n.t('nav.apps') }}</a>
+          <a routerLink="/tools" class="btn btn-outline"><app-icon name="calculator" [size]="16" /> {{ i18n.t('nav.tools') }}</a>
+          <a routerLink="/sitemap" class="btn btn-outline"><app-icon name="globe" [size]="16" /> {{ i18n.t('footer.sitemap') }}</a>
         </div>
       </div>
     </section>
@@ -465,4 +589,6 @@ export class ResumeBridgePageComponent {
     kbd { font-family: inherit; font-size: 0.8em; padding: 0.1rem 0.4rem; border: 1px solid var(--border); border-radius: 6px; }
   `,
 })
-export class NotFoundPageComponent {}
+export class NotFoundPageComponent {
+  readonly i18n = inject(I18nHubService);
+}

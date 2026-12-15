@@ -1,5 +1,6 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { I18nHubService } from '../../services/i18n-hub.service';
 import { GeoTier, NicheTier, calculateYouTubeEarnings } from '../../utils/tools-math';
 import { IconComponent } from '../icon.component';
 
@@ -10,32 +11,32 @@ import { IconComponent } from '../icon.component';
   template: `
     <div class="card widget">
       <span class="icon-chip" style="background: linear-gradient(135deg, #dc2626, #f97316)"><app-icon name="youtube" [size]="22" /></span>
-      <h3>What could your YouTube channel earn?</h3>
-      <p class="muted">Drag the sliders. It's a rough estimate based on typical ad rates for Indian and global viewers.</p>
+      <h3>{{ i18n.t('earnings.title') }}</h3>
+      <p class="muted">{{ i18n.t('earnings.sub') }}</p>
 
       <label class="slider">
-        <span>Long videos: <strong>{{ fmt(longViews()) }}</strong> views / month</span>
-        <input type="range" min="0" max="1000000" step="5000" [value]="longViews()" (input)="longViews.set(num($event))" aria-label="Monthly long-video views" />
+        <span>{{ i18n.t('earnings.long') }} <strong>{{ fmt(longViews()) }}</strong> {{ i18n.t('earnings.perMonth') }}</span>
+        <input type="range" min="0" max="1000000" step="5000" [value]="longViews()" (input)="longViews.set(num($event))" [attr.aria-label]="i18n.t('earnings.longAria')" />
       </label>
       <label class="slider">
-        <span>Shorts: <strong>{{ fmt(shortsViews()) }}</strong> views / month</span>
-        <input type="range" min="0" max="10000000" step="50000" [value]="shortsViews()" (input)="shortsViews.set(num($event))" aria-label="Monthly Shorts views" />
+        <span>{{ i18n.t('earnings.shorts') }} <strong>{{ fmt(shortsViews()) }}</strong> {{ i18n.t('earnings.perMonth') }}</span>
+        <input type="range" min="0" max="10000000" step="50000" [value]="shortsViews()" (input)="shortsViews.set(num($event))" [attr.aria-label]="i18n.t('earnings.shortsAria')" />
       </label>
-      <div class="pills" role="group" aria-label="Where most viewers are">
+      <div class="pills" role="group" [attr.aria-label]="i18n.t('earnings.geoAria')">
         @for (g of geos; track g.id) {
-          <button type="button" class="pill-btn" [class.active]="geo() === g.id" [attr.aria-pressed]="geo() === g.id" (click)="geo.set(g.id)">{{ g.label }}</button>
+          <button type="button" class="pill-btn" [class.active]="geo() === g.id" [attr.aria-pressed]="geo() === g.id" (click)="geo.set(g.id)">{{ i18n.t(g.key) }}</button>
         }
       </div>
 
       <div class="out">
-        <div><span>Per month</span><strong>₹{{ fmt(result().totalCombinedInr) }}</strong></div>
+        <div><span>{{ i18n.t('earnings.monthly') }}</span><strong>{{ rupees(result().totalCombinedInr) }}</strong></div>
         <div class="bars" aria-hidden="true">
           <div class="b long" [style.flex-grow]="result().longRevenueUsd || 0.0001"></div>
           <div class="b shorts" [style.flex-grow]="result().shortsRevenueUsd || 0.0001"></div>
         </div>
-        <small class="muted"><span class="dot long"></span>Long videos ₹{{ fmt(inr(result().longRevenueUsd)) }} · <span class="dot shorts"></span>Shorts ₹{{ fmt(inr(result().shortsRevenueUsd)) }}</small>
+        <small class="muted"><span class="dot long"></span>{{ i18n.t('earnings.longShort') }} {{ rupees(inr(result().longRevenueUsd)) }} · <span class="dot shorts"></span>{{ i18n.t('earnings.shortsShort') }} {{ rupees(inr(result().shortsRevenueUsd)) }}</small>
       </div>
-      <a routerLink="/tools/youtube-earnings-estimator" class="more">More detail in the full estimator <app-icon name="arrow" [size]="14" /></a>
+      <a routerLink="/tools/youtube-earnings-estimator" class="more">{{ i18n.t('earnings.more') }} <app-icon name="arrow" [size]="14" /></a>
     </div>
   `,
   styles: `
@@ -57,10 +58,11 @@ import { IconComponent } from '../icon.component';
   `,
 })
 export class EarningsSliderComponent {
-  readonly geos: { id: GeoTier; label: string }[] = [
-    { id: 'india', label: 'Mostly India' },
-    { id: 'mixed', label: 'Mixed' },
-    { id: 'international', label: 'Mostly abroad' },
+  readonly i18n = inject(I18nHubService);
+  readonly geos: { id: GeoTier; key: string }[] = [
+    { id: 'india', key: 'earnings.geoIndia' },
+    { id: 'mixed', key: 'earnings.geoMixed' },
+    { id: 'international', key: 'earnings.geoAbroad' },
   ];
   readonly longViews = signal(50000);
   readonly shortsViews = signal(500000);
@@ -89,6 +91,10 @@ export class EarningsSliderComponent {
   }
 
   fmt(n: number): string {
-    return n.toLocaleString('en-IN');
+    return this.i18n.num(n);
+  }
+
+  rupees(n: number): string {
+    return this.i18n.num(n, { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
   }
 }

@@ -38,16 +38,14 @@ import { IconComponent } from '../../ui/icon.component';
         </div>
 
         <div class="prose tools-editorial">
-          <h2>How these calculators work</h2>
-          <p>
-            Every calculator here runs right inside your browser. You don't need an account, and nothing you type is sent anywhere or saved.
-          </p>
+          <h2>{{ i18n.t('toolsPage.howTitle') }}</h2>
+          <p>{{ i18n.t('toolsPage.howText') }}</p>
           <ul>
-            <li><strong>For the Hindu calendar:</strong> work out Rahu Kaal, Yamaganda, Gulika and Abhijit Muhurat from your own sunrise and sunset, and see how tithi, nakshatra, yoga and karana come from the positions of the Sun and Moon.</li>
-            <li><strong>For YouTube creators:</strong> estimate what long videos and Shorts could earn for Indian or international viewers, and plan the pacing of a Short so the opening hook lands in the first few seconds.</li>
+            <li><strong>{{ i18n.t('toolsPage.calendarLabel') }}</strong> {{ i18n.t('toolsPage.calendarText') }}</li>
+            <li><strong>{{ i18n.t('toolsPage.creatorsLabel') }}</strong> {{ i18n.t('toolsPage.creatorsText') }}</li>
           </ul>
           <p>
-            Each calculator page explains its steps, shows a worked example and answers common questions. For the full daily Panchang, open my <a href="https://panchang.keshavsingh.in" target="_blank" rel="noopener noreferrer">Panchang app</a>.
+            {{ i18n.t('toolsPage.eachPage') }} <a href="https://panchang.keshavsingh.in" target="_blank" rel="noopener noreferrer">{{ i18n.t('toolsPage.panchangApp') }}</a>{{ i18n.t('toolsPage.eachPageEnd') }}
           </p>
         </div>
       </div>

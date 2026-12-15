@@ -184,7 +184,7 @@ export const HUB_TOOLS: HubToolMeta[] = [
     methodology: [
       'Daytime duration Dinamana = Sunset - Sunrise is divided into 8 equal planetary segments (Ashtama Bhaga). Each weekday maps Rahu, Yamaganda, and Gulika to classical Vedic slice indices.',
       'Rahu Kaal weekday slice sequence (Sun..Sat) follows [8, 2, 7, 5, 6, 4, 3]—the source behind the traditional mnemonic "Mother Saw Father WearingThe Turban Suddenly".',
-      'Abhijit Muhurat spans the 8th of 15 daytime Muhurtas (Dinamana / 15), centered symmetrically on local真 solar noon (Madhyahna), with traditional Wednesday avoidance noted explicitly.',
+      'Abhijit Muhurat spans the 8th of 15 daytime Muhurtas (Dinamana / 15), centered symmetrically on local true solar noon (Madhyahna), with traditional Wednesday avoidance noted explicitly.',
       'Vikram Samvat offsets Gregorian years by +57 post-Chaitra Shukla Pratipada (+56 earlier in Jan–March); Shaka Samvat offsets by -78 (-79 pre-Chaitra).',
     ],
     workedExample: {

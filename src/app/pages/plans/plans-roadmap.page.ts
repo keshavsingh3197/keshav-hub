@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MEMBERSHIP_PLANS, ROADMAP_MILESTONES } from '../../data/creators-plans.catalog';
+import { localizeMilestone, localizePlan } from '../../data/creators-plans.catalog.hi';
 import { I18nHubService } from '../../services/i18n-hub.service';
 import { IconComponent } from '../../ui/icon.component';
 
@@ -14,16 +15,14 @@ import { IconComponent } from '../../ui/icon.component';
         <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('nav.plans') }}</span></nav>
         <span class="eyebrow">{{ i18n.t('sections.plansEyebrow') }}</span>
         <h1>{{ i18n.t('pages.plansTitle') }}</h1>
-        <p class="lead">
-          All public calculators, Vedic calendars, and app pages remain free forever. A single verified account unlocks saved multi-app workspaces, creator collaboration, and transparent tournament patronage.
-        </p>
+        <p class="lead">{{ i18n.t('plansPage.lead') }}</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
         <div class="grid-3 plans-grid">
-          @for (plan of plans; track plan.id) {
+          @for (plan of plans(); track plan.id) {
             <article class="card plan-card" [class.featured]="plan.highlighted" [attr.aria-labelledby]="'plan-' + plan.id">
               @if (plan.highlighted) {
                 <span class="ribbon">{{ i18n.t('ui.recommended') }}</span>
@@ -31,10 +30,10 @@ import { IconComponent } from '../../ui/icon.component';
               <span class="badge badge-accent">{{ plan.badge }}</span>
               <h2 [id]="'plan-' + plan.id">{{ plan.name }}</h2>
               <p class="price">{{ plan.priceLabel }}</p>
-              <p class="small"><strong>Ideal for:</strong> {{ plan.targetAudience }}</p>
+              <p class="small"><strong>{{ i18n.t('plansPage.idealFor') }}</strong> {{ plan.targetAudience }}</p>
               <p class="muted">{{ plan.description }}</p>
               <ul class="tick-list feat-list">
-                @for (f of plan.features; track f) {
+                @for (f of plan.features; track $index) {
                   <li>{{ f }}</li>
                 }
               </ul>
@@ -44,17 +43,17 @@ import { IconComponent } from '../../ui/icon.component';
         </div>
 
         <div class="prose">
-          <h2>How Membership &amp; Single Sign-On Work Together</h2>
+          <h2>{{ i18n.t('plansPage.ssoTitle') }}</h2>
           <p>
-            Unlike closed platforms that force separate paid subscriptions inside every sub-tool, membership across
-            <code>*.keshavsingh.in</code> centers on a single verified account managed via
+            {{ i18n.t('plansPage.sso1') }}
+            <code>*.keshavsingh.in</code> {{ i18n.t('plansPage.sso2') }}
             <a href="https://admin.keshavsingh.in" target="_blank" rel="noopener noreferrer">admin.keshavsingh.in</a>.
-            Because every resource server verifies the same central identity token, once an account request is reviewed, you keep access across AnimStudio AI workspaces, SocialPulse Analytics benchmarks, and Pratiyogita coordination.
+            {{ i18n.t('plansPage.sso3') }}
           </p>
           <p>
-            Ready to request an approved creator workspace, discuss a sponsored competition, or collaborate on video tools? Submit a direct request through our
-            <a routerLink="/contact" [queryParams]="{ topic: 'membership' }">Contact &amp; Membership Inquiry</a> page or explore the
-            <a routerLink="/roadmap">2026–2027 Product Roadmap</a>.
+            {{ i18n.t('plansPage.cta1') }}
+            <a routerLink="/contact" [queryParams]="{ topic: 'membership' }">{{ i18n.t('plansPage.ctaContact') }}</a> {{ i18n.t('plansPage.cta2') }}
+            <a routerLink="/roadmap">{{ i18n.t('plansPage.ctaRoadmap') }}</a>.
           </p>
         </div>
       </div>
@@ -75,7 +74,7 @@ import { IconComponent } from '../../ui/icon.component';
 })
 export class PlansPageComponent {
   readonly i18n = inject(I18nHubService);
-  readonly plans = MEMBERSHIP_PLANS;
+  readonly plans = computed(() => MEMBERSHIP_PLANS.map((p) => localizePlan(p, this.i18n.locale())));
 }
 
 @Component({
@@ -85,19 +84,17 @@ export class PlansPageComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <a routerLink="/plans">{{ i18n.t('nav.plans') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Roadmap</span></nav>
-        <span class="eyebrow">Public Product Roadmap</span>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <a routerLink="/plans">{{ i18n.t('nav.plans') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('plansPage.roadmapCrumb') }}</span></nav>
+        <span class="eyebrow">{{ i18n.t('plansPage.roadmapEyebrow') }}</span>
         <h1>{{ i18n.t('pages.roadmapTitle') }}</h1>
-        <p class="lead">
-          What’s coming next for the apps on keshavsingh.in, AnimStudio AI videos, bilingual channel launches, and community tournaments.
-        </p>
+        <p class="lead">{{ i18n.t('plansPage.roadmapLead') }}</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
         <ol class="timeline">
-          @for (m of milestones; track m.quarter) {
+          @for (m of milestones(); track $index) {
             <li class="tl-item" [class.shipped]="m.status === 'Shipped'" [class.progress]="m.status === 'In Progress'">
               <span class="tl-dot" aria-hidden="true">
                 @if (m.status === 'Shipped') { <app-icon name="check" [size]="14" /> }
@@ -108,7 +105,7 @@ export class PlansPageComponent {
                   <span class="badge"
                     [class.badge-success]="m.status === 'Shipped'"
                     [class.badge-accent]="m.status === 'In Progress'">
-                    {{ m.status }}
+                    {{ i18n.t(m.status === 'Shipped' ? 'plansPage.shipped' : 'plansPage.inProgress') }}
                   </span>
                   <span class="badge">{{ m.area }}</span>
                 </div>
@@ -120,10 +117,10 @@ export class PlansPageComponent {
         </ol>
         <div class="callout suggest-box">
           <div>
-            <strong>Have a feature request or bug report?</strong>
-            Suggest new Panchang calculators, 3D comedy archetypes, or Pratiyogita school tools directly via our feedback channel.
+            <strong>{{ i18n.t('plansPage.suggestTitle') }}</strong>
+            {{ i18n.t('plansPage.suggestText') }}
           </div>
-          <a routerLink="/contact" class="btn btn-primary btn-sm">Suggest a Feature</a>
+          <a routerLink="/contact" class="btn btn-primary btn-sm">{{ i18n.t('plansPage.suggestBtn') }}</a>
         </div>
       </div>
     </section>
@@ -147,7 +144,7 @@ export class PlansPageComponent {
 })
 export class RoadmapPageComponent {
   readonly i18n = inject(I18nHubService);
-  readonly milestones = ROADMAP_MILESTONES;
+  readonly milestones = computed(() => ROADMAP_MILESTONES.map((m, i) => localizeMilestone(m, i, this.i18n.locale())));
 }
 
 @Component({
@@ -157,12 +154,10 @@ export class RoadmapPageComponent {
   template: `
     <section class="page-header">
       <div class="container">
-        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Interact</span></nav>
-        <span class="eyebrow">Community &amp; Collaboration</span>
+        <nav class="breadcrumb" [attr.aria-label]="i18n.t('ui.breadcrumb', 'Breadcrumb')"><a routerLink="/">{{ i18n.t('nav.home') }}</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">{{ i18n.t('plansPage.interactCrumb') }}</span></nav>
+        <span class="eyebrow">{{ i18n.t('plansPage.interactEyebrow') }}</span>
         <h1>{{ i18n.t('pages.interactTitle') }}</h1>
-        <p class="lead">
-          Every way to connect with Keshav Singh and his apps safely—from live quiz participation and YouTube channels to direct messages.
-        </p>
+        <p class="lead">{{ i18n.t('plansPage.interactLead') }}</p>
       </div>
     </section>
 
@@ -170,24 +165,24 @@ export class RoadmapPageComponent {
       <div class="container">
         <div class="grid-3">
           <article class="card">
-            <span class="badge badge-accent">Live Community</span>
-            <h2>YouTube Livestream Quizzes</h2>
-            <p class="muted">Join live events on &#64;keshavsinghworld, &#64;OmkarShivBhakti, or &#64;KESHAV-ANIM-FF and verify quiz claims safely on Pratiyogita without exposing private tokens.</p>
-            <a href="https://pratiyogita.keshavsingh.in/winners" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Visit Quiz Winners &#8599;</a>
+            <span class="badge badge-accent">{{ i18n.t('plansPage.i1Badge') }}</span>
+            <h2>{{ i18n.t('plansPage.i1Title') }}</h2>
+            <p class="muted">{{ i18n.t('plansPage.i1Text') }}</p>
+            <a href="https://pratiyogita.keshavsingh.in/winners" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">{{ i18n.t('plansPage.i1Btn') }}</a>
           </article>
 
           <article class="card">
-            <span class="badge badge-accent">Watch &amp; Comment</span>
-            <h2>YouTube Channels</h2>
-            <p class="muted">Watch Pauranik kathas and Panchang explainers, 3D comedy Shorts, and behind-the-scenes app updates, and share your thoughts in the comments.</p>
-            <a routerLink="/creators" class="btn btn-outline btn-sm">See the Channels &rarr;</a>
+            <span class="badge badge-accent">{{ i18n.t('plansPage.i2Badge') }}</span>
+            <h2>{{ i18n.t('plansPage.i2Title') }}</h2>
+            <p class="muted">{{ i18n.t('plansPage.i2Text') }}</p>
+            <a routerLink="/creators" class="btn btn-outline btn-sm">{{ i18n.t('plansPage.i2Btn') }}</a>
           </article>
 
           <article class="card">
-            <span class="badge badge-accent">Direct Inquiry</span>
-            <h2>Creator Membership &amp; Collaborations</h2>
-            <p class="muted">Send partnership inquiries, request approved SSO studio access, or share feedback directly to our central Admin inbox.</p>
-            <a routerLink="/contact" class="btn btn-primary btn-sm">Message Directly &rarr;</a>
+            <span class="badge badge-accent">{{ i18n.t('plansPage.i3Badge') }}</span>
+            <h2>{{ i18n.t('plansPage.i3Title') }}</h2>
+            <p class="muted">{{ i18n.t('plansPage.i3Text') }}</p>
+            <a routerLink="/contact" class="btn btn-primary btn-sm">{{ i18n.t('plansPage.i3Btn') }}</a>
           </article>
         </div>
       </div>

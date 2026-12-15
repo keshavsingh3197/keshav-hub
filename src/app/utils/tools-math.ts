@@ -135,6 +135,8 @@ export interface PanchangKaalResult {
   yamaganda: string;
   gulikaKaal: string;
   abhijitMuhurat: string;
+  /** Clock window of Abhijit Muhurat, given even on Wednesday when it is traditionally avoided. */
+  abhijitWindow: string;
 }
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -181,6 +183,7 @@ export function calculatePanchangWindows(dateIso: string, sunriseHhMm: string, s
     rahuKaal: formatSlice(RAHU_SLICE[weekdayIndex]),
     yamaganda: formatSlice(YAMA_SLICE[weekdayIndex]),
     gulikaKaal: formatSlice(GULIKA_SLICE[weekdayIndex]),
+    abhijitWindow: `${minutesToClock(abhijitStart)} – ${minutesToClock(abhijitEnd)}`,
     abhijitMuhurat:
       weekdayIndex === 3
         ? `Avoided on Wednesday (Noon window: ${minutesToClock(abhijitStart)} – ${minutesToClock(abhijitEnd)})`

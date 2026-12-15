@@ -67,7 +67,8 @@
     "sitemap": "Sitemap",
     "cookieSettings": "Cookie settings",
     "madeIn": "Made in India",
-    "portfolio": "Portfolio & CV"
+    "portfolio": "Portfolio & CV",
+    "status": "System Status"
   },
   "pages": {
     "appsTitle": "My apps for families, students & creators",
@@ -159,7 +160,7 @@
   },
   "home": {
     "hero": {
-      "badge": "Free apps · English & हिन्दी",
+      "badge": "Free apps · English & Hindi",
       "hello": "Namaste, I'm Keshav",
       "title": "I build free apps for",
       "titleAccent": "families, students & creators",
@@ -174,17 +175,22 @@
       "apps": "Apps you can use",
       "tools": "Free calculators",
       "channels": "YouTube channels",
-      "langs": "Languages"
+      "langs": "Languages",
+      "label": "At a glance"
     },
     "today": {
       "eyebrow": "Today",
       "title": "Today's Panchang, live",
-      "sub": "Straight from my Panchang app. Pick your city to see your own sunrise, Rahu Kaal and good times of the day."
+      "sub": "Straight from my Panchang app. Pick your city to see your own sunrise, Rahu Kaal and good times of the day.",
+      "li1": "Tithi, paksha and the Hindu month",
+      "li2": "Sunrise and sunset for your city",
+      "li3": "Rahu Kaal and the day's Choghadiya"
     },
     "apps": {
       "eyebrow": "Built for you",
       "title": "Apps I made for real people",
-      "sub": "Pick who you are and jump straight in. Each one opens on its own website under keshavsingh.in."
+      "sub": "Pick who you are and jump straight in. Each one opens on its own website under keshavsingh.in.",
+      "whoAreYou": "Who are you?"
     },
     "play": {
       "eyebrow": "Try it right here",
@@ -237,6 +243,15 @@
       "title": "Have an idea, a question or a request?",
       "sub": "Tell me what would help your family, school or channel, and I may build it next.",
       "button": "Write to me"
+    },
+    "learn": {
+      "guideEyebrow": "Learn",
+      "guideText": "Tithi, nakshatra, Rahu Kaal and Choghadiya explained in plain words, with a moon you can move yourself.",
+      "guideGo": "Read the guide",
+      "festEyebrow": "Explore",
+      "festTitle": "Festivals through the year",
+      "festText": "Every major festival month by month: its tithi, what it celebrates and how families observe it, plus all 24 Ekadashis.",
+      "festGo": "See the festival calendar"
     }
   },
   "contact": {
@@ -283,5 +298,649 @@
     "rightAnswer": "Right answer",
     "toolNotFound": "That calculator doesn't exist (any more). Here are the ones that do.",
     "appNotFound": "This app page doesn't exist. Have a look at everything I've built instead."
+  },
+  "appsPage": {
+    "filterLabel": "Filter apps by who they are for",
+    "everyone": "Everyone",
+    "searchLabel": "Search apps",
+    "searchPlaceholder": "Search: Panchang, quiz, family, video...",
+    "countOne": "{n} app",
+    "countMany": "{n} apps",
+    "emptyTitle": "Nothing matches that search",
+    "emptyText": "Try a different word, or show every app.",
+    "showAll": "Show all apps",
+    "whyTitle": "Why I build these",
+    "whyText": "Each app started with a small, real need at home or in my community: checking the day's tithi before a puja, keeping the household accounts tidy, running a quiz for local schools, or making animated stories for my YouTube channels. They are free to use, and one sign-in works across all of them, so you don't need a new account for each one."
+  },
+  "appDetail": {
+    "forAudience": "For {audience}",
+    "tryCalculator": "Try the free calculator",
+    "whatItIs": "What it is",
+    "whoFor": "Who it's for:",
+    "whatYouCanDo": "What you can do",
+    "howItWorks": "How it works",
+    "privacy": "Your privacy",
+    "faqs": "Questions people ask",
+    "seeAll": "See all my apps",
+    "notFound": "App not found"
+  },
+  "audience": {
+    "all": "All",
+    "families": "Families",
+    "students": "Students & Schools",
+    "creators": "Creators",
+    "aboutMe": "About Me"
+  },
+  "seo": {
+    "home": {
+      "title": "Keshav Singh — Free Apps for Families, Students & Creators | keshavsingh.in",
+      "description": "Live Hindu Panchang for your city, a birth-tithi finder, festival quiz and free apps by Keshav Singh for families, students and YouTube creators, in English and Hindi."
+    },
+    "apps": {
+      "title": "My Apps for Families, Students & Creators | keshavsingh.in",
+      "description": "Seven free apps by Keshav Singh: Hindu Panchang, Ghar Ledger, FamSphere, Pratiyogita, AnimStudio AI, SocialPulse and his portfolio."
+    },
+    "tools": {
+      "title": "Free Panchang & YouTube Calculators | keshavsingh.in",
+      "description": "Free calculators that run in your browser: YouTube earnings estimator, Shorts pacing planner, Vikram Samvat & Rahu Kaal calculator, and Tithi & Nakshatra explorer."
+    },
+    "festivals": {
+      "title": "Hindu Festivals Through the Year — Tithi, Meaning & Traditions | keshavsingh.in",
+      "description": "Every major Hindu festival month by month: which tithi it falls on, what it celebrates, how families observe it, plus all 24 Ekadashis."
+    },
+    "panchang-guide": {
+      "title": "How to Read a Hindu Panchang — Tithi, Nakshatra, Rahu Kaal Explained | keshavsingh.in",
+      "description": "A plain-language guide to the five limbs of the Panchang, Shukla and Krishna Paksha, Rahu Kaal, Choghadiya and Vikram Samvat, with an interactive moon-phase explorer."
+    },
+    "creators": {
+      "title": "Creator Studios, 3D Animated Series & YouTube Channels | keshavsingh.in",
+      "description": "Discover official YouTube creator channels (@keshavsinghworld, @OmkarShivBhakti, @KESHAV-ANIM-FF), original 3D animations, and searchable video episodes."
+    },
+    "plans": {
+      "title": "Community Access, Creator Workspaces & Support | keshavsingh.in",
+      "description": "Compare open community access, Creator Studio Central SSO membership, and Pratiyogita tournament sponsorship."
+    },
+    "roadmap": {
+      "title": "What’s New Across My Apps | keshavsingh.in",
+      "description": "Shipped engineering releases and active development tracks across keshavsingh.in, AnimStudio AI, Hindu Panchang, and Pratiyogita."
+    },
+    "interact": {
+      "title": "How to Interact & Collaborate | keshavsingh.in",
+      "description": "Ways to join live stream quizzes, moderated technical blog comments, SSO creator access, and community feedback."
+    },
+    "about": {
+      "title": "About Keshav Singh — Why I Build Free Apps | keshavsingh.in",
+      "description": "Who Keshav Singh is, why he builds free apps for families, students and creators, and how to reach him."
+    },
+    "contact": {
+      "title": "Contact Keshav Singh & Ecosystem Support | keshavsingh.in",
+      "description": "Message Keshav Singh directly regarding technical feedback, creator memberships, sponsorships, or privacy requests."
+    },
+    "privacy-policy": {
+      "title": "Privacy Policy (AdSense, Central SSO & FamSphere) | keshavsingh.in",
+      "description": "Privacy policy covering keshavsingh.in, Google AdSense third-party advertising cookies, Central SSO, and FamSphere mobile permissions."
+    },
+    "privacy": {
+      "title": "Privacy Policy (AdSense & FamSphere) | keshavsingh.in",
+      "description": "Official Privacy Policy for keshavsingh.in and FamSphere Android/iOS mobile app (in.keshavsingh.famsphere)."
+    },
+    "terms": {
+      "title": "Terms & Conditions | keshavsingh.in",
+      "description": "Terms governing use of the calculators and connected apps across keshavsingh.in."
+    },
+    "terms-and-conditions": {
+      "title": "Terms & Conditions | keshavsingh.in",
+      "description": "Terms governing use of the calculators and connected apps across keshavsingh.in."
+    },
+    "cookie-policy": {
+      "title": "Cookie Policy & Consent Settings | keshavsingh.in",
+      "description": "Details on essential theme/consent preferences, telemetry, and advertising cookies on keshavsingh.in."
+    },
+    "cookies": {
+      "title": "Cookie Policy & Consent Settings | keshavsingh.in",
+      "description": "Details on essential theme/consent preferences, telemetry, and advertising cookies on keshavsingh.in."
+    },
+    "security": {
+      "title": "Security Architecture & Responsible Disclosure | keshavsingh.in",
+      "description": "How keshavsingh.in protects accounts with passkeys, HttpOnly sessions and TLS — and how to report a security vulnerability responsibly."
+    },
+    "disclaimer": {
+      "title": "General, Financial & Astronomical Disclaimer | keshavsingh.in",
+      "description": "Scope disclosures for financial estimators, Panchang timings, and outbound platform links."
+    },
+    "data-deletion": {
+      "title": "Account & Data Deletion Instructions | keshavsingh.in",
+      "description": "How to delete your Central SSO account, FamSphere app records, or Contact Inbox submissions."
+    },
+    "robots": {
+      "title": "Robots.txt Directives | keshavsingh.in",
+      "description": "Human-readable view of search crawler access rules on keshavsingh.in."
+    },
+    "sitemap": {
+      "title": "Complete Site Directory | keshavsingh.in",
+      "description": "Directory of every app, calculator and policy page on keshavsingh.in."
+    },
+    "resume": {
+      "title": "Resume & Portfolio | keshavsingh.in",
+      "description": "Keshav Singh’s CV and PDF resume live at portfolio.keshavsingh.in."
+    },
+    "status": {
+      "title": "System Status & Live Service Health | keshavsingh.in",
+      "description": "Live availability, HTTP status, and response latency across all Keshav Ecosystem web apps and Cloud Run backend APIs."
+    },
+    "404": {
+      "title": "Page Not Found | keshavsingh.in",
+      "description": "Route not found."
+    }
+  },
+  "shell": {
+    "homeLink": "keshavsingh.in home",
+    "primaryNav": "Primary",
+    "switchLang": "Switch language to Hindi",
+    "lightTheme": "Switch to light theme",
+    "darkTheme": "Switch to dark theme",
+    "owner": "Keshav Singh",
+    "email": "Email",
+    "searchFestivalsDesc": "Hindu festivals month by month: tithi, meaning, traditions and all 24 Ekadashis.",
+    "searchGuideDesc": "Tithi, nakshatra, yoga, karana, Rahu Kaal and Choghadiya explained simply."
+  },
+  "toolDetail": {
+    "ytHeading": "Interactive YouTube & Shorts Revenue Simulator",
+    "ytLong": "Monthly Long-Form Views (16:9)",
+    "ytShorts": "Monthly Shorts Views (9:16)",
+    "ytGeo": "Primary Audience Geography",
+    "geoIndia": "India-Focused Regional",
+    "geoMixed": "Mixed Bilingual (India + Global)",
+    "geoIntl": "Tier-1 International (US/UK/CA/AU)",
+    "ytNiche": "Channel Content Niche",
+    "nicheEnt": "Comedy / Stories / Shorts",
+    "nicheDev": "Devotional / Cultural / Panchang",
+    "nicheTech": "Software Engineering / AI Tutorials",
+    "nicheFin": "Career / Productivity / SaaS Reviews",
+    "ytSponsors": "Estimated Monthly Sponsors (USD)",
+    "ytWh": "365-Day Watch Hours (Target: 4,000)",
+    "ytS90": "90-Day Shorts Views (Target: 10M)",
+    "ytResults": "Projected Monthly Breakdown",
+    "kpiTotal": "Est. Monthly Total",
+    "kpiAdsense": "AdSense Subtotal",
+    "kpiLongRpm": "Long-Form RPM",
+    "kpiShortsRpm": "Shorts RPM",
+    "yppWh": "YPP Watch-Hour Goal (4,000h)",
+    "yppShorts": "YPP Shorts Goal (10M / 90d)",
+    "shortHeading": "Interactive Short Script Timing & Story Agent JSON Builder",
+    "presetComedy": "Load 3D Comedy Preset",
+    "presetKatha": "Load Katha Preset",
+    "addBeat": "+ Add Scene Beat",
+    "projectTitle": "Project Title",
+    "emoExcited": "Excited",
+    "emoFunny": "Funny",
+    "emoSurprised": "Surprised",
+    "emoCalm": "Calm",
+    "emoSarcastic": "Sarcastic",
+    "shortResults": "Retention & Export Summary",
+    "runtime": "Estimated Runtime",
+    "hookPace": "Opening Hook Pace",
+    "jsonLabel": "AnimStudio AI Story Agent JSON",
+    "copied": "Copied!",
+    "copyJson": "Copy JSON for AnimStudio",
+    "openStudio": "Open Studio ↗",
+    "panHeading": "Interactive Samvat & Sunrise-Anchored Kaal Window Calculator",
+    "cityDelhi": "New Delhi",
+    "cityVaranasi": "Varanasi",
+    "cityMumbai": "Mumbai",
+    "cityBengaluru": "Bengaluru",
+    "gregDate": "Gregorian Date",
+    "sunrise": "Local Sunrise (HH:MM, 24h)",
+    "sunset": "Local Sunset (HH:MM, 24h)",
+    "panCallout": "Full lunar Tithi, Nakshatra, Yoga, Karana & city tables are calculated live on",
+    "vs": "Vikram Samvat",
+    "vsNote": "Traditional Lunar Era",
+    "se": "Shaka Samvat",
+    "seNote": "Official Indian Civil Epoch",
+    "daylight": "Daylight Length",
+    "abhijit": "Abhijit Muhurat",
+    "abhijitNote": "Solar Noon Window",
+    "rahu": "Rahu Kaal (Avoid Starting Auspicious Tasks):",
+    "yama": "Yamaganda Kaal:",
+    "gulika": "Gulika Kaal:",
+    "lunarHeading": "Interactive Nirayana Sun–Moon Panchang Limb Calculator",
+    "kartikPurnima": "Kartik Purnima",
+    "diwaliAmavasya": "Amavasya (Diwali)",
+    "sunLon": "Nirayana Solar Longitude",
+    "moonLon": "Nirayana Lunar Longitude",
+    "formula": "Formula check:",
+    "lunarResults": "Computed 5-Limb Astronomical State",
+    "elongation": "Synodic Elongation",
+    "yogaKarana": "Yoga & Karana",
+    "why": "Why People Use This Calculator",
+    "steps": "Step-by-Step Instructions",
+    "method": "Calculation Methodology & Formulas",
+    "scenario": "Scenario:",
+    "takeaway": "Key Takeaway:",
+    "faqs": "Frequently Asked Questions",
+    "relatedApp": "Open the Related App",
+    "allTools": "Browse All Tools",
+    "notFound": "Tool Not Found",
+    "toolsHub": "Open Tools Hub",
+    "blendedRpm": "Blended RPM {v}",
+    "earned": "{v} earned",
+    "wpm": "Voiceover Speed (Words / Min: {n})",
+    "scene": "Scene {n}",
+    "beatTime": "~{s}s ({w} words)",
+    "seconds": "{n}s",
+    "fitsShorts": "Fits YouTube Shorts (< 60s)",
+    "trimShorts": "Consider trimming for Shorts",
+    "hookTight": "Tight (< 3.5s)",
+    "hookModerate": "Moderate (3.5s–6s)",
+    "hookSlow": "Slow (> 6s)",
+    "sunPresets": "Sunrise and sunset presets",
+    "panResults": "Computed Vedic Era & Daytime Periods ({day})",
+    "vsYear": "VS {y}",
+    "seYear": "SE {y}",
+    "minutes": "{n} min",
+    "slices": "8 slices × {n} min",
+    "abhijitWed": "Avoided on Wednesday (Noon window: {w})",
+    "lunarPresets": "Sun and Moon presets",
+    "sun": "Sun",
+    "moon": "Moon",
+    "tithi": "Tithi",
+    "nakshatra": "Nakshatra",
+    "activeTithi": "Active Tithi (#{n}/30)",
+    "elapsed": "{p}% elapsed ({d}° left)",
+    "activeNak": "Lunar Nakshatra (#{n}/27)",
+    "pada": "Pada {n} of 4",
+    "karana": "Karana: {k}",
+    "example": "Worked Production Example: {title}",
+    "newSpeaker": "Character",
+    "newLine": "New punchline scene beat.",
+    "seoTitle": "{title} | Free Interactive Tool — keshavsingh.in"
+  },
+  "toolsPage": {
+    "howTitle": "How these calculators work",
+    "howText": "Every calculator here runs right inside your browser. You don't need an account, and nothing you type is sent anywhere or saved.",
+    "calendarLabel": "For the Hindu calendar:",
+    "calendarText": "work out Rahu Kaal, Yamaganda, Gulika and Abhijit Muhurat from your own sunrise and sunset, and see how tithi, nakshatra, yoga and karana come from the positions of the Sun and Moon.",
+    "creatorsLabel": "For YouTube creators:",
+    "creatorsText": "estimate what long videos and Shorts could earn for Indian or international viewers, and plan the pacing of a Short so the opening hook lands in the first few seconds.",
+    "eachPage": "Each calculator page explains its steps, shows a worked example and answers common questions. For the full daily Panchang, open my",
+    "panchangApp": "Panchang app",
+    "eachPageEnd": "."
+  },
+  "about": {
+    "facts": {
+      "apps": {
+        "value": "7 apps",
+        "label": "Built for families, students & creators"
+      },
+      "tools": {
+        "value": "4 free calculators",
+        "label": "Creator earnings & Panchang helpers"
+      },
+      "channels": {
+        "value": "3 YouTube channels",
+        "label": "Kathas, 3D comedy & behind-the-scenes"
+      },
+      "langs": {
+        "value": "English & Hindi",
+        "label": "The site speaks both languages"
+      }
+    },
+    "apps": {
+      "panchang": {
+        "name": "Hindu Panchang & Sanskriti Hub",
+        "text": "Daily Tithi, Nakshatra, Rahu Kaal, Shubh Muhurat and fasting dates for your own city."
+      },
+      "ghar": {
+        "name": "Ghar Ledger",
+        "text": "A calm, ad-free household book for milk, newspaper, water cans and maid attendance, so month-end settling is easy."
+      },
+      "famsphere": {
+        "name": "FamSphere",
+        "text": "An ad-free family companion for your phone: step counts, Image-to-PDF and private family sharing."
+      },
+      "pratiyogita": {
+        "name": "Pratiyogita",
+        "text": "Fair scoreboards for school olympiads, local sports tournaments and YouTube livestream quizzes."
+      },
+      "studio": {
+        "name": "AnimStudio AI",
+        "text": "A video studio for storytellers making katha reels and 3D comedy Shorts in Hindi and English."
+      },
+      "social": {
+        "name": "SocialPulse Analytics",
+        "text": "Helps independent creators understand why some videos take off, so they can make more of what works."
+      },
+      "portfolio": {
+        "name": "Portfolio & CV",
+        "text": "Keshav’s professional profile, projects and resume."
+      }
+    },
+    "channels": {
+      "omkar": "Pauranik kathas, daily Panchang explainers, Aaj Ka Itihaas and 3D devotional stories for families.",
+      "anim": "Original 3D animated comedy Shorts and character skits.",
+      "world": "Product launches and behind-the-scenes looks at how the apps get built."
+    },
+    "lead": "Hi, I’m Keshav Singh — a software architect and digital creator who builds free, simple apps for families, students, schools and Indian creators.",
+    "whoTitle": "Who I am",
+    "who": "I studied Computer Science (B.Tech, Jaipur Engineering College & Research Centre) and work as a software architect. Outside my day job, keshavsingh.in is my personal home on the web: the place where I share the apps I build, my YouTube channels, and a way to reach me.",
+    "whyTitle": "Why I build these apps",
+    "why": "I build for my family, my community and fellow Indian creators. Each app is built around a small, everyday need — checking the day’s Tithi and Rahu Kaal before a puja, settling the milk and newspaper bills at month-end without a paper diary, running a fair quiz or school competition, or helping a creator understand their channel. I build each app to solve that one need simply, keep it free to use, and keep private family data away from ads.",
+    "appsTitle": "What each app helps you do",
+    "calc1": "There are also four",
+    "calcLink": "free calculators",
+    "calc2": "that run right in your browser: a YouTube earnings estimator, a Shorts pacing planner, a Vikram Samvat & Rahu Kaal calculator, and a Tithi & Nakshatra explorer.",
+    "channelsTitle": "My YouTube channels",
+    "helloTitle": "Say hello",
+    "hello1": "Whether you have a question about an app, an idea for a new feature, found something that isn’t working, or want to collaborate on a competition or video, write to me through the",
+    "helloContact": "contact page",
+    "hello2": "or at",
+    "hello3": ". You can also find me on",
+    "hello4": ".",
+    "ctaApps": "Explore the Apps",
+    "ctaTools": "Try the Free Calculators",
+    "ctaContact": "Contact Keshav",
+    "logoAlt": "keshavsingh.in logo",
+    "factsLabel": "Quick facts"
+  },
+  "birthTithi": {
+    "title": "Which tithi were you born on?",
+    "sub": "Enter a birthday (yours, or a family member's) and see the Hindu calendar date for it.",
+    "dob": "Date of birth",
+    "bornIn": "Born in",
+    "finding": "Finding…",
+    "find": "Find my tithi",
+    "nak": "Nakshatra at sunrise:",
+    "moonSign": "Moon sign:",
+    "line": "{paksha}, {month} month · Vikram Samvat {vs}",
+    "note": "Calculated at sunrise in {place}, the traditional way. Your Hindu birthday falls on this tithi each year.",
+    "dateRange": "Please pick a date between 1900 and 2100.",
+    "serverError": "Couldn't reach the Panchang server. Please try again in a moment."
+  },
+  "creatorsPage": {
+    "channels": "Active Official Creator Channels",
+    "audience": "Audience:",
+    "openYt": "Open on YouTube ↗",
+    "prodTitle": "How Episodes Are Produced With Uniqueness & Policy Compliance",
+    "prodLead": "Every series published across our network follows an explicit human-reviewed production chain built on",
+    "prodLeadEnd": "rather than low-effort mass re-uploads:",
+    "p1Label": "Original 3D Visual Archetypes:",
+    "p1": "Procedural character animations, stage lights, exaggerated reaction facial timing, and Motion Copy 3D body replacement create distinct visual identity rather than scraped footage.",
+    "p2Label": "Source-Grounded Devotional Storytelling:",
+    "p2": "Cultural kathas cite classical texts responsibly, paired with verified daily timings from",
+    "p2Link": "Hindu Panchang",
+    "p3Label": "Pre-Publish Verification:",
+    "p3": "Scheduled titles, multilingual tags, thumbnails, and chapter notes are audited inside our studio schedule view before release.",
+    "archive": "Search Ecosystem Video Archive",
+    "archiveSub": "Filter featured series and live synced uploads from id.keshavsingh.in across English and Hindi.",
+    "allFormats": "All Formats",
+    "shorts": "Shorts",
+    "fullVideos": "Full Videos",
+    "searchLabel": "Search videos",
+    "watch": "Watch Video ↗",
+    "formatFilter": "Filter videos by format",
+    "searchPlaceholder": "Search comedy, panchang, SSO architecture, katha...",
+    "langEn": "English",
+    "langHi": "Hindi / Hinglish",
+    "openChannel": "Open {name} ↗",
+    "formatShort": "Short",
+    "formatVideo": "Video"
+  },
+  "earnings": {
+    "title": "What could your YouTube channel earn?",
+    "sub": "Drag the sliders. It's a rough estimate based on typical ad rates for Indian and global viewers.",
+    "long": "Long videos:",
+    "perMonth": "views / month",
+    "shorts": "Shorts:",
+    "monthly": "Per month",
+    "longShort": "Long videos",
+    "shortsShort": "Shorts",
+    "more": "More detail in the full estimator",
+    "longAria": "Monthly long-video views",
+    "shortsAria": "Monthly Shorts views",
+    "geoAria": "Where most viewers are",
+    "geoIndia": "Mostly India",
+    "geoMixed": "Mixed",
+    "geoAbroad": "Mostly abroad"
+  },
+  "legal": {
+    "privacyLead": "Last updated: 21 November 2026 · Applies to keshavsingh.in and connected ecosystem services.",
+    "trustEyebrow": "Trust & Safety",
+    "securityLead": "How keshavsingh.in protects your account and data — and how to report a vulnerability.",
+    "termsLead": "Guidelines governing fair use of keshavsingh.in calculators, app pages, and connected web applications.",
+    "cookiesLead": "Transparent explanation of strictly functional preferences, analytics, and Google AdSense cookies.",
+    "disclaimerTitle": "General & Calculator Disclaimer",
+    "disclaimerLead": "Important scope disclosures for creator earnings estimates and calendar calculations.",
+    "dirEyebrow": "Directory",
+    "sitemapLead": "Every public calculator, app page, and policy route hosted on keshavsingh.in.",
+    "smPrimary": "Primary Hub Sections",
+    "smHome": "Home Overview",
+    "smApps": "All 7 Apps",
+    "smTools": "Interactive Tools Hub",
+    "smCreators": "Creator Channels & Video Series",
+    "smPlans": "Plans & Membership Tiers",
+    "smRoadmap": "2026–2027 Public Roadmap",
+    "smAbout": "About Keshav",
+    "smPrivacy": "Privacy Policy (AdSense + FamSphere)",
+    "smSecurity": "Security & Responsible Disclosure",
+    "smDeletion": "Account & Data Deletion",
+    "smCalcs": "Interactive Calculators",
+    "smLegacy": "Legacy & Convenience Shortcuts",
+    "smL1": "FamSphere Google Play URL → Privacy Policy",
+    "smL2": "Portfolio CV bridge → portfolio.keshavsingh.in",
+    "smL4": "Crawler Directives Overview",
+    "robotsCrumb": "Robots Directives",
+    "robotsEyebrow": "Crawler Access",
+    "robotsTitle": "Robots.txt Directives",
+    "robotsLead": "Human-readable overview of crawler permissions matching /robots.txt for keshavsingh.in.",
+    "robots1": "All public calculators, app pages, and policy documents are open to search indexing. See the full",
+    "robotsHtml": "HTML Sitemap",
+    "robots2": "or raw",
+    "privacyCrumb": "Privacy",
+    "rightsEyebrow": "Privacy Rights",
+    "deletionTitle": "Account & Data Deletion Instructions",
+    "deletionLead": "How to delete Central SSO profile records, FamSphere mobile data, or submitted Contact messages.",
+    "resumeCrumb": "Resume",
+    "resumeEyebrow": "Dedicated Portfolio Subdomain",
+    "resumeLead": "Keshav’s career timeline, skills, projects, and printable PDF CV now live on portfolio.keshavsingh.in.",
+    "resumeWhy": "Why This Moved to portfolio.keshavsingh.in",
+    "resumeText": "We separated Keshav Singh’s personal hiring CV from the main keshavsingh.in domain so recruiters enjoy a focused distraction-free experience while keshavsingh.in stays focused on Keshav and the apps he builds for families, students, schools, and creators.",
+    "resumeBtn1": "Open Full Resume & PDF CV ↗",
+    "resumeBtn2": "Open portfolio.keshavsingh.in ↗",
+    "resumeBtn3": "Explore Ecosystem Hub",
+    "nfTitle": "This page wandered off",
+    "nf1": "Try one of these instead — or press",
+    "nf2": "to search.",
+    "eyebrow": "Legal & Compliance",
+    "hiNote": "This page is also available in Hindi for convenience; if the two versions differ, this English version applies.",
+    "glance": {
+      "sold": {
+        "title": "Never sold",
+        "text": "Your personal data is never sold or rented."
+      },
+      "optIn": {
+        "title": "Opt-in analytics",
+        "text": "Visits are counted only after you accept."
+      },
+      "encrypted": {
+        "title": "Encrypted",
+        "text": "HTTPS in transit, encrypted at rest."
+      },
+      "delete": {
+        "title": "Delete anytime",
+        "text": "Ask once and we erase it."
+      },
+      "tls": {
+        "title": "TLS everywhere",
+        "text": "HTTPS only, TLS 1.2+ on every subdomain."
+      },
+      "passkeys": {
+        "title": "Passkeys & SSO",
+        "text": "FIDO2 passkeys, one central identity server."
+      },
+      "httpOnly": {
+        "title": "HttpOnly sessions",
+        "text": "Refresh tokens never reachable by scripts."
+      },
+      "least": {
+        "title": "Least data",
+        "text": "Encrypted at rest, minimal retention."
+      }
+    },
+    "consentAccepted": "Accepted (analytics + personalised ads)",
+    "consentEssential": "Essential only",
+    "consentUnset": "Not set yet"
+  },
+  "plansPage": {
+    "lead": "All public calculators, Vedic calendars, and app pages remain free forever. A single verified account unlocks saved multi-app workspaces, creator collaboration, and transparent tournament patronage.",
+    "idealFor": "Ideal for:",
+    "ssoTitle": "How Membership & Single Sign-On Work Together",
+    "sso1": "Unlike closed platforms that force separate paid subscriptions inside every sub-tool, membership across",
+    "sso2": "centers on a single verified account managed via",
+    "sso3": "Because every resource server verifies the same central identity token, once an account request is reviewed, you keep access across AnimStudio AI workspaces, SocialPulse Analytics benchmarks, and Pratiyogita coordination.",
+    "cta1": "Ready to request an approved creator workspace, discuss a sponsored competition, or collaborate on video tools? Submit a direct request through our",
+    "ctaContact": "Contact & Membership Inquiry",
+    "cta2": "page or explore the",
+    "ctaRoadmap": "2026–2027 Product Roadmap",
+    "roadmapCrumb": "Roadmap",
+    "roadmapEyebrow": "Public Product Roadmap",
+    "roadmapLead": "What’s coming next for the apps on keshavsingh.in, AnimStudio AI videos, bilingual channel launches, and community tournaments.",
+    "suggestTitle": "Have a feature request or bug report?",
+    "suggestText": "Suggest new Panchang calculators, 3D comedy archetypes, or Pratiyogita school tools directly via our feedback channel.",
+    "suggestBtn": "Suggest a Feature",
+    "interactCrumb": "Interact",
+    "interactEyebrow": "Community & Collaboration",
+    "interactLead": "Every way to connect with Keshav Singh and his apps safely—from live quiz participation and YouTube channels to direct messages.",
+    "i1Badge": "Live Community",
+    "i1Title": "YouTube Livestream Quizzes",
+    "i1Text": "Join live events on @keshavsinghworld, @OmkarShivBhakti, or @KESHAV-ANIM-FF and verify quiz claims safely on Pratiyogita without exposing private tokens.",
+    "i1Btn": "Visit Quiz Winners ↗",
+    "i2Badge": "Watch & Comment",
+    "i2Title": "YouTube Channels",
+    "i2Text": "Watch Pauranik kathas and Panchang explainers, 3D comedy Shorts, and behind-the-scenes app updates, and share your thoughts in the comments.",
+    "i2Btn": "See the Channels →",
+    "i3Badge": "Direct Inquiry",
+    "i3Title": "Creator Membership & Collaborations",
+    "i3Text": "Send partnership inquiries, request approved SSO studio access, or share feedback directly to our central Admin inbox.",
+    "i3Btn": "Message Directly →",
+    "shipped": "Shipped",
+    "inProgress": "In Progress"
+  },
+  "panchangToday": {
+    "live": "Live from my Panchang app",
+    "city": "City",
+    "waking": "Waking up the Panchang server, this can take a few seconds the first time…",
+    "nakshatra": "Nakshatra",
+    "sun": "Sunrise · Sunset",
+    "rahu": "Rahu Kaal (avoid)",
+    "abhijit": "Abhijit Muhurat",
+    "chog": "Day Choghadiya",
+    "chogHint": "green = good time to start things",
+    "now": "Right now:",
+    "error": "Couldn't reach the Panchang server just now. You can open it directly below.",
+    "full": "Full Panchang, festivals & Rashifal",
+    "meaning": "What do these mean?",
+    "title": "Today's Panchang",
+    "loading": "Loading today's Panchang",
+    "vs": "Vikram Samvat {y}",
+    "until": "Until {t}",
+    "untilNextDay": "Until {t} (next day)"
+  },
+  "quiz": {
+    "title": "Quick quiz: festivals & the Panchang",
+    "again": "Play again",
+    "more": "More quizzes on Pratiyogita",
+    "progress": "Quiz progress",
+    "status": "Question {n} of {total} · Score {score}",
+    "perfect": "Perfect! You know your Panchang.",
+    "nice": "Nicely done!",
+    "goodTry": "Good try. The Panchang app explains every tithi and festival.",
+    "next": "Next question",
+    "seeScore": "See my score"
+  },
+  "statusPage": {
+    "eyebrow": "LIVE INFRASTRUCTURE TELEMETRY",
+    "title": "Keshav Ecosystem System Status",
+    "lead": "Real-time availability and response latency across all public web applications and Google Cloud Run backend APIs under",
+    "checking": "Checking live service health…",
+    "unreachable": "Status Monitor Unreachable",
+    "backends": "Backend APIs (Google Cloud Run · us-central1)",
+    "frontends": "Frontend Web Applications",
+    "howTitle": "How Health Checks Work",
+    "how1": "Status probes are executed server-side by the central identity hub",
+    "how2": "and cached for 60 seconds so public monitoring stays fast without triggering unnecessary cold starts.",
+    "how3": "Services marked Degraded responded slowly (often due to a serverless cold start) or returned a non-5xx status, while Operational indicates an active HTTP response within normal latency.",
+    "need": "Need to inspect platform architecture or report an issue? Visit",
+    "arch": "Ecosystem Architecture",
+    "or": "or",
+    "support": "Contact Support",
+    "summary": "{ok} of {total} services operational · Last checked",
+    "refreshing": "Refreshing…",
+    "refresh": "Refresh",
+    "services": "{n} services",
+    "apps": "{n} apps",
+    "ms": "{n} ms",
+    "loadError": "Could not reach id.keshavsingh.in/api/status right now.",
+    "allOk": "All Systems Operational",
+    "partial": "Partial Service Degradation",
+    "outage": "Service Outage Detected",
+    "operational": "Operational",
+    "degraded": "Degraded",
+    "down": "Down"
+  },
+  "festivals": {
+    "eyebrow": "Hindu calendar guide",
+    "title": "Hindu festivals through the year",
+    "lead": "A month-by-month guide to the major festivals, vrats and Ekadashis: which tithi each one falls on, what it celebrates, and how families usually keep it.",
+    "glance": "The year at a glance",
+    "hint": "Tap a month to see its festivals below.",
+    "ekaPurnima": "Ekadashis & Purnima",
+    "allMonths": "All months",
+    "tithi": "Tithi",
+    "usually": "Usually",
+    "celebrates": "What it celebrates",
+    "observe": "How families observe it",
+    "empty": "No festivals of this type in this month. Try “All months” or another filter.",
+    "showAll": "Show all festivals",
+    "ekaTitle": "The 24 Ekadashis",
+    "thEka": "Ekadashi",
+    "thMonth": "Month",
+    "thPaksha": "Paksha",
+    "tableNote": "Months use Purnimanta names; for Krishna paksha Ekadashis, Amanta calendars use the previous month’s name.",
+    "wordsTitle": "Words you will see in a Panchang",
+    "wTithi": "A lunar day, the time the moon takes to move 12 degrees ahead of the sun. It rarely matches a 24-hour day, so a tithi can start in the afternoon and end the next morning.",
+    "wPaksha": "A fortnight of fifteen tithis. Shukla paksha is the bright half, when the moon grows towards Purnima; Krishna paksha is the dark half, when it shrinks towards Amavasya.",
+    "wPaTitle": "Purnima & Amavasya",
+    "wPa": "The full moon and the new moon. Many festivals and monthly fasts, such as Satyanarayan katha on Purnima and offerings to ancestors on Amavasya, are tied to these two days.",
+    "wVratTitle": "Vrat & Parana",
+    "wVrat": "A vrat is a vow, usually a fast kept with a specific prayer. Parana is the proper breaking of that fast, often at a set time the next day.",
+    "ctaTitle": "Get this year’s exact dates for your city",
+    "ctaText": "Tithis, sunrise and moonrise change with location, so the exact festival day, puja muhurat and Ekadashi Parana time can differ between Delhi, Mumbai and Chennai. The free Panchang app works them out for wherever you are.",
+    "openPanchang": "Open the Panchang",
+    "filterMonth": "Filter by month",
+    "filterType": "Filter by type",
+    "count": "Showing {n} of {total} festivals",
+    "adhikIntro": "In an Adhik Maas year the two extra Ekadashis are",
+    "adhikEnd": ".",
+    "and": " and ",
+    "catAll": "All",
+    "catMajor": "Major festival",
+    "catVrat": "Vrat",
+    "catJayanti": "Jayanti",
+    "catHarvest": "Harvest & season"
+  },
+  "guide": {
+    "eyebrow": "A plain-language guide",
+    "title": "How to read a Hindu Panchang",
+    "lead": "A Panchang looks like a page full of strange words and times. Once you know what each line means, it becomes a simple daily planner: what lunar day it is, which hours are good for starting something, and which ones families usually avoid.",
+    "tryIt": "Try it",
+    "moonTitle": "See how the Moon makes a tithi",
+    "moonText": "Drag the slider to move the Moon away from the Sun. Near 0° they line up: that is the new moon, the end of Amavasya. Every 12° adds one tithi. Purnima is the last 12° before 180°, when the Moon is opposite the Sun and fully lit. After that the Moon wanes through Krishna Paksha back to Amavasya.",
+    "ahead": "Moon ahead of the Sun by",
+    "rahuQ": "Which part of the day is Rahu Kaal?",
+    "rahuHint": "each bar = sunrise to sunset, split into 8",
+    "rahuExample": "On a day with sunrise at 6:00 and sunset at 18:00, each part is 90 minutes, so Monday’s Rahu Kaal is 7:30 to 9:00.",
+    "angleAria": "Angle between Moon and Sun in degrees",
+    "litAria": "Moon about {n} percent lit",
+    "tithiLine": "{paksha} · tithi {n} of 30 · about {lit}% lit"
   }
 }
