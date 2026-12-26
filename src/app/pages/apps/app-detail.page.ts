@@ -1,4 +1,5 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ECOSYSTEM_APPS } from '../../data/apps.catalog';
 import { AUDIENCE_KEYS, localizeApp } from '../../data/apps.catalog.hi';
@@ -22,7 +23,12 @@ import { IconComponent } from '../../ui/icon.component';
           <h1>{{ i18n.t('items.apps.' + item.slug + '.name', item.name) }}</h1>
           <p class="lead">{{ i18n.t('items.apps.' + item.slug + '.shortTagline', item.shortTagline) }}</p>
           <div class="header-actions">
-            @if (item.url.startsWith('http')) {
+            @if (item.embedPlayUrl) {
+              <button type="button" class="btn btn-primary" (click)="launchInlineGame()">
+                {{ playActive() ? 'Game Running Below' : item.ctaLabel + ' (In Browser)' }}
+              </button>
+              <a [href]="item.embedPlayUrl" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open Fullscreen <app-icon name="external" [size]="15" /><span class="visually-hidden">{{ i18n.t('ui.opensNewTab') }}</span></a>
+            } @else if (item.url.startsWith('http')) {
               <a [href]="item.url" target="_blank" rel="noopener noreferrer" class="btn btn-primary">{{ item.ctaLabel }} <app-icon name="external" [size]="15" /><span class="visually-hidden">{{ i18n.t('ui.opensNewTab') }}</span></a>
             }
             @if (item.relatedToolSlug) {
@@ -31,6 +37,41 @@ import { IconComponent } from '../../ui/icon.component';
           </div>
         </div>
       </section>
+
+      @if (item.embedPlayUrl) {
+        <section class="section-tight" id="play-stage">
+          <div class="container">
+            <div class="card game-stage-card">
+              @if (playActive() && safeEmbedUrl(); as frameUrl) {
+                <div class="game-frame-wrap">
+                  <iframe
+                    [src]="frameUrl"
+                    title="Play {{ item.name }}"
+                    allow="autoplay; fullscreen; gamepad"
+                    allowfullscreen
+                    loading="lazy"
+                    class="game-frame">
+                  </iframe>
+                </div>
+                <div class="game-bar">
+                  <span class="muted">Click inside the game to focus keyboard & sound · Move: A/D · Jump: Space · Attack: J · Astra: Q · Maha-Astra: U · Heroes: 1–9 · Vimana: F · Hindi/EN: L</span>
+                  <a [href]="item.embedPlayUrl" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Fullscreen &#8599;</a>
+                </div>
+              } @else {
+                <div class="game-launcher">
+                  <span class="eyebrow">Play Free in Browser</span>
+                  <h2>Ready to begin the journey across all 7 Kands?</h2>
+                  <p class="muted">Play with keyboard, mouse or game controller — complete with hand-painted scenes, spoken narration, Sanskrit shlokas and Indian raag music.</p>
+                  <div class="header-actions" style="justify-content:center;">
+                    <button type="button" class="btn btn-primary" (click)="launchInlineGame()">Launch {{ item.name }}</button>
+                    <a [href]="item.embedPlayUrl" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open Fullscreen Window &#8599;</a>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </section>
+      }
 
       <section class="section">
         <div class="container prose">
@@ -118,16 +159,24 @@ import { IconComponent } from '../../ui/icon.component';
     .privacy-chip { background: linear-gradient(135deg, #059669, #0d9488); }
     .nf-title { margin: 0; font-size: var(--fs-h2); }
     .nf-list { list-style: none; padding: 0; margin: 0 0 0.75rem; display: grid; gap: 0.35rem; }
+    .game-stage-card { padding: 0; overflow: hidden; }
+    .game-launcher { text-align: center; padding: 2.5rem 1.5rem; background: linear-gradient(135deg, rgba(217,119,6,0.12), rgba(185,28,28,0.10)); }
+    .game-launcher h2 { margin-top: 0.4rem; }
+    .game-frame-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #100b14; }
+    .game-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+    .game-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 1rem; font-size: 0.85rem; border-top: 1px solid var(--border); }
     @media (max-width: 520px) { .header-actions .btn { flex: 1 1 100%; } }
   `,
 })
 export class AppDetailPageComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly seo = inject(SeoHubService);
+  private readonly sanitizer = inject(DomSanitizer);
   readonly i18n = inject(I18nHubService);
   readonly currentSlug = signal('');
   readonly allApps = ECOSYSTEM_APPS;
   readonly audienceKeys = AUDIENCE_KEYS;
+  readonly playActive = signal(false);
 
   readonly app = computed(() => {
     const slug = this.currentSlug();
@@ -135,9 +184,20 @@ export class AppDetailPageComponent implements OnInit {
     return found ? localizeApp(found, this.i18n.locale()) : null;
   });
 
+  readonly safeEmbedUrl = computed<SafeResourceUrl | null>(() => {
+    const url = this.app()?.embedPlayUrl;
+    if (!url || !url.startsWith('/games/')) return null;
+    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
+  });
+
+  launchInlineGame(): void {
+    this.playActive.set(true);
+  }
+
   ngOnInit(): void {
     this.route.paramMap.subscribe((params) => {
       this.currentSlug.set(params.get('slug') ?? '');
+      this.playActive.set(false);
       const item = ECOSYSTEM_APPS.find((a) => a.slug === this.currentSlug());
       if (item) {
         this.seo.update({

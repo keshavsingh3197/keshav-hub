@@ -29,7 +29,12 @@ export function appSchema(app: EcosystemAppDetail): Record<string, unknown>[] {
       name: app.name,
       description: app.shortTagline,
       url: app.url.startsWith('http') ? app.url : url,
-      applicationCategory: app.category === 'Engineering & Career' ? 'DeveloperApplication' : 'LifestyleApplication',
+      applicationCategory:
+        app.slug === 'valmiki-ramayan'
+          ? 'GameApplication'
+          : app.category === 'Engineering & Career'
+            ? 'DeveloperApplication'
+            : 'LifestyleApplication',
       operatingSystem: isMobile ? 'Android, iOS' : 'Any (web browser)',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
       author: PERSON_REF,

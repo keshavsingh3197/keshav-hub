@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Play Valmiki Ramayan — Interactive Story Game | keshavsingh.in</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #241428 0%, #0d0812 100%);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: #fdf2d8;
+    }
+    #unity-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      outline: none;
+    }
+    #loading-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      background: radial-gradient(circle at 50% 35%, #2b1629 0%, #0d0812 100%);
+      z-index: 10;
+      transition: opacity 0.45s ease;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    #loading-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .om-badge {
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 4vw, 2.4rem);
+      color: #fef3c7;
+      text-shadow: 0 2px 18px rgba(245, 158, 11, 0.35);
+    }
+    .sub {
+      margin: 0;
+      max-width: 480px;
+      font-size: 0.95rem;
+      color: #d6c5ae;
+      line-height: 1.45;
+    }
+    .bar-wrap {
+      width: min(380px, 85vw);
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      overflow: hidden;
+    }
+    #bar-fill {
+      width: 4%;
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #fde047);
+      transition: width 0.2s ease;
+    }
+    #status-text {
+      font-size: 0.85rem;
+      color: #fcd34d;
+      font-weight: 600;
+    }
+    .corner-tools {
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      z-index: 20;
+      display: flex;
+      gap: 0.45rem;
+    }
+    .corner-btn {
+      background: rgba(15, 10, 22, 0.72);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 8px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      backdrop-filter: blur(4px);
+    }
+    .corner-btn:hover {
+      background: rgba(217, 119, 6, 0.85);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+
+  <div id="loading-overlay">
+    <div class="om-badge">Jai Shri Ram · All 7 Kands</div>
+    <h1>Valmiki Ramayan</h1>
+    <p class="sub">Loading 10 hand-painted worlds, 9 playable heroes, Indian raag music &amp; narrated stories…</p>
+    <div class="bar-wrap"><div id="bar-fill"></div></div>
+    <div id="status-text">Preparing sacred realm… 0%</div>
+  </div>
+
+  <div class="corner-tools">
+    <button type="button" id="fs-btn" class="corner-btn" title="Toggle Fullscreen">Fullscreen</button>
+    <a href="/apps/valmiki-ramayan" class="corner-btn" target="_top">Controls &amp; Guide</a>
+  </div>
+
+  <script src="Build/WebGL.loader.js"></script>
+  <script>
+    const canvas = document.querySelector("#unity-canvas");
+    const overlay = document.querySelector("#loading-overlay");
+    const barFill = document.querySelector("#bar-fill");
+    const statusText = document.querySelector("#status-text");
+    const fsBtn = document.querySelector("#fs-btn");
+    let unityInst = null;
+
+    fsBtn.addEventListener("click", () => {
+      if (unityInst) {
+        unityInst.SetFullscreen(1);
+      } else if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen();
+      }
+    });
+
+    createUnityInstance(canvas, {
+      arguments: [],
+      dataUrl: "Build/WebGL.data.unityweb",
+      frameworkUrl: "Build/WebGL.framework.js.unityweb",
+      codeUrl: "Build/WebGL.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Keshav Singh",
+      productName: "Valmiki Ramayan",
+      productVersion: "2.0",
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+    }, (progress) => {
+      const pct = Math.min(100, Math.round(progress * 100));
+      barFill.style.width = Math.max(4, pct) + "%";
+      statusText.textContent = pct < 90
+        ? "Loading worlds & voices… " + pct + "%"
+        : "Awakening Ayodhya & Lanka… " + pct + "%";
+    }).then((instance) => {
+      unityInst = instance;
+      barFill.style.width = "100%";
+      statusText.textContent = "Jai Shri Ram!";
+      setTimeout(() => overlay.classList.add("hidden"), 250);
+    }).catch((err) => {
+      statusText.textContent = "Unable to start WebGL player: " + err;
+    });
+  </script>
+</body>
+</html>

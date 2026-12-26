@@ -20,6 +20,7 @@ export interface EcosystemAppDetail {
   workflows: { title: string; detail: string }[];
   privacyAndTrust: string;
   relatedToolSlug?: string;
+  embedPlayUrl?: string;
   faqs: AppFaqItem[];
 }
 
@@ -128,6 +129,62 @@ export const ECOSYSTEM_APPS: EcosystemAppDetail[] = [
       {
         question: 'Can I read it in Hindi?',
         answer: 'Yes. Every name, festival note and button can be switched between English and Hindi.',
+      },
+    ],
+  },
+  {
+    slug: 'valmiki-ramayan',
+    key: 'valmiki-ramayan',
+    name: 'Valmiki Ramayan — Interactive Story Game',
+    badge: 'Play all 7 Kands in your browser',
+    category: 'Culture & Knowledge',
+    audience: 'Families',
+    url: '/apps/valmiki-ramayan',
+    ctaLabel: 'Play Valmiki Ramayan',
+    embedPlayUrl: '/games/valmiki-ramayan/play.html',
+    shortTagline: 'Journey from Siddhashrama and Mithila to Ram Setu and Ayodhya Ram Rajya across all seven Kands of Valmiki Ramayan.',
+    summary:
+      'I created this interactive Valmiki Ramayan story game so families, children and devotees can experience the timeless epic hands-on, right inside a web browser with no download or sign-in required. Every chapter follows Maharshi Valmiki\'s original narrative — from lifting Lord Shiva\'s Pinaka bow in Mithila and protecting Sage Vishwamitra\'s yagna, to walking past the Lakshman Rekha in Panchavati, uniting the Vanara Sena in Kishkindha, crossing the ocean to Ashoka Vatika, inscribing Shri Ram\'s name on the floating stones of Ram Setu, defeating ten-headed Ravana in Lanka, and flying home to Ayodhya on the Pushpaka Vimana under Deepavali skies.',
+    whoItIsFor: 'Families, children learning Indian epics, devotees who love Pauranik katha, and anyone who enjoys hand-painted story games.',
+    highlights: [
+      'Explore 10 hand-painted worlds across all 7 Kands with voice narration',
+      'Play as 9 beloved heroes including Shri Ram, Hanuman Ji, Lakshman and Jatayu',
+      'Free to play right here in English or Hindi, with no ads inside the game',
+    ],
+    capabilities: [
+      'Play as nine heroes at any moment: Shri Ram, Hanuman Ji, Lakshman, Sugriva, Jambavan, Angada, Vibhishana, Bharat and Jatayu — each with authentic powers such as Hanuman Ji\'s Maha-Roop and Sanjeevani blessing.',
+      'Experience living scenes with drifting leaves, river ripples, monsoon rain, golden sunset-to-moonlight lighting, Indian raag music and spoken narration for every Kand.',
+      'Read the 21-character Valmiki Ramayan Codex with portraits, Sanskrit shlokas and story notes, or test your knowledge in Sage Narada\'s 15-question Ramayan quiz.',
+      'Enjoy multiple ways to play: Full Story Mode, Play Full Movie cutscene mode, 7-Boss Challenge, Lanka Endless Waves, and peaceful Pushpaka Vimana flight.',
+    ],
+    workflows: [
+      {
+        title: '1. Begin your journey or watch the full movie',
+        detail: 'Click Play in Browser above, then choose New Story to walk through all seven Kands yourself or Play Full Movie to sit back with narration and subtitles.',
+      },
+      {
+        title: '2. Switch heroes and honour Dharma',
+        detail: 'Press keys 1 to 9 to switch heroes on the fly, speak with sages and allies along the road, complete sacred Kand events, and collect Punya blessings.',
+      },
+      {
+        title: '3. Learn together as a family',
+        detail: 'Switch between English and Hindi with the L key, open the Shloka Chronicle with I, or play Sage Narada\'s quiz with Y to revisit episodes from the epic.',
+      },
+    ],
+    privacyAndTrust: 'The game runs entirely in your browser and stores your high score, unlocked boons and progress only on your own device. No account or personal details are asked for.',
+    relatedToolSlug: 'panchang-samvat-converter',
+    faqs: [
+      {
+        question: 'Is Valmiki Ramayan free to play and safe for children?',
+        answer: 'Yes. It is completely free, contains no in-game purchases or external chat, and stays faithful to Maharshi Valmiki\'s Ramayan with respectful stories, shlokas and family-friendly difficulty options.',
+      },
+      {
+        question: 'Can I play with a keyboard, mouse or game controller?',
+        answer: 'Yes. Move with A/D or Arrow keys, jump with Space, attack with J or Left-Click, fire divine Astras with Q or Right-Click, switch heroes with 1–9, fly the Pushpaka Vimana with F, or plug in an Xbox or PlayStation controller.',
+      },
+      {
+        question: 'Why does the first launch take a few seconds to load?',
+        answer: 'All 28 hand-painted backgrounds and character artworks, music, and 20 narrated voice clips load once into your browser so you can move seamlessly between all 10 worlds without waiting later.',
       },
     ],
   },

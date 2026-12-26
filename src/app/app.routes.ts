@@ -18,7 +18,7 @@ export const routes: Routes = [
     data: {
       title: 'My Apps for Families, Students & Creators | keshavsingh.in',
       description:
-        'Seven free apps by Keshav Singh: Hindu Panchang, Ghar Ledger, FamSphere, Pratiyogita, AnimStudio AI, SocialPulse and his portfolio.',
+        'Eight free apps by Keshav Singh: Hindu Panchang, Valmiki Ramayan Story Game, Ghar Ledger, FamSphere, Pratiyogita, AnimStudio AI, SocialPulse and his portfolio.',
     },
   },
   {

@@ -72,7 +72,7 @@
   },
   "pages": {
     "appsTitle": "My apps for families, students & creators",
-    "appsLead": "Seven free apps, each with a simple job: plan your day, keep accounts, run a quiz, or make and grow videos.",
+    "appsLead": "Eight free apps, each with a simple job: plan your day, play Valmiki Ramayan, keep accounts, run a quiz, or make and grow videos.",
     "toolsTitle": "Free calculators",
     "toolsLead": "Four calculators for the Hindu calendar and for YouTube creators. They run in your browser and need no sign-up.",
     "creatorsTitle": "Creator Channels, 3D Animation Pipelines & Video Archive",
@@ -148,6 +148,11 @@
         "name": "My Portfolio & CV",
         "badge": "Engineering Resume Subdomain",
         "shortTagline": "My work history, projects I have shared on GitHub, and a CV you can download."
+      },
+      "valmiki-ramayan": {
+        "name": "Valmiki Ramayan — Interactive Story Game",
+        "badge": "Play all 7 Kands in your browser",
+        "shortTagline": "Journey from Siddhashrama and Mithila to Ram Setu and Ayodhya Ram Rajya across all seven Kands of Valmiki Ramayan."
       }
     }
   },
@@ -338,7 +343,7 @@
     },
     "apps": {
       "title": "My Apps for Families, Students & Creators | keshavsingh.in",
-      "description": "Seven free apps by Keshav Singh: Hindu Panchang, Ghar Ledger, FamSphere, Pratiyogita, AnimStudio AI, SocialPulse and his portfolio."
+      "description": "Eight free apps by Keshav Singh: Hindu Panchang, Valmiki Ramayan Story Game, Ghar Ledger, FamSphere, Pratiyogita, AnimStudio AI, SocialPulse and his portfolio."
     },
     "tools": {
       "title": "Free Panchang & YouTube Calculators | keshavsingh.in",

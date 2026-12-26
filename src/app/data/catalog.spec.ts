@@ -5,8 +5,8 @@ import { ECOSYSTEM_APPS } from './apps.catalog';
 import { CREATOR_CHANNELS, HUB_TOOLS, MEMBERSHIP_PLANS, ROADMAP_MILESTONES } from './creators-plans.catalog';
 
 describe('ecosystem hub content integrity', () => {
-  it('covers all 7 apps with audiences, highlights and valid URLs', () => {
-    expect(ECOSYSTEM_APPS.length).toBe(7);
+  it('covers all 8 apps with audiences, highlights and valid URLs', () => {
+    expect(ECOSYSTEM_APPS.length).toBe(8);
     const slugs = new Set(ECOSYSTEM_APPS.map((a) => a.slug));
     expect(slugs.size).toBe(ECOSYSTEM_APPS.length);
 

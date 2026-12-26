@@ -10,6 +10,7 @@ export interface VisualIdentity {
 export const APP_VISUALS: Record<string, VisualIdentity> = {
   animstudio: { icon: 'film', from: '#7c3aed', to: '#db2777' },
   panchang: { icon: 'calendar', from: '#ea580c', to: '#f59e0b' },
+  'valmiki-ramayan': { icon: 'sparkles', from: '#d97706', to: '#b91c1c' },
   pratiyogita: { icon: 'trophy', from: '#0891b2', to: '#2563eb' },
   'social-analytics': { icon: 'chart', from: '#db2777', to: '#f97316' },
   'ghar-ledger': { icon: 'wallet', from: '#059669', to: '#10b981' },
