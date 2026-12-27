@@ -152,10 +152,10 @@ export const ECOSYSTEM_APPS: EcosystemAppDetail[] = [
       'Free to play right here in English or Hindi, with no ads inside the game',
     ],
     capabilities: [
-      'Play as nine heroes at any moment: Shri Ram, Hanuman Ji, Lakshman, Sugriva, Jambavan, Angada, Vibhishana, Bharat and Jatayu — each with authentic powers such as Hanuman Ji\'s Maha-Roop and Sanjeevani blessing.',
-      'Experience living scenes with drifting leaves, river ripples, monsoon rain, golden sunset-to-moonlight lighting, Indian raag music and spoken narration for every Kand.',
-      'Read the 21-character Valmiki Ramayan Codex with portraits, Sanskrit shlokas and story notes, or test your knowledge in Sage Narada\'s 15-question Ramayan quiz.',
-      'Enjoy multiple ways to play: Full Story Mode, Play Full Movie cutscene mode, 7-Boss Challenge, Lanka Endless Waves, and peaceful Pushpaka Vimana flight.',
+      'Play as nine heroes at any moment — Shri Ram, Hanuman Ji, Lakshman, Sugriva, Jambavan, Angada, Vibhishana, Bharat and Jatayu — while your other companions and the marching Vanara Sena fight, guard and cheer beside you.',
+      'Experience living 2.5D worlds with interactive camera zoom, 8 seasonal moods (monsoon rain, spring petals, Sharad Purnima full moon & shooting stars), 7 classical Indian raags, and 40 English & Hindi narrated voice clips.',
+      'Visit sacred shrines along every road — Vedic Yagna Kunds, Tulsi Vrindavan, Bharat\'s Charan Paduka, Rameshwaram\'s Shiva Lingam, 11-flame Deepstambha lamp pillars and Maharishi Valmiki\'s Kavya-Peetha — plus 9 Sacred Relics, 16 Trophies and Sage Narada\'s 25-question Ramayan quiz.',
+      'Enjoy multiple ways to play: Full Story Mode, Play Full Movie across all 10 chapters, 7-Boss Challenge, Lanka Endless Waves, and Pushpaka Vimana flight with the seated royal family and scenic auto-tour.',
     ],
     workflows: [
       {
@@ -163,12 +163,12 @@ export const ECOSYSTEM_APPS: EcosystemAppDetail[] = [
         detail: 'Click Play in Browser above, then choose New Story to walk through all seven Kands yourself or Play Full Movie to sit back with narration and subtitles.',
       },
       {
-        title: '2. Switch heroes and honour Dharma',
-        detail: 'Press keys 1 to 9 to switch heroes on the fly, speak with sages and allies along the road, complete sacred Kand events, and collect Punya blessings.',
+        title: '2. Switch heroes, command the Vanara Sena and honour Dharma',
+        detail: 'Press keys 1 to 9 to swap live with companions on screen, press R or Z to rally the Vanara Sena, offer Pranam with X, visit sacred shrines with E, and collect 9 Relics and 16 Trophies.',
       },
       {
         title: '3. Learn together as a family',
-        detail: 'Switch between English and Hindi with the L key, open the Shloka Chronicle with I, or play Sage Narada\'s quiz with Y to revisit episodes from the epic.',
+        detail: 'Switch between English and Hindi with the L key, browse all 10 Sanskrit shlokas with I, cycle 7 classical raags with F2, or play Sage Narada\'s 25-question quiz with Y.',
       },
     ],
     privacyAndTrust: 'The game runs entirely in your browser and stores your high score, unlocked boons and progress only on your own device. No account or personal details are asked for.',
@@ -180,11 +180,11 @@ export const ECOSYSTEM_APPS: EcosystemAppDetail[] = [
       },
       {
         question: 'Can I play with a keyboard, mouse or game controller?',
-        answer: 'Yes. Move with A/D or Arrow keys, jump with Space, attack with J or Left-Click, fire divine Astras with Q or Right-Click, switch heroes with 1–9, fly the Pushpaka Vimana with F, or plug in an Xbox or PlayStation controller.',
+        answer: 'Yes. Walk in 2.5D with W/A/S/D or Arrow keys, jump with Space, offer Pranam with X, attack with J or Left-Click, cycle 5 divine Astras with Tab, fire Astras with Q or Right-Click, zoom with Mouse Scroll or +/-, switch heroes with 1–9, fly the Pushpaka Vimana with F, or plug in an Xbox or PlayStation controller.',
       },
       {
         question: 'Why does the first launch take a few seconds to load?',
-        answer: 'All 28 hand-painted backgrounds and character artworks, music, and 20 narrated voice clips load once into your browser so you can move seamlessly between all 10 worlds without waiting later.',
+        answer: 'All 31 hand-painted backgrounds and character artworks, 7 classical raags, and 40 English & Hindi narrated voice clips load once into your browser so you can move seamlessly between all 10 worlds without waiting later.',
       },
     ],
   },
