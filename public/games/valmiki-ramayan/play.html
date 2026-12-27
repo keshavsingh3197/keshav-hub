@@ -124,7 +124,7 @@
     <a href="/apps/valmiki-ramayan" class="corner-btn" target="_top">Controls &amp; Guide</a>
   </div>
 
-  <script src="Build/WebGL.loader.js"></script>
+  <script src="Build/WebGL.loader.js?v=650"></script>
   <script>
     const canvas = document.querySelector("#unity-canvas");
     const overlay = document.querySelector("#loading-overlay");
@@ -147,13 +147,13 @@
 
     createUnityInstance(canvas, {
       arguments: [],
-      dataUrl: "Build/WebGL.data.unityweb",
-      frameworkUrl: "Build/WebGL.framework.js.unityweb",
-      codeUrl: "Build/WebGL.wasm.unityweb",
+      dataUrl: "Build/WebGL.data.unityweb?v=650",
+      frameworkUrl: "Build/WebGL.framework.js.unityweb?v=650",
+      codeUrl: "Build/WebGL.wasm.unityweb?v=650",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "Keshav Singh",
       productName: "Valmiki Ramayan",
-      productVersion: "2.0",
+      productVersion: "6.5",
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
     }, (progress) => {
       const pct = Math.min(100, Math.round(progress * 100));
